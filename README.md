@@ -13,7 +13,7 @@ where:
 
 The program expects the problem input from `stdin`.
 
-To list all prefix/solutions/variants, simply run:
+To list all prefixes/solutions/variants, simply run:
 ```shell
 $ dune exec -- bin/main.exe list
 ```

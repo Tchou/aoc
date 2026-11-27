@@ -26,6 +26,6 @@ let () = Printf.sprintf {|
 
  (rule
    (target name.ml)
-   (action (write-file %%{target} "let mk s = \"%s\", s "))
+   (action (write-file %%{target} "let mk (s:string) = \"%s\", s "))
   )
   |} name mllex mlyacc name |> Jbuild_plugin.V1.send
