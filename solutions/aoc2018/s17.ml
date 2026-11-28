@@ -10,8 +10,8 @@ let read_input () =
   let y_max = ref min_int in
   let y_min = ref max_int in
 
-  Input.fold_scan "%[xy]=%d, %[xy]=%d..%d" (
-    fun () c n1 _ n2 n3 ->
+  Input2.scan "%[xy]=%d, %[xy]=%d..%d" (
+    fun c n1 _ n2 n3 ->
       let mk = if c = "x" then (fun a b -> a, b)
         else (fun a b -> b, a)
       in
@@ -25,7 +25,7 @@ let read_input () =
         y_min := min y !y_min;
 
       done
-  ) ();
+  ) |> Iter.force;
   clay, (!x_min, !x_max, !y_min, !y_max)
 
 let buff = Buffer.create 16

@@ -4,8 +4,9 @@ include Solution.Default
 
 type point = { p : Grid.position; v : Grid.position }
 let read_input () =
-  Input.list_scan "position=< %d, %d> velocity=< %d, %d>"
+  Input2.scan "position=< %d, %d> velocity=< %d, %d>"
     (fun x y vx vy -> {p=x, y; v=vx,vy})
+  |> Iter.to_list
 
 let move point =
   { point with p = Grid.(point.p +! point.v)}

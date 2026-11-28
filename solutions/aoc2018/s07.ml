@@ -4,11 +4,11 @@ include Solution.Default
 
 let read_input () =
   let deps = ~%[] in
-  Input.fold_scan "Step %c must be finished before step %c can begin."
-    (fun () c1 c2 ->
+  Input2.scan "Step %c must be finished before step %c can begin."
+    (fun c1 c2 ->
        deps.%{c2} <- c1 :: (deps.%?{c2} or []);
        deps.%{c1} <- deps.%?{c1} or []
-    ) ();
+    ) |> Iter.force;
   deps
 
 (* Poor man's topological sort *)

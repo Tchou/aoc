@@ -2,7 +2,8 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input.fold_scan " %d,%d,%d,%d" (fun acc x y z t -> [[x; y ; z; t]]::acc) []
+  Input2.scan " %d,%d,%d,%d" (fun x y z t -> [[x; y ; z; t]])
+  |> Iter.to_list
 
 let dist p1 p2 =
   List.fold_left2 (fun acc a b -> acc + abs (a-b)) 0 p1 p2

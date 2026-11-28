@@ -61,14 +61,13 @@ end
 
 
 let read_input () =
-  Input.list_scan "#%d @ %d,%d: %dx%d" 
+  Input2.scan "#%d @ %d,%d: %dx%d" 
     (fun id x y w h ->
        (id, Rect.make x y w h))
 
 let count_inter l =
   Iter.(
     l
-    |> list
     |> pairs ~sym:false ~refl:false
     |> fold (fun acc ((id1, r1), (id2,r2)) ->
         match Rect.cap r1 r2 with
@@ -90,7 +89,7 @@ let find_single rects =
     rects
   |> fst
 let solve_part2 () =
-  let l = read_input () in
+  let l = read_input () |> Iter.to_list in
   let n = find_single l in
   Solution.result "%d" n
 

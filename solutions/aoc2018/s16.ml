@@ -24,7 +24,7 @@ let read_input () =
     end;
   done;
   let _ = Input2.read_line () in
-  let code = Input.fold_lines (fun acc l ->
+  let code = Input2.lines () |> Iter.fold (fun acc l ->
       sscanf l "%d %d %d %d" (fun a b c d ->
           [|a;b;c;d|]::acc)) []
   in

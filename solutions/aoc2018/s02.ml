@@ -10,12 +10,10 @@ let has2_3 s =
   in
   (c2 > 0, c3 > 0)
 
-let read_input () =
-  Input.list_lines Fun.id
-
+let read_input () = Input2.lines ()
 
 let count l =
-  let i2, i3 = List.fold_left (fun (acc2, acc3) s ->
+  let i2, i3 = Iter.fold (fun (acc2, acc3) s ->
       let i2, i3 = has2_3 s in
       acc2 + int_of_bool i2, acc3 + int_of_bool i3
     ) (0, 0) l
@@ -26,27 +24,22 @@ let solve_part1 () =
   let n = count letters in
   Solution.result "%d" n
 
-let differ_by_one s1 s2 =
+let differ_by_one (s1, s2) =
   assert (String.length s1 = String.length s2);
   let count = ref 0 in
   let acc = ref [] in
   String.iteri (fun i c ->
       if c = s2.[i] then acc := c ::!acc
       else incr count) s1;
-  !count = 1, List.rev !acc |> String.implode
+  if !count = 1 then Some (
+      List.rev !acc |> String.implode)
+  else None
 
 let find_ids ids =
-  let rec loop s =
-    match s () with
-      Seq.Nil -> assert false
-    | Seq.Cons ((s1, s2), sq) ->
-      let b, res = differ_by_one s1 s2 in
-      if b then res else loop sq
-  in
-  loop Iter.(ids
-             |> list
-             |> pairs ~sym:false ~refl:false
-             |> to_seq)
+  Iter.(ids
+        |> pairs ~sym:false ~refl:false
+        |> find_map differ_by_one
+        |> Option.get)
 
 let solve_part2 () =
   let ids = read_input () in

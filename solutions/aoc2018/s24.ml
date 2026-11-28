@@ -3,7 +3,7 @@ include Solution.Default
 
 (*
   Just need to precisely follow the rules of the game for part 1. For part two,
-  we can do a binary search between starting between 0 and twice the maximal
+  we can do a binary search starting between 0 and twice the maximal
   resistance of any group. One interesting trap, is that for some low values
   there can be ties:
   - no one gets selected during selection phase
@@ -70,24 +70,21 @@ let parse_group id kind s =
     (fun units hp attack attack_type initiative ->
        {id;kind; units; hp; attack; attack_type; initiative; weakness; immunity})
 
+let read_group () =
+  let name = Input2.read_line () |> String.split_on_char ':' |> List.hd in
+  let group = Iter.(
+      Input2.lines ()
+      |> enum
+      |> map (fun (id, s) ->
+          if s = "" then break ()
+          else (parse_group id name s))
+      |> to_list)
+  in (name, group)
+
 let read_input () =
-  let name1 = Input2.read_line () |> String.split_on_char ':' |> List.hd in
-  let id = ref 0 in
-  let group1 =
-    InputUntil.fold_lines (fun acc s ->
-        incr id;
-        if s = "" then (false, acc)
-        else (true, (parse_group !id name1 s)::acc)) []
-  in
-  let () = id := 0 in
-  let name2 = Input2.read_line () |> String.split_on_char ':' |> List.hd in
-  let group2 =
-    Input.fold_lines (fun acc s ->
-        incr id;
-        if s = "" then acc
-        else (parse_group !id name2 s)::acc) []
-  in
-  (name1, List.rev group1), (name2, List.rev group2)
+  let g1 = read_group () in
+  let g2 = read_group () in
+  g1, g2
 
 let effective_power g = g.units * g.attack
 

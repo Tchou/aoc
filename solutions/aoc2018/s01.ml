@@ -3,12 +3,11 @@ open Syntax
 include Solution.Default
 
 let read_input () =
-  Input.list_scan "%d" Fun.id
+  Input2.scan "%d" Fun.id
 
-let sum l = Iter.(l |> list |> sum int)
 let solve_part1 () =
   let l = read_input () in
-  let n = sum l in
+  let n = Iter.(sum int l) in
   Solution.result "%d" n
 
 let repeat numbers =
@@ -27,7 +26,7 @@ let repeat numbers =
 
 
 let solve_part2 () =
-  let l = read_input () in
+  let l = read_input () |> Iter.to_list in
   let n = repeat l in
   Solution.result "%d" n
 

@@ -10,7 +10,7 @@ let read_input () =
   let reg_line = Input2.read_line () in
   let ip_reg = Scanf.sscanf reg_line "#ip %d" Fun.id in
   let prog =
-    Input.fold_lines (fun acc line ->
+    Input2.lines () |> Iter.fold (fun acc line ->
         Scanf.sscanf line "%s %d %d %d"
           (fun name a b c ->
              ((List.assoc name ops_by_name) a b c)::acc)

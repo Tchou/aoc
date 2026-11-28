@@ -3,16 +3,18 @@ include Solution.Default
 
 type bot = { x : int; y : int; z : int; r : int }
 let read_input () =
-  let l = Input.fold_scan "pos=<%d,%d,%d>, r=%d"
-      (fun acc x y z r -> {x;y;z;r}::acc) []
+  let l = 
+    Input2.scan "pos=<%d,%d,%d>, r=%d"
+      (fun x y z r -> {x;y;z;r})
+    |> Iter.persist
   in
-  l, Iter.(l |> list |> max_ ~compare:(fun b1 b2 -> Int.compare b1.r b2.r))
+  l, Iter.(l |> max_ ~compare:(fun b1 b2 -> Int.compare b1.r b2.r))
 
 let dist b1 b2 =
   abs (b1.x - b2.x) + abs (b1.y - b2.y) + abs (b1.z - b2.z)
 
 let count_in_radius l bot =
-  Iter.(l |> list |> count_if (fun b -> dist b bot <= bot.r))
+  Iter.(l |> count_if (fun b -> dist b bot <= bot.r))
 
 let solve_part1 () =
   let bots, mbot = read_input () in
@@ -26,22 +28,22 @@ let in_range bot1 bot2 =
   dist bot1 bot2 <= bot1.r + bot2.r
 
 let middle l =
-  let mi = Iter.(list l |> min_) in
-  let ma = Iter.(list l |> max_) in
+  let mi = Iter.(l |> min_) in
+  let ma = Iter.(l |> max_) in
   mi + (ma - mi) / 2
 
 let origin = { x = 0; y = 0;z = 0; r = 0}
 let search_space bots =
   let init =
-    let x = List.map (fun {x;_} -> x) bots |> middle in
-    let y = List.map (fun {y;_} -> y) bots |> middle in
-    let z = List.map (fun {z;_} -> z) bots |> middle in
+    let x = Iter.map (fun {x;_} -> x) bots |> middle in
+    let y = Iter.map (fun {y;_} -> y) bots |> middle in
+    let z = Iter.map (fun {z;_} -> z) bots |> middle in
     let b0 = {x; y; z; r = 0 } in
-    let ml = List.map (dist b0) bots in
-    { b0 with r = Iter.(ml |> list |> max_) }
+    let ml = Iter.map (dist b0) bots in
+    { b0 with r = Iter.(ml |> max_) }
   in
   let count_in_range box =
-    Iter.(bots |> list |> count_if (in_range box))
+    Iter.(bots |> count_if (in_range box))
   in
   let compare box1 box2 =
     let n1 = count_in_range box1 in
