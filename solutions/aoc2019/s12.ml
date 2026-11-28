@@ -28,10 +28,9 @@ let compare_vect f m1 m2 =
   else minus_one.(f)
 
 let read_input () =
-  Input.fold_scan "<x=%d, y=%d, z=%d>" (fun acc x y z ->
-      [|x;y;z|]::acc) []
-  |> List.rev
-  |> Array.of_list
+  Input2.scan "<x=%d, y=%d, z=%d>" (fun x y z ->
+      [|x;y;z|])
+  |> Iter.to_array
 
 let make_key f moons = Array.map (fun m -> m.(f)) moons
 

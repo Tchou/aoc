@@ -2,9 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input.fold_lines (fun acc s -> s::acc) []
-  |> List.rev
-  |> Array.of_list
+  Input2.lines () |> Iter.to_array
 
 
 (* simple slope equality, rewritten to avoid division by 0

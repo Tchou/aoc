@@ -21,9 +21,9 @@ include Solution.Default
 
 let read_input () =
   let map = ~%[] in
-  Input.fold_scan "%[^)])%[^)]" (fun () parent child ->
+  Input2.scan "%[^)])%[^)]" (fun parent child ->
       map.%{parent} <- child :: (map.%?{parent} or [])
-    ) ();
+    ) |> Iter.force;
   map
 
 let count_orbits map =

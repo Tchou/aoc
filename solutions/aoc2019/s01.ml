@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input.list_scan "%d" Fun.id
+  Input2.scan "%d" Fun.id
 
 let fuel m = m / 3 - 2
 
@@ -18,7 +18,6 @@ let solve calc =
   let modules = read_input () in
   let n =
     Iter.(modules
-          |> list
           |> map calc
           |> sum int) 
   in

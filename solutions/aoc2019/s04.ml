@@ -1,7 +1,8 @@
 open Utils
 include Solution.Default
 let read_input () =
-  Input.fold_scan "%d-%d" (fun _ a b -> (a, b)) (0, 0)
+  Input2.scan "%d-%d" (fun a b -> (a, b))
+  |> Iter.first
 
 let valid_number1 n =
   let rec loop double n =

@@ -27,14 +27,15 @@ let apply m (a, b) x = Z.((a * x + b) mod m)
 
 
 let read_input () =
-  Input.fold_fields ' ' (fun acc f ->
+  Input2.fields ' '
+  |> Iter.map (fun  f ->
       match f with
-      | [ "deal"; "into"; "new"; "stack" ] -> Z.(minus_one, minus_one)::acc
-      | [ "cut"; n ] -> Z.(one, -of_string n)::acc
-      | [ "deal"; "with"; "increment"; n ] -> Z.(of_string n, zero)::acc
+      | [ "deal"; "into"; "new"; "stack" ] -> Z.(minus_one, minus_one)
+      | [ "cut"; n ] -> Z.(one, -of_string n)
+      | [ "deal"; "with"; "increment"; n ] -> Z.(of_string n, zero)
       |  _ -> assert false
-    ) []
-  |> List.rev
+    ) 
+  |> Iter.to_list
 
 let power_comp m f k =
   let rec loop f g k =
