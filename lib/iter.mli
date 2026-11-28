@@ -251,9 +251,10 @@ val forall :('a -> bool) -> 'a t -> bool
     of [it], traversing it.
 *)
 
-val sort : ?compare:('a -> 'a -> int) -> 'a t -> 'a t
+val sort : ?unique:bool -> ?compare:('a -> 'a -> int) -> 'a t -> 'a t
 (** [sort ~compare it] return a persistent iterator over the elements of [it].
-    [compare] defaults to the the polymorphic [compare].*)
+    [compare] defaults to the the polymorphic [compare].
+    If [unique] is [true] (default [false]) remove duplicates *)
 
 val find : ('a -> bool) -> 'a t -> 'a
 (** [find f it] return the first element in [it] for which 
@@ -272,7 +273,10 @@ val find_map : ('a -> 'b option) -> 'a t -> 'b option
 
 val (let->) : 'a t -> ('a -> unit) -> unit
 (** Le binding to write for-loop style expressions.
-
+    Iter.(
+    let-> x = it in
+        ... use x ...
+    )
 *)
 
 val persist : 'a t -> 'a t

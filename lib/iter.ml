@@ -7,8 +7,8 @@ exception Break
 exception Continue
 exception EphemeralReused
 
-let break () = raise Break
-let continue () = raise Continue
+let break () = raise_notrace Break
+let continue () = raise_notrace Continue
 let with_cont f =
   fun x -> try 
       f x 
@@ -188,8 +188,31 @@ let to_list_rev it =
 let to_list it =
   List.rev (to_list_rev it)
 
-let to_seq it =
-  List.to_seq (to_list it)
+let to_seq (type a) (it : a t) : a Seq.t =
+  let open Effect in
+  let open Effect.Deep in 
+  let type _ t += Yield : a -> unit t in
+  let exception Cancel in
+  match it @. (fun x -> perform (Yield x)) with
+    () -> Seq.empty
+  | effect (Yield x), k ->
+    (* Needlessly complicated because of 
+       https://github.com/ocaml/ocaml/pull/14580
+    *)
+    let used = ref (Some k) in
+    let res = Seq.cons x (fun () -> used := None; continue k () ()) in
+    let () = Gc.finalise (fun _ -> 
+        match !used with
+          None -> ()
+        | Some k -> used := None; 
+          match 
+            discontinue k Cancel ()
+          with _ -> assert false 
+             | exception Cancel -> ()
+             | exception _ -> assert false
+             | effect _, _ -> assert false)
+        res 
+    in res
 
 let to_array it =
   let lr, len = to_list_rev_len it in
@@ -290,10 +313,10 @@ let exists p it =
 
 let forall p it = not (exists (Fun.negate p) it)
 
-let sort ?(compare=compare) it =
-  let a = to_array it in
-  Array.fast_sort compare a;
-  array a
+let sort ?(unique=false) ?(compare=compare) it =
+  let l = to_list_rev it in
+  (if unique then List.sort_uniq compare l 
+   else List.sort compare l) |> list
 
 let find_map (type a) f it =
   let exception Found of a option in

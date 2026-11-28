@@ -84,7 +84,7 @@ struct
       with
         Found l ->
         l
-        |> List.sort (Compare.fst)
+        |> List.sort Cmp.fst
         |> List.map snd
         |> String.concat ","
     in

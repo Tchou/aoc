@@ -16,18 +16,19 @@ struct
     let unique_pos = ~%[] in
     map
     |> Hashtbl.iter (fun _ coords ->
-        coords
-        |> Comb.pairs ~sym:false ~refl:false
-        |> Seq.iter (fun ((x1, y1),(x2, y2)) ->
-            for r = rmin to rmax do
-              let dx = x2 - x1 in
-              let dy = y2 - y1 in
-              let p1 = (x1 - r * dx, y1 - r * dy) in
-              let p2 = (x2 + r * dx, y2 + r * dy) in
-              if G.inside grid p1 then unique_pos.%{p1} <- ();
-              if G.inside grid p2 then unique_pos.%{p2} <- ();
-            done
-          ));
+        Iter.( coords
+               |> list
+               |> pairs ~sym:false ~refl:false
+               |> iter (fun ((x1, y1),(x2, y2)) ->
+                   for r = rmin to rmax do
+                     let dx = x2 - x1 in
+                     let dy = y2 - y1 in
+                     let p1 = (x1 - r * dx, y1 - r * dy) in
+                     let p2 = (x2 + r * dx, y2 + r * dy) in
+                     if G.inside grid p1 then unique_pos.%{p1} <- ();
+                     if G.inside grid p2 then unique_pos.%{p2} <- ();
+                   done
+                 )));
     Hashtbl.length unique_pos
   let solve resonnance =
     let grid = G.read() in

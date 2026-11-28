@@ -35,14 +35,14 @@ struct
     "north";
     "east";
   ]
-  let items =
+  let item_list =
     commands
     |> List.filter_map (fun s -> if String.starts_with ~prefix:"take " s then
                            Some (String.sub s 5 (String.length s - 5))
                          else None
                        )
 
-  let commands = commands @ List.map (fun s -> "drop " ^s) items
+  let commands = commands @ List.map (fun s -> "drop " ^s) item_list
 
 
   let display fmt state =
@@ -72,15 +72,15 @@ struct
     in
     let rec try_items state =
       (Queue.clear state.Intcode.stdout);
-      items
-      |> Comb.powerset
-      |> List.of_seq
-      |> List.iter (fun litems ->
-          let orders = (List.map (fun s -> "take " ^ s) litems) @ ["north"]   in
-          auto_play orders (Intcode.copy_state state) (fun state ->
-              let s = Format.asprintf "%a" display (Intcode.copy_state state) in ()
-            )
-        )
+      Iter.(item_list 
+            |> list
+            |> powerset
+            |> iter (fun litems ->
+                let orders = (List.map (fun s -> "take " ^ s) litems) @ ["north"]   in
+                auto_play orders (Intcode.copy_state state) (fun state ->
+                    let s = Format.asprintf "%a" display (Intcode.copy_state state) in ()
+                  )
+              ))
     in
     try
       auto_play commands state try_items;"FAILED"

@@ -6,20 +6,23 @@ struct
   let max_thruster code =
     let max_signal = ref 0 in
     let orig_state = Intcode.make_state code in
-    Comb.perm [ 0; 1; 2; 3; 4 ]
-    |> Seq.iter (fun l ->
-        let signal =
-          l
-          |> List.fold_left (fun acc psetting ->
-              let state = Intcode.copy_state orig_state in
-              Queue.push psetting state.stdin;
-              Queue.push acc state.stdin;
-              ignore (Intcode.eval state);
-              Queue.take state.stdout
-            ) 0
-        in
-        if signal > !max_signal then max_signal := signal
-      );
+    Iter.([ 0; 1; 2; 3; 4 ]
+          |> list
+          |> perm 
+          |> iter 
+            (fun l ->
+               let signal =
+                 l
+                 |> List.fold_left (fun acc psetting ->
+                     let state = Intcode.copy_state orig_state in
+                     Queue.push psetting state.stdin;
+                     Queue.push acc state.stdin;
+                     ignore (Intcode.eval state);
+                     Queue.take state.stdout
+                   ) 0
+               in
+               if signal > !max_signal then max_signal := signal
+            ));
     !max_signal
   let solve_part1 () =
     let code = Intcode.read () in
@@ -52,10 +55,11 @@ struct
 
   let find_max_output code =
     let max_output = ref 0 in
-    Comb.perm [ 5;6;7;8;9 ]
-    |> Seq.iter (fun settings ->
-        let r = feedback_loop code settings in
-        if r > !max_output then max_output := r);
+    Iter.(list [ 5;6;7;8;9 ] 
+          |> perm 
+          |> iter (fun settings ->
+              let r = feedback_loop code settings in
+              if r > !max_output then max_output := r));
     !max_output
 
   let solve_part2 () =

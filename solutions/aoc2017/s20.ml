@@ -154,7 +154,7 @@ struct
         List.iter (fun (i,j) -> h.%{i} <- (); h.%{j} <- ()) ll;
         loop lss
     in
-    loop Iter.(h_time |> items |> sort ~compare:Compare.fst |> to_list)
+    loop Iter.(h_time |> items |> sort ~compare:Cmp.fst |> to_list)
 
   let solve_part2 () =
     let l = read_input () in

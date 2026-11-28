@@ -5,10 +5,8 @@ let fail msg = Format.kasprintf failwith msg
 module String =
 struct
   include Stdlib.String
-  let mem c s =
-    match String.index s c with
-      _ -> true
-    | exception Not_found -> false
+  let mem c s = 
+    String.index_opt s c |> Option.is_some
 
   let join s a = String.concat s (Array.to_list a)
 
@@ -71,7 +69,6 @@ struct
 end
 module Syntax =
 struct
-
 
   let (<<) x (a, b) = x > a && x < b
   let (<=<) x (a, b) = x >= a && x < b
@@ -319,18 +316,18 @@ struct
 end
 module Ansi = Ansi
 
-module Compare =
+module Cmp =
 struct
   let fst x y = Stdlib.compare (fst x) (fst y)
+  let fst ?(rev=false) x y =
+    if rev then fst y x else fst x y
   let snd x y = Stdlib.compare (snd x) (snd y)
-  let agg_list agg f l =
-    match l with
-      [] -> failwith "min/max on empty list"
-    | e :: l ->
-      List.fold_left (fun acc e -> agg acc (f e)) (f e) l
+  let snd ?(rev=false) x y =
+    if rev then snd y x else snd x y
 
-  let min_list f l = agg_list min f l
-  let max_list f l = agg_list max f l
+  let key f x y = Stdlib.compare (f x) (f y)
+  let key ?(rev=false) f x y =
+    if rev then key f y x else key f x y
 
   let rec lex l x y =
     match l with
@@ -350,76 +347,9 @@ struct
       let c = o x y in
       if c <> 0 then c
       else lex ll x y
-end
-module Comb =
-struct
-  let rec insert e l =
-    match l with
-      [] -> Seq.cons [e] Seq.empty
-    | x :: ll ->
-      Seq.cons (e::l) (Seq.map (fun ll -> x :: ll) (fun () -> insert e ll ()))
 
-
-  let rec perm l =
-    match l with
-      [] -> Seq.cons [] Seq.empty
-    | e :: ll ->
-      Seq.flat_map (insert e) (perm ll)
-
-  let rec powerset l =
-    match l with
-      [] -> Seq.cons [] Seq.empty
-    | x :: ll ->
-      let s = powerset ll in
-      Seq.append s (Seq.map (fun l -> x :: l) s)
-
-
-  let pairs ?(sym=true) ?(refl=true) l =
-    let rec loop1 l1 acc =
-      match l1 with
-        [] -> Seq.empty
-      | x1 :: ll1 ->
-        let rec loop2 l2 =
-          match l2 with
-            [] -> Seq.empty
-          | x2 :: ll2 ->
-            Seq.cons (x1, x2) (loop2 ll2)
-        in
-        let s1 = match sym, refl with
-            true, true -> loop2 l
-          | true, false -> loop2 (List.rev_append acc ll1)
-          | false, true -> loop2 l1
-          | false, false -> loop2 ll1
-        in
-        Seq.append s1 (loop1 ll1 (x1::acc))
-    in
-    loop1 l []
-
-  let product col1 col2 =
-    Seq.product (List.to_seq col1) (List.to_seq col2)
-
-
-  let choose k l =
-    let rec loop k len l =
-      if k = 0
-      then Seq.cons [] Seq.empty
-      else
-      if len < k
-      then Seq.empty
-      else if k = len
-      then Seq.cons l (Seq.empty)
-      else
-        match l with
-          h :: t ->
-          let starting_with_h =
-            (Seq.map (fun sublist -> h :: sublist) (loop (pred k) (len - 1 ) t))
-          in
-          let not_starting_with_h = loop k (len - 1) t in
-          Seq.append starting_with_h not_starting_with_h
-        | [] -> assert false
-    in
-    loop k (List.length l) l
-
+  let lex ?(rev=false) l x y =
+    if rev then lex l y x else lex l x y 
 end
 
 module type GRAPH = sig

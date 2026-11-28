@@ -197,22 +197,25 @@ end
 module Ansi : module type of Ansi
 
 (** Some comparison functions, built on top of Stdlib.compare. *)
-module Compare :
+module Cmp :
 sig
-  val fst : 'a * 'b -> 'a * 'b -> int
+  val fst : ?rev:bool -> 'a * 'b -> 'a * 'b -> int
   (* [fst x y] compares the first component of [x] and [y] and
-     ignores the second. *)
-  val snd : 'a * 'b -> 'a * 'b -> int
+     ignores the second. 
+     If [rev] is [true] (default [false]), reverse the comparison.
+  *)
+  val snd : ?rev:bool -> 'a * 'b -> 'a * 'b -> int
   (* [snd x y] compares the second component of [x] and [y] and
-     ignores the first. *)
-
-  val lex: ('a -> 'a -> int) list -> 'a -> 'a -> int
-  (* [lex l] is the lexicographic order made of individual orders
-     in [l]. If [l] is empty, it is the constant function [0].
+     ignores the first.
+     If [rev] is [true] (default [false]), reverse the comparison.
   *)
 
-  val min_list : ('a -> 'b) -> 'a list -> 'b
-  val max_list : ('a -> 'b) -> 'a list -> 'b
+  val lex: ?rev:bool -> ('a -> 'a -> int) list -> 'a -> 'a -> int
+  (* [lex l] is the lexicographic order made of individual orders
+     in [l]. If [l] is empty, it is the constant function [0].
+     If [rev] is [true] (default [false]), reverse the comparison.
+  *)
+
 end
 
 (** Timing functions. *)
@@ -221,30 +224,6 @@ module Time : sig
   (** [time f arg] computes [f args] and returns a pair
       of its result and its execution time, in miliseconds.
   *)
-end
-
-(** Combinatorics *)
-module Comb : sig
-  val perm : 'a list -> 'a list Seq.t
-  (** [perm l] returns the sequence of all permutations of [l]. *)
-
-  val powerset : 'a list -> 'a list Seq.t
-  (** [powerset l] returns the sequence of all sublists of [l]. *)
-
-  val pairs : ?sym:bool -> ?refl:bool -> 'a list -> ('a * 'a) Seq.t
-  (** [pairs ~sym ~refl l] returns the Cartesian product of [l]
-      with itself. Let [x] and [y] be elements of [l]:
-      - if [sym] is [true] (default) then both [x,y] and [y,x] are in the result
-      - if [refl] is [true] (default) then [x, x] is in the result
-        Note that [x, x] may still occur if [x] appears several times in [l]
-  *)
-
-  val product : 'a list -> 'b list -> ('a * 'b) Seq.t
-  (** [product l1 l2] return the sequences of pairs in the
-      Cartesian product of [l1] and [l2]. *)
-
-  val choose : int -> 'a list -> ('a list) Seq.t
-  (** [choose n l] returns the sequences of all choices of n elements of l.*)
 end
 
 (** Math functions. *)

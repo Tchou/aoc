@@ -32,16 +32,17 @@ struct
     (X1\X2, Y1&Y2) U (X1&X2, Y1\Y2) U (X1\X2, Y1\Y2)
 *)
     let diff r1 r2 =
-      let dw = Interval.diff r1.width r2.width in
-      let dh = Interval.diff r1.height r2.height in
-      let iw = Interval.cap r1.width r2.width |> Option.to_list in
-      let ih = Interval.cap r1.height r2.height |> Option.to_list in
-      let s1 = Comb.product dw ih in
-      let s2 = Comb.product iw dh in
-      let s3 = Comb.product dw dh in
-      Seq.append s1 (Seq.append s2 s3)
-      |> Seq.map (fun (width, height) -> {width; height})
-      |> List.of_seq
+      let open Iter in
+      let dw = Interval.diff r1.width r2.width |> list in
+      let dh = Interval.diff r1.height r2.height |> list in
+      let iw = Interval.cap r1.width r2.width |> option in
+      let ih = Interval.cap r1.height r2.height |> option in
+      let s1 = product dw ih in
+      let s2 = product iw dh in
+      let s3 = product dw dh in
+      s1 ++ (s2 ++ s3)
+      |> map (fun (width, height) -> {width; height})
+      |> to_list
 
 
     let add r l =

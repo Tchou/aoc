@@ -71,7 +71,7 @@ struct
       compatible_intervals
       |> Array.to_list
       |> List.mapi (fun i l -> (List.length l, i))
-      |> List.sort Compare.fst
+      |> List.sort Cmp.fst
       |> List.map snd
     in
     let used = ~%[] in

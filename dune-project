@@ -5,7 +5,7 @@
 (generate_opam_files true)
 
 (source
- (github username/reponame))
+ (github tchou/aoc))
 
 (authors "Kim Nguyễn")
 
@@ -19,8 +19,6 @@
  (name aoc)
  (synopsis "Advent of Code Solutions")
  (description "This bundles together solutions for the https://adventofcode.com programming event.")
- (depends ocaml dune zarith yojson)
+ (depends (ocaml (>= 5.3)) dune zarith yojson)
  (tags
   (topics "algorithm" "programming")))
-
-; See the complete stanza docs at https://dune.readthedocs.io/en/stable/dune-files.html#dune-project

@@ -75,7 +75,7 @@ struct
             grid.G.!(q) <- '@';
             keys := (q,'@') :: !keys;
           end);
-    let keys = List.sort (Compare.snd) !keys in
+    let keys = List.sort Cmp.snd !keys in
     let graph = ~%[] in
     let rec loop = function
         [] -> ()

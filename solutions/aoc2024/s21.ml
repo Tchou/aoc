@@ -199,19 +199,17 @@ struct
           let key = level, src, dst in
           let res = try memo.%{key} with
               Not_found ->
-              let perm = (* Generate all permutations *)
-                gen_moves (coords.(idx dst) -! coords.(idx src))
-                |> Comb.perm
-                |> List.of_seq
-                |> List.sort_uniq compare
-                |> List.filter (valid hole coords.(idx src))
-                |> List.map Rope.of_list
-              in
-              let res =
-                perm |> List.fold_left (fun acc_res sm ->
-                    let res = loop (level+1) lmap Rope.(sm @ of_list ['A']) in
-                    if Rope.(is_empty acc_res || length res < length acc_res) then res else acc_res
-                  ) Rope.empty
+              let res = (* Generate all permutations *)
+                Iter.(gen_moves (coords.(idx dst) -! coords.(idx src))
+                      |> list
+                      |> perm
+                      |> sort ~unique:true
+                      |> filter (valid hole coords.(idx src))
+                      |> map Rope.of_list
+                      |> fold (fun acc_res sm ->
+                          let res = loop (level+1) lmap Rope.(sm @ of_list ['A']) in
+                          if Rope.(is_empty acc_res || length res < length acc_res) then res else acc_res
+                        ) Rope.empty)
               in
               memo.%{key} <- res; res
           in

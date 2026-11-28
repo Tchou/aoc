@@ -7,11 +7,11 @@ maintainer: ["Kim Nguyễn"]
 authors: ["Kim Nguyễn"]
 license: "LICENSE"
 tags: ["topics" "algorithm" "programming"]
-homepage: "https://github.com/username/reponame"
+homepage: "https://github.com/tchou/aoc"
 doc: "https://url/to/documentation"
-bug-reports: "https://github.com/username/reponame/issues"
+bug-reports: "https://github.com/tchou/aoc/issues"
 depends: [
-  "ocaml"
+  "ocaml" {>= "5.3"}
   "dune" {>= "3.7"}
   "zarith"
   "yojson"
@@ -31,4 +31,4 @@ build: [
     "@doc" {with-doc}
   ]
 ]
-dev-repo: "git+https://github.com/username/reponame.git"
+dev-repo: "git+https://github.com/tchou/aoc.git"

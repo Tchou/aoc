@@ -71,7 +71,7 @@ struct
     counts.%{c_fst} <- counts.%{c_fst} + 1;
     counts.%{c_lst} <- counts.%{c_lst} + 1;
     let arr = counts |> Hashtbl.to_seq |> Array.of_seq in
-    Array.sort (Compare.snd) arr;
+    Array.sort Cmp.snd arr;
     let _, nmin = arr.(0) in
     let _, nmax = arr.(Array.length arr - 1) in
     (nmax- nmin)

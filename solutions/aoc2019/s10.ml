@@ -79,7 +79,7 @@ struct
     let sort_points points =
       all_points
       |> List.map (fun p -> (angle origin (x0, y0-1) p, norm origin p), p)
-      |> List.sort Compare.fst
+      |> List.sort Cmp.fst
       |> List.map snd
     in
     let sorted_points = match sort_points all_points with

@@ -45,7 +45,10 @@ struct
         let b, res = differ_by_one s1 s2 in
         if b then res else loop sq
     in
-    loop (Comb.pairs ~sym:false ~refl:false ids)
+    loop Iter.(ids
+               |> list
+               |> pairs ~sym:false ~refl:false
+               |> to_seq)
 
   let solve_part2 () =
     let ids = read_input () in

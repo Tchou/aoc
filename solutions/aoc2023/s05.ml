@@ -32,8 +32,10 @@ struct
 
   let solve_part1 () =
     let seeds, maps = load_input map in
-    Compare.min_list (List.fold_right (@@) (List.rev maps)) seeds
-    |> Solution.printf "%d"
+    Iter.(seeds
+          |> list |> map (List.fold_right (@@) (List.rev maps))
+          |> min_
+          |> Solution.printf "%d")
 
   (*
   For part two, we need to map interval to interval since
@@ -85,7 +87,6 @@ struct
     let seeds, maps = load_input Fun.id in
     let seeds = make_seeds seeds [] in
     let res = List.fold_left apply_map seeds maps in
-    Compare.min_list fst res
-    |> Solution.printf "%d"
+    Iter.(res |> list |> map fst |> min_ |> Solution.printf "%d")
 end
 let () = Solution.register_mod (module S)
