@@ -15,22 +15,17 @@ let rec play i dice players =
     players.(0).score * (dice - 1)
   else
     let pos = players.(i).pos in
-    let vdice = 3*dice + 3 in
+    let vdice = 3*(dice mod 100)+ 3 in
     let npos = next_pos pos vdice in
     players.(i).score <- players.(i).score + npos;
     players.(i).pos <- npos;
-    play (1-i) ((dice+3) mod 100) players
+    play (1-i) (dice+3)  players
 
 
-let read_player () =
-  Scanf.sscanf (Input.read_line()) "Player %d starting position: %d" (fun _ b -> b)
 let read_input () =
-  let p1 = read_player () in
-  let p2 = read_player () in
-  [|
-    {score = 0; pos = p1 };
-    {score = 0; pos = p2 };
-  |]
+  Input2.scan "Player %d starting position: %d" (fun _ b -> b)
+  |> Iter.map (fun pos -> { score = 0; pos })
+  |> Iter.to_array
 
 let solve_part1 () =
   let players = read_input () in

@@ -36,7 +36,7 @@ let draw_message _ points =
     ) points;
   for y = !y_min to !y_max do
     for x = !x_min to !x_max do
-      if cache %? (x, y) then Ansi.(Solution.result "%a %a" bg green clear color)
+      if cache %? (x, y) then Ansi.(Solution.result "%a\u{2588}%a" bg green clear color)
       else Solution.result " "
     done;
     Solution.result "\n"

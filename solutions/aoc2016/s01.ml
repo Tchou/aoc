@@ -7,7 +7,7 @@ let forward ((i,j) as dir) pos n =
   Grid.(pos +! (i*n, j*n))
 
 let read_input () =
-  Input.read_line ()
+  Input2.read_line ()
   |> String.split_on_char ','
   |> List.map (fun s ->
       let s = String.trim s in

@@ -3,7 +3,7 @@ open Syntax
 include Solution.Default
 
 let read_wire () =
-  Input.read_line ()
+  Input2.read_line ()
   |> String.split_on_char ','
   |> List.map (fun s ->
       Scanf.sscanf s "%[DULR]%d" (fun ds n ->

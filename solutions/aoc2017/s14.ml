@@ -38,7 +38,7 @@ let count_bits_in_hashes seed =
   !total
 
 let solve_part1 () =
-  let s = Input.read_line () in
+  let s = Input2.read_line () in
   let n = count_bits_in_hashes s in
   Solution.result "%d" n
 
@@ -76,6 +76,6 @@ let count_regions grid =
     ) grid;
   !num_region
 let solve_part2 () =
-  let s = Input.read_line () in
+  let s = Input2.read_line () in
   let n = count_regions (mk_grid s) in
   Solution.result "%d" n

@@ -14,7 +14,8 @@ let read_input () : bots =
   let open Scanf in
   let lvalues = ref [] in
   let bots = ~%[] in
-  Input.fold_lines (fun () s ->
+  Input2.lines () 
+  |> Iter.iter (fun s ->
       if s.[0] = 'v' then
         sscanf s "value %d goes to bot %d" 
           (fun v id -> lvalues := (id, v)::!lvalues )
@@ -24,7 +25,7 @@ let read_input () : bots =
              bots.%{id} <-
                { id; low = (dest_of_string lo, lid); high=(dest_of_string ho, hid); values = []}
           )
-    ) ();
+    );
   !lvalues
   |> List.iter (fun (id, v) -> 
       let b = bots.%{id} in

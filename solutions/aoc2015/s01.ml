@@ -1,9 +1,7 @@
 open Utils
 include Solution.Default
 
-let read_input () =
-  Input.read_line ()
-
+let read_input () = Input2.read_line ()
 let count s = 
   Iter.(string s
         |> fold (fun acc c -> if c = '('  then acc+1 else acc-1) 0)

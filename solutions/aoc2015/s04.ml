@@ -1,7 +1,7 @@
 open Utils
 include Solution.Default
 let read_input () =
-  Input.read_line ()
+  Input2.read_line ()
 
 let is_valid4 (d : Digest.MD5.t) = 
   d.[0] = '\x00' && d.[1] = '\x00'

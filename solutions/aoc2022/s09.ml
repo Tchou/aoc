@@ -83,7 +83,7 @@ let solve n () =
        | _ -> ())
     ();
   let r = Hashtbl.length config.grid in
-  Printf.printf "%d\n" r
+  Solution.result "%d" r
 
 let solve_part1 = solve 2
 
@@ -109,7 +109,7 @@ let pp_config row_num col_num fmt config =
 
 let animate n () =
   let rec loop acc r c max_r max_c min_r min_c =
-    match String.split_on_char ' ' (Input.read_line ()) with
+    match String.split_on_char ' ' (Input2.read_line ()) with
     | [ sdir; sn ] ->
       let d = dir_of_string sdir in
       let n = int_of_string sn in

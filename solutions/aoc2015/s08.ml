@@ -34,16 +34,14 @@ let count_unesc_chars s =
 
 
 let read_input () =
-  Input.list_lines String.trim
+  Input2.lines () |> Iter.map String.trim
 
 let sum_repr f l =
-  Iter.(
-    list l
-    |> fold (fun acc s ->
-        let n = String.length s in
-        let m = f s in
-        acc + (max m n) - (min m n)) 
-      0)
+  l |> Iter.fold (fun acc s ->
+      let n = String.length s in
+      let m = f s in
+      acc + (max m n) - (min m n)) 
+    0
 let solve f () =
   let l = read_input () in
   let n = sum_repr f l in

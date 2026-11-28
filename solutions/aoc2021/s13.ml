@@ -42,7 +42,7 @@ let dump_grid grid =
   for y = 0 to max_y do
     for x = 0 to max_x do
       if grid %? (x, y) then
-        Ansi.(Solution.result "%a %a" bbg green clear color)
+        Ansi.(Solution.result "%a\u{2588}%a" bbg green clear color)
       else
         Solution.result " "
     done;

@@ -41,7 +41,7 @@ struct
 end
 
 let read_player () =
-  let s = Input.read_line () in
+  let s = Input2.read_line () in
   Scanf.sscanf s "Player %[12]:"
     (fun _ ->
        InputUntil.fold_lines (fun acc l ->

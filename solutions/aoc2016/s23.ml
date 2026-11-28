@@ -9,8 +9,9 @@ let read_instr =
   | l -> S12.read_instr l
 
 let read_input () =
-  Input.list_fields ' ' read_instr
-  |> Array.of_list
+  Input2.fields ' '
+  |> Iter.map read_instr
+  |> Iter.to_array
 
 let tgl_instr = 
   let open S12 in

@@ -5,12 +5,12 @@ let read_input () =
   let samples = ref [] in
   let continue = ref true in
   while !continue do
-    let l1 = Input.read_line () in
+    let l1 = Input2.read_line () in
     if l1 = "" then continue := false
     else begin
-      let l2 = Input.read_line () in
-      let l3 = Input.read_line () in
-      let _blank = Input.read_line () in
+      let l2 = Input2.read_line () in
+      let l3 = Input2.read_line () in
+      let _blank = Input2.read_line () in
       let a1 = sscanf l1 "Before: [%d, %d, %d, %d]"
           (fun a b c d -> [|a;b;c;d;|])
       in
@@ -23,7 +23,7 @@ let read_input () =
       samples := (a1,a2,a3)::!samples;
     end;
   done;
-  let _ = Input.read_line () in
+  let _ = Input2.read_line () in
   let code = Input.fold_lines (fun acc l ->
       sscanf l "%d %d %d %d" (fun a b c d ->
           [|a;b;c;d|]::acc)) []

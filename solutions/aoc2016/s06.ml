@@ -24,7 +24,7 @@ let word comp l =
   done;
   Buffer.contents b
 
-let read_input () = Input.list_lines Fun.id
+let read_input () = Input2.lines () |> Iter.to_list
 
 let solve comp =
   let l = read_input () in

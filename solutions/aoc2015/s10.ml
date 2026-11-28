@@ -18,7 +18,7 @@ let rle bin bout =
   in
   loop 1 (Buffer.nth  bin 0) 1 (Buffer.length bin)
 
-let read_input () = Input.read_line ()
+let read_input () = Input2.read_line ()
 
 let iterate s n =
   let bin = Buffer.create 16 in 

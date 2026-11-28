@@ -3,7 +3,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  let s = Input.read_line () in
+  let s = Input2.read_line () in
   let t = Dll.singleton (Char.code s.[0] - Char.code '0') in
   for i = 1 to String.length s - 1 do
     ignore @@ Dll.insert_before t (Char.code s.[i] - Char.code '0')

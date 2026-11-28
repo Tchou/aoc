@@ -188,6 +188,46 @@ sig
 
 end
 
+(** Iterators on the global input *)
+module Input2 : sig
+  val read_line : unit -> string
+  (** [read_line ()] reads one line of text form the global input *)
+
+  val lines : unit -> string Iter.t
+  (** [lines ()] returns an iterator over the lines of the global input *)
+
+  val chars : unit -> char Iter.t
+  (** [chars ()] returns an iterator over the [char] sequence of the global input *)
+
+  val uchars : unit -> Uchar.t Iter.t
+  (** [uchars ()] returns an iterator over the [Uchar.t] sequence of the clobal input *)
+
+  val substrings : int -> string list Iter.t
+  (** [substring n] returns an iterator over the lines of the global input. Each line
+      is split into substrings of lenght at most [n].
+      @raise Invalid_argument if [n <= 0] *)
+
+  val scan : ( 'a,
+               Scanf.Scanning.in_channel,
+               'b,
+               'c -> 'd,
+               'a -> 'e,
+               'e )
+      format6 ->
+    'c ->
+    'd Iter.t
+  (** [scan fmt f] returns an iterator over the lines of the global input. Each
+      line is parsed according to the format [fmt]. The collected values are
+      passed to [f].
+  *)
+
+  val fields : char -> string list Iter.t
+  (** [substring c] returns an iterator over the lines of the global input. Each line
+      is split into substrings using the [c] as a separator. *)
+
+end
+
+
 (** Ainsi escape sequences, mainly for pretty-printing. *)
 module Ansi : module type of Ansi
 

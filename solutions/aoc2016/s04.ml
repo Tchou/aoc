@@ -4,7 +4,7 @@ open Syntax
 include Solution.Default
 
 let read_input () =
-  Input.list_scan "%[a-z-]%d[%[^]]" (fun s id crc -> (s, id, crc))
+  Input2.scan "%[a-z-]%d[%[^]]" (fun s id crc -> (s, id, crc))
 
 let compute_crc s =
   let h = ~%[] in
@@ -23,12 +23,10 @@ let compute_crc s =
     |> take 5
     |> to_string
   )
-let sum_valid_ids l =
-  Iter.(
-    list l 
-    |> fold (fun acc (s, x, c) -> 
-        if compute_crc s = c then acc + x else acc) 0
-  )
+let sum_valid_ids =
+  Iter.fold (fun acc (s, x, c) -> 
+      if compute_crc s = c then acc + x else acc) 0
+
 
 let solve_part1 () =
   let l = read_input () in
@@ -46,7 +44,7 @@ let decypher n s =
       | x -> x) s
 
 let find_room l =
-  List.find_map (fun (room, id, _) ->
+  Iter.find_map (fun (room, id, _) ->
       let s = decypher id room in
       if String.starts_with ~prefix:"northpole object storage" s then Some id else None
     ) l

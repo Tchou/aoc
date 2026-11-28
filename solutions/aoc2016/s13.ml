@@ -6,7 +6,7 @@ include Solution.Default
 
 let magic = ref 0
 let read_input () =
-  let n = Input.read_line () |> int_of_string in
+  let n = Input2.read_line () |> int_of_string in
   magic := n; n
 
 let is_open x y =

@@ -71,7 +71,7 @@ let parse_group id kind s =
        {id;kind; units; hp; attack; attack_type; initiative; weakness; immunity})
 
 let read_input () =
-  let name1 = Input.read_line () |> String.split_on_char ':' |> List.hd in
+  let name1 = Input2.read_line () |> String.split_on_char ':' |> List.hd in
   let id = ref 0 in
   let group1 =
     InputUntil.fold_lines (fun acc s ->
@@ -80,7 +80,7 @@ let read_input () =
         else (true, (parse_group !id name1 s)::acc)) []
   in
   let () = id := 0 in
-  let name2 = Input.read_line () |> String.split_on_char ':' |> List.hd in
+  let name2 = Input2.read_line () |> String.split_on_char ':' |> List.hd in
   let group2 =
     Input.fold_lines (fun acc s ->
         incr id;

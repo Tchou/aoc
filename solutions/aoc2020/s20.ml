@@ -103,7 +103,7 @@ let all_versions tile =
   loop (TileSet.singleton tile)
 
 let read_tile () =
-  let l = Input.read_line () in
+  let l = Input2.read_line () in
   Scanf.sscanf l "Tile %d:"
     (fun id ->
        let i = ref 0 in

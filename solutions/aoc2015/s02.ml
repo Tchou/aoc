@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input.list_scan "%dx%dx%d" (fun l w h -> (l, w, h))
+  Input2.scan "%dx%dx%d" (fun l w h -> (l, w, h))
 
 let paper (l, w, h) =
   let a1 = l * w in 
@@ -18,8 +18,8 @@ let ribbon (l, w, h) =
   bow + perim
 
 let solve f () =
-  let l = read_input () in
-  let n = Iter. (list l |> fold (fun acc d -> acc + f d) 0) in
-  Solution.result "%d" n
+  Input2.scan "%dx%dx%d" (fun l w h -> (l, w, h))
+  |> Iter.fold (fun acc d -> acc + f d) 0
+  |> Solution.result "%d"
 let solve_part1 = solve paper
 let solve_part2 = solve ribbon

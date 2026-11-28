@@ -3,7 +3,7 @@ open Syntax
 include Solution.Default
 
 let read_input () =
-  Input.list_scan "%s can fly %d km/s for %d seconds, but then must rest for %d seconds."
+  Input2.scan "%s can fly %d km/s for %d seconds, but then must rest for %d seconds."
     (fun n s t1 t2 -> (n,s,t1,t2))
 
 
@@ -14,7 +14,7 @@ let compute_dist duration (_name, speed, t_run, t_rest) =
   dist + ((min t_run (duration mod t)) * speed)
 
 let max_dist duration l =
-  Iter. (list l
+  Iter. (l
          |> map (compute_dist duration)
          |> max_)
 let solve_part1 () =
@@ -23,7 +23,7 @@ let solve_part1 () =
   Solution.result "%d" n
 
 let run_race duration reindeers =
-  let tbl = ~%(List.map (fun (n,a,b,c) -> n, ((a,b,c), 0, 0)) reindeers) in
+  let tbl = ~%(Iter.(map (fun (n,a,b,c) -> n, ((a,b,c), 0, 0)) reindeers |> to_list)) in
   let max_in_round = ref [] in
   let max_dist = ref 0 in
   for second = 1 to duration do

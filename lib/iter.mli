@@ -73,6 +73,13 @@ val values : ('a, 'b) Hashtbl.t -> 'b t
 val option : 'a option -> 'a t
 (** [option o] return a persistent iterator over the element of [o]. *)
 
+val fun_ : ?persistent:bool -> (('a -> unit) -> unit) -> 'a t
+(** [fun_ ~persistent f] builds an iterator from an iterator function.
+    If [persistent] is [true] (default [false]), the iterator is persistent.
+    Since the function cannot check that [f] is restartable, it is a programming
+    error to pass [~persistent:true] for an non restartable function.
+*)
+
 val map : ('a -> 'b) -> 'a t -> 'b t
 (** [map f it] return an iterator over the image of the elements of [it].
 *)
@@ -199,6 +206,13 @@ val take : int -> 'a t -> 'a t
 
 val fold : ('b -> 'a -> 'b) -> 'b -> 'a t -> 'b
 (** Folds over the element of the iterator, traversing it. *)
+
+val fold_while : ('b -> 'a -> bool * 'b) -> 'b -> 'a t -> 'b
+(** Folds over the element of the iterator, traversing it.
+    Stops when the folded function returns [false]. *)
+
+val force : unit t -> unit
+(** Forces the evaluation of an iterator made of suspended computations *)
 
 val to_list_rev : 'a t -> 'a list
 (** Converts to a list in reverse order, traversing it. *)

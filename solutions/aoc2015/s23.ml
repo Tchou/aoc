@@ -15,7 +15,7 @@ let read_register s =
   |'b' -> 1
   | _ -> assert false
 let read_input () =
-  Input.list_fields ' ' (
+  Input2.fields ' ' |> Iter.map (
     fun l ->
       match List.filter ((<>) "") l with
         ["hlf"; r] -> Hlf (read_register r)
@@ -26,7 +26,7 @@ let read_input () =
       | ["jio"; r; i] -> Jio (read_register r, int_of_string i)
       | _ -> assert false
   )
-  |> Array.of_list
+  |> Iter.to_array
 
 let eval regs prog =
   let len = Array.length prog in

@@ -7,7 +7,7 @@ let read_input () =
   let min_i = ref max_int in
   let max_i = ref min_int in
   let last =
-    match String.split_on_char ' ' (Input.read_line ()) with
+    match String.split_on_char ' ' (Input2.read_line ()) with
       _initial :: _state :: s::[] ->
       String.iteri (fun i c -> pot_line.%{i} <- c;
                      if c = '#' then begin
@@ -18,14 +18,14 @@ let read_input () =
       String.length s - 1
     | _ -> assert false
   in
-  ignore (Input.read_line ());
+  ignore (Input2.read_line ());
   let rules = ~%[] in
-  Input.fold_lines (fun acc l ->
+  Input2.lines () |> Iter.iter (fun l ->
       match String.split_on_char ' ' l with
-        pattern :: _ :: res :: [] ->
+        pattern :: _arrow :: res :: [] ->
         rules.%{Bytes.of_string pattern} <- res.[0]
       | _ -> assert false
-    ) ();
+    );
   pot_line, !min_i, !max_i, rules
 
 let string_of_pots first last pots =
@@ -71,7 +71,7 @@ let simulate rules first last pots n =
 
 let solve_part1 () =
   let pots, first, last, rules = read_input () in
-  let count = simulate rules first last pots 2345 in
+  let count = simulate rules first last pots 20 in
   Solution.result "%d" count
 
 (*
@@ -90,8 +90,7 @@ let compute_cycle rules first last pots n =
     let s' = string_of_pots first' last' new_pots in
     (first', last', s')
   in
-  let equal (f1, l1, s1) (f2, l2, s2) =
-    (l1 - f1) == (l2 - f2) || s1 = s2
+  let equal (_f1, _l1, s1) (_f2, _l2, s2) = String.equal s1 s2
   in
   let lam, mu, (first', last', s) = Misc.find_cycle equal f (first, last, string_of_pots first last pots) in
   if n <= mu then simulate rules first last pots n (* Just in case we were asked a value before the cycle *)

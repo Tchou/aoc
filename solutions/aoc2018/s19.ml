@@ -7,7 +7,7 @@ let ops_by_name = List.map
        (fun a b c rsrc -> ignore @@ op rsrc rsrc a b c)) S16.ops
 
 let read_input () =
-  let reg_line = Input.read_line () in
+  let reg_line = Input2.read_line () in
   let ip_reg = Scanf.sscanf reg_line "#ip %d" Fun.id in
   let prog =
     Input.fold_lines (fun acc line ->

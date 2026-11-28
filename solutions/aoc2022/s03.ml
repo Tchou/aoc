@@ -23,10 +23,12 @@ let find_unique l =
 
 let priority c =
   assert ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'));
-  Char.code c - if c >= 'a' then Char.code 'a' + 1 else Char.code 'A' + 27
+  let n = Char.code c in
+  if c >= 'a' then n - Char.code 'a' + 1 else n - Char.code 'A' + 27
 
 let solve_part1 () =
-  Input.fold_lines
+  Input2.lines ()
+  |> Iter.fold
     (fun total s ->
        let l = String.length s / 2 in
        total + priority (find_unique String.[ sub s 0 l; sub s l l ]))
@@ -35,9 +37,9 @@ let solve_part1 () =
 let solve_part2 () =
   let rec loop total =
     match
-      let l1 = Input.read_line () in
-      let l2 = Input.read_line () in
-      let l3 = Input.read_line () in
+      let l1 = Input2.read_line () in
+      let l2 = Input2.read_line () in
+      let l3 = Input2.read_line () in
       [ l1; l2; l3 ]
     with
     | l -> loop (total + priority (find_unique l))

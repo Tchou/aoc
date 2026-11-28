@@ -33,5 +33,4 @@ val eprintf : ('a, Format.formatter, unit) format -> 'a
 val sprintf : ('a, Format.formatter, unit, string) format4 -> 'a
 val fprintf : Format.formatter -> ('a, Format.formatter, unit) format -> 'a
 
-val set_for_tty : Format.formatter -> unit
-val unset_for_tty : Format.formatter -> unit
+val reset : unit -> unit

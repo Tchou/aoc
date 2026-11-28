@@ -145,7 +145,7 @@ and score2 op =
 
 
 let solve score =
-  let s = Input.read_line () in
+  let s = Input2.read_line () in
   let b = Bits.make s in
   let _, op = parse_packet b 0 in
   let n = score op in

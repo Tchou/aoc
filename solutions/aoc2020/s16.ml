@@ -14,14 +14,14 @@ let read_input () =
       []
   in
   let my_ticket =
-    Input.read_line () |> ignore;
-    Input.read_line ()
+    Input2.read_line () |> ignore;
+    Input2.read_line ()
     |> String.split_on_char ','
     |> List.map int_of_string
   in
   let other_tickets =
-    Input.read_line () |> ignore;
-    Input.read_line () |> ignore;
+    Input2.read_line () |> ignore;
+    Input2.read_line () |> ignore;
     Input.list_fields ',' (List.map int_of_string)
   in
   intervals, my_ticket, other_tickets

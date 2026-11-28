@@ -178,7 +178,7 @@ let read_line s =
 
 let read_input () = 
   let init = Array.make 4 [] in
-  Input.fold_lines (fun () s -> let n, d = read_line s in init.(n) <- d) ();
+  Input2.lines () |> Iter.iter (fun s -> let n, d = read_line s in init.(n) <- d);
   init
 
 let build_config init =

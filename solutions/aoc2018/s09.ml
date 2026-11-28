@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Scanf.sscanf (Input.read_line ())
+  Scanf.sscanf (Input2.read_line ())
     "%d players; last marble is worth %d points"
     (fun d1 d2 -> (d1, d2))
 

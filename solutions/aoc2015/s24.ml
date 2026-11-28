@@ -56,7 +56,7 @@ let split_in_k k numbers =
   in
   res
 let read_input () =
-  Input.list_scan "%d" Fun.id
+  Input2.scan "%d" Fun.id |> Iter.to_list
 
 let solve k () =
   let l = read_input () in

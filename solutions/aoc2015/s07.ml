@@ -19,7 +19,8 @@ let read_op s =
 
 let read_input () =
   let graph = ~%[] in
-  Input.fold_fields ' ' (fun () l ->
+  Input2.fields ' ' 
+  |> Iter.iter (fun l ->
       let dst, expr =
         match l with
         | [op; "->"; dst] -> dst, Cst (read_op op)
@@ -34,7 +35,7 @@ let read_input () =
         | [ "NOT"; op; "->"; dst] -> dst, Unop(Not, read_op op)
         | _ -> assert false
       in
-      graph.%{dst} <- expr) ();
+      graph.%{dst} <- expr);
   graph
 
 let eval_op env op = 

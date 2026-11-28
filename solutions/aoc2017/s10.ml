@@ -3,7 +3,7 @@ open Syntax
 include Solution.Default
 
 let read_input () =
-  Input.read_line ()
+  Input2.read_line ()
   |> String.split_on_char ','
   |> List.map int_of_string
 
@@ -74,6 +74,6 @@ let knot_hash s =
 
 
 let solve_part2 () =
-  let s = Input.read_line () in
+  let s = Input2.read_line () in
   let h = knot_hash s in
   Solution.result "%a" Format.pp_print_bytes h

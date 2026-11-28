@@ -14,9 +14,10 @@ include Solution.Default
 
 let compute_mod i x y = ((x-(y+i) mod x), x)
 let read_input () =
-  Input.list_scan
+  Input2.scan
     "Disc #%d has %d positions; at time=0, it is at position %d."
     compute_mod
+  |> Iter.to_list
 
 
 let solve o =

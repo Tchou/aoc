@@ -70,7 +70,8 @@ type scanner = { id : int;
                  beacons : PointSet.t }
 let load_input () =
   let scanners, id, _ =
-    Input.fold_lines (fun (acc, id, beacons) line ->
+    Iter.snoc (Input2.lines ()) ""  (* Add last empty line *)
+    |> Iter.fold (fun (acc, id, beacons) line ->
         if line = "" then
           {id; beacons}::acc, (-1),PointSet.empty
         else if String.starts_with ~prefix:"---" line then
@@ -82,7 +83,6 @@ let load_input () =
                PointSet.add Point.{x;y;z} beacons))
       ) ([], -1,PointSet.empty)
   in
-  assert (id = -1);
   scanners |> List.rev |> Array.of_list
 
 let apply l p = List.fold_left (fun acc f -> f acc) p l

@@ -16,7 +16,7 @@ open Syntax
         43  44   45   46   47   48   49
 
 
-  Observer that the lower right corner is : 
+  Observe that the lower right corner is : 
   (2n+1)^2, at coordinates (n,-n).
   Given a number 's' on the spiral, we can start
   at the right of the corner where s is, and look for it.
@@ -102,11 +102,11 @@ let find_larger_than n =
   loop 0 
 
 let solve_part1 () =
-  let s = Input.read_line () |> String.trim |> int_of_string in
+  let s = Input2.read_line () |> String.trim |> int_of_string in
   let x, y = coord_of_pos s in
   Solution.result "%d" (abs x + abs y)
 
 let solve_part2 () =
-  let s = Input.read_line () |> String.trim |> int_of_string in
+  let s = Input2.read_line () |> String.trim |> int_of_string in
   let n = find_larger_than s in
   Solution.result "%d" n

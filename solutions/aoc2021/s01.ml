@@ -9,9 +9,9 @@ let solve_part1 () =
   |> Solution.result "%d"
 
 let solve_part2 () =
-  let a0 = Input.read_line () |> int_of_string in
-  let a1 = Input.read_line () |> int_of_string in
-  let a2 = Input.read_line () |> int_of_string in
+  let a0 = Input2.read_line () |> int_of_string in
+  let a1 = Input2.read_line () |> int_of_string in
+  let a2 = Input2.read_line () |> int_of_string in
   let window = [|a0; a1; a2|] in
   let sum = a0 + a1 + a2 in
   Input.fold_scan "%d" (fun (count, sum) d ->

@@ -20,9 +20,7 @@ let incr_bytes b plen ridx =
   in
   loop !ridx
 
-let read_input () =
-  Input.list_scan "%s" Fun.id 
-  |> List.hd
+let read_input () = Input2.read_line () 
 
 let is_valid md =
   String.unsafe_get md 0 = '\x00' &&

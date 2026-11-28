@@ -1,7 +1,6 @@
 open Utils
 include Solution.Default
-let read_input () =
-  Input.list_lines Fun.id
+let read_input () = Input2.lines ()
 
 let is_vowel c =
   c = 'a' || c = 'e' || c = 'i' || c = 'o' || c = 'u'
@@ -51,7 +50,7 @@ let is_valid2 s =
   loop 0 (String.length s - 2) false false
 
 let count_valid is_valid l =
-  Iter.(list l |> count_if is_valid)
+  Iter.(l |> count_if is_valid)
 
 let solve f () =
   let l = read_input () in

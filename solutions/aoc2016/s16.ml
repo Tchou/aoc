@@ -40,7 +40,7 @@ let find_crc t len =
   let s = String.init size (fun i -> crc t (i*p2) p2) in
   s
 
-let read_input () = Input.read_line ()
+let read_input () = Input2.read_line ()
 
 
 let solve len =

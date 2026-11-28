@@ -5,10 +5,14 @@ include Solution.Default
 let read_repl s =
   Scanf.sscanf s "%s => %s" (fun x y -> (x,y))
 let read_input () =
-  let repls = 
-    InputUntil.list_lines (fun s -> if s <> "" then Some s else None)
+  let repls =
+    Iter.(
+      Input2.lines () 
+      |> map (fun s -> if s = "" then break () else s) 
+      |> to_list
+    )
   in
-  let mol = Input.read_line () in
+  let mol = Input2.read_line () in
   let t = ~%[] in
   repls |> List.iter (fun s ->
       let src, dst = read_repl s in

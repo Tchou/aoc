@@ -4,9 +4,10 @@ include Solution.Default
 
 let read_input () =
   let dist = ~%[] in
-  Input.fold_scan "%s to %s = %d" (fun () s1 s2 d ->
+  Input2.scan "%s to %s = %d" (fun s1 s2 d ->
       dist.%{s1} <- (s2, d) :: (dist.%?{s1} or []);
-      dist.%{s2} <- (s1, d) :: (dist.%?{s2} or [])) ();
+      dist.%{s2} <- (s1, d) :: (dist.%?{s2} or []))
+  |> Iter.force;
   dist
 
 let enumerate_paths f graph =

@@ -9,8 +9,9 @@ let read_props s =
         [ n; v] -> String.(trim n, trim v |> int_of_string)
       | _ -> assert false)
 let read_input () =
-  Input.list_scan "Sue %d:%[^\n]"
+  Input2.scan "Sue %d:%[^\n]"
     (fun n p -> n, read_props p)
+
 
 let constraints1 =  [
   "children", ((=)3);
@@ -43,7 +44,7 @@ let compatible constraints (_, props) =
       not (List.exists (fun (cn, f) -> cn = pn && not (f pv)) constraints)
     )
 let find_sue constraints sue_list =
-  match List.filter (compatible constraints) sue_list with
+  match Iter.(filter (compatible constraints) sue_list |> to_list)  with
     [ (n, _) ] -> n
   | l -> fail "%d sues remaining" (List.length l)
 

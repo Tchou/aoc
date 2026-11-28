@@ -49,8 +49,8 @@ let read_instr = function
   | l -> fail "Parse_error: %s" (String.concat " " l)
 
 let read_input () =
-  Input.list_fields ' ' read_instr
-  |> Array.of_list
+  Input2.fields ' '
+  |> Iter.map read_instr |> Iter.to_array
 
 let solve reg_c =
   let prog = read_input () in

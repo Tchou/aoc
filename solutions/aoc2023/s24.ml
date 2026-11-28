@@ -73,7 +73,7 @@ let comp inf sup arr  =
 let solve_part1 () =
   load_input ()
   |> comp (float 200000000000000) (float 400000000000000)
-  |> Solution.result "%d\n"
+  |> Solution.result "%d"
 
 (* Equation of our rock:
    x = xr t + vxr

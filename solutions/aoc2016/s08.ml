@@ -7,7 +7,8 @@ let display = Array.make_matrix 6 50 false
 type instr = Rect | Row | Col
 
 let read_input () =
-  Input.list_lines (fun s ->
+  Input2.lines () 
+  |> Iter.map (fun s ->
       let open Scanf in
       if String.starts_with ~prefix:"rect" s then sscanf s "rect %dx%d" (fun i j -> (Rect, (i, j)))
       else if String.starts_with ~prefix:"rotate r" s then sscanf s "rotate row y=%d by %d" (fun i j -> (Row, (i, j)))
@@ -52,7 +53,7 @@ let show () =
   Buffer.contents buf
 
 let eval l =
-  List.iter (fun (i, (x, y)) ->
+  Iter.iter (fun (i, (x, y)) ->
       match i with
         Rect -> mk_rect x y
       | Col -> rotate_col x y

@@ -88,7 +88,7 @@ let md5_n n s =
   digest_to_buff s;
   loop n
 
-let read_input () = Input.read_line () 
+let read_input () = Input2.read_line () 
 
 let solve rounds = 
   let s = read_input () in

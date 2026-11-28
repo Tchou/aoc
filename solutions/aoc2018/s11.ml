@@ -14,7 +14,7 @@ let cell sn x y =
 (* https://en.wikipedia.org/wiki/Summed-area_table *)
 
 let read_input () =
-  let sn = Input.read_line () |> int_of_string in
+  let sn = Input2.read_line () |> int_of_string in
   let g_sum = G.init 301 (fun _ -> Array.make 301 0) in
   G.iter_from  (fun (x, y) _ ->
       g_sum.G.!(x, y) <-

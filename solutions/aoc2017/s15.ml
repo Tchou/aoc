@@ -7,8 +7,8 @@ let read_input () =
     format_from_string
       "Generator %s starts with %d" "%s%d"
   in
-  let a = sscanf (Input.read_line ()) fmt (fun _ d -> d) in
-  let b = sscanf (Input.read_line ()) fmt (fun _ d -> d) in
+  let a = sscanf (Input2.read_line ()) fmt (fun _ d -> d) in
+  let b = sscanf (Input2.read_line ()) fmt (fun _ d -> d) in
   a, b
 
 let gen mult base = (mult * base) mod 2147483647

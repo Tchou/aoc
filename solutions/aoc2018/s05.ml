@@ -1,7 +1,7 @@
 open Utils
 include Solution.Default
 
-let read_input () = Input.read_line ()
+let read_input () = Input2.read_line ()
 
 let is_opposite c1 c2 =
   abs (Char.code c1 - Char.code c2) = 32

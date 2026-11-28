@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input.list_scan "%d-%d" (fun x y -> assert (x <= y); x, y)
+  Input2.scan "%d-%d" (fun x y -> assert (x <= y); x, y)
 
 let add (x, y) l =
   let rec loop (x, y) l =
@@ -28,7 +28,7 @@ let min_outside l =
   in
   loop 0 l
 
-let merge l = List.fold_left (fun acc e -> add e acc) [] l
+let merge l = Iter.fold (fun acc e -> add e acc) [] l
 let cardinal l = 
   List.fold_left (fun acc (x, y) -> acc + (y-x+1)) 0 l
 

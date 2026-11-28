@@ -9,19 +9,19 @@ module Cmap = Map.Make(struct type t = Grid.position
   end)
 
 let read_input () =
-  Input.read_line () |> ignore;
-  Input.read_line () |> ignore;
+  Input2.read_line () |> ignore;
+  Input2.read_line () |> ignore;
   let max_x = ref min_int in
   let max_y = ref min_int in
   let empty = ref (-1, -1) in
   let t = ref Cmap.empty in 
-  Input.fold_scan "/dev/grid/node-x%d-y%d %dT %dT %dT %d%%"
-    (fun () x y total used _avail _usep -> 
+  Input2.scan "/dev/grid/node-x%d-y%d %dT %dT %dT %d%%"
+    (fun x y total used _avail _usep -> 
        t := Cmap.add (x, y) (used, total) !t;
        if used = 0 then (assert (!empty = (-1,-1)); empty := (x, y));
        max_x := max !max_x x;
        max_y := max !max_y y;
-    ) ();
+    ) |> Iter.force ;
   !t,!max_x + 1,!max_y + 1, !empty
 
 let viable g =

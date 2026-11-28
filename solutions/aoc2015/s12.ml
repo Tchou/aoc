@@ -3,7 +3,7 @@ open Yojson
 include Solution.Default
 
 let read_input () = 
-  Input.read_line ()
+  Input2.read_line ()
   |> Basic.from_string
 
 let rec add_integers skip (json : Basic.t) =

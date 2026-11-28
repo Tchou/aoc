@@ -10,7 +10,7 @@ let split_line s =
   List.partition (fun _ -> let p = !pos in incr pos; p mod 2 = 0) l
 
 let read_input () = 
-  Input.list_lines split_line
+  Input2.lines () |> Iter.map split_line
 
 let is_abba s i = s.[i] = s.[i+3] &&
                   s.[i+1] = s.[i+2] &&
@@ -26,7 +26,7 @@ let has_abba s =
 let has_tls (lp, ln) =
   List.exists has_abba lp && not (List.exists has_abba ln) 
 
-let count_tls l = Iter.(l |> list |> count_if has_tls)
+let count_tls l = Iter.(l |> count_if has_tls)
 
 let solve_part1 () =
   let l = read_input () in
@@ -54,7 +54,7 @@ let has_ssl (lp, ln) =
     List.iter (collect_aba hp) lp;
     Iter.(hp |> keys |> exists (fun s -> hn %? (invert_aba s)))
   end
-let count_ssl l = Iter.(l |> list |> count_if has_ssl)
+let count_ssl l = Iter.(l |> count_if has_ssl)
 
 let solve_part2 () =
   let l = read_input () in

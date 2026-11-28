@@ -2,7 +2,7 @@ open Utils
 
 include Solution.Default
 let solve_part1 () =
-  let s = Input.read_line () in
+  let s = Input2.read_line () in
   let acc = Array.make (String.length s) 0 in
   String.iteri (fun i c -> acc.(i) <- if c = '0' then -1 else 1) s;
   Input.fold_lines (fun () s ->

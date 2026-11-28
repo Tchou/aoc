@@ -45,7 +45,7 @@ let render map =
   for y = !min_y to !max_y do
     for x = !min_x to !max_x do
       let color = map.%?{x, y} or 0 in
-      if color = 1 then Ansi.(Solution.result "%a %a" bg green clear color)
+      if color = 1 then Ansi.(Solution.result "%a\u{2588}%a" bg green clear color)
       else Solution.result " "
     done;
     Solution.result "\n%!"

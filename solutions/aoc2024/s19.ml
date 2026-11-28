@@ -6,13 +6,13 @@ let comp_length s1 s2 =
   let c = compare (String.length s2) (String.length s1) in
   if c <> 0 then c  else compare s1 s2
 let read_input () =
-  let s = Input.read_line () in
+  let s = Input2.read_line () in
   let ls = String.split_on_char ',' s in
   let map = ~%[] in
   List.iter (fun s -> let s = String.trim s in
               map.%{s.[0]} <- List.sort comp_length (s :: (map.%?{s.[0]} or []));
             ) ls;
-  let  _ = Input.read_line () in
+  let  _ = Input2.read_line () in
 
   map, Input.list_lines Fun.id
 

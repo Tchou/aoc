@@ -69,6 +69,7 @@ let mode, set_mode =
   (fun () -> !m), (fun s -> m := s) 
 
 let exec l =
+  Ansi.reset ();
   let variant = match l with
       [ _; _; _; v] -> v
     | _ -> "default"

@@ -10,7 +10,8 @@ let read_coord c =
     [ x; y ] -> int_of_string x, int_of_string y
   | _ -> assert false
 let read_input () =
-  Input.list_fields ' ' (function 
+  Input2.fields ' ' 
+  |> Iter.map (function 
         ["turn"; "on"; c1; "through"; c2 ] -> On, read_coord c1, read_coord c2
       | ["turn"; "off"; c1; "through"; c2 ] -> Off, read_coord c1, read_coord c2
       | ["toggle"; c1; "through"; c2 ] -> Toggle, read_coord c1, read_coord c2
@@ -41,7 +42,7 @@ let eval_cmd2 = function
   | Toggle -> (fun n -> n+2)
 
 let apply_commands eval_cmd grid cmd =
-  cmd |> List.iter (fun (i, c1, c2) ->
+  cmd |> Iter.iter (fun (i, c1, c2) ->
       apply_range grid (eval_cmd i) c1 c2
     )
 

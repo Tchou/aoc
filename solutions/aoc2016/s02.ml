@@ -24,11 +24,11 @@ let get_digit keypad pos s =
        move keypad pos (map_dir c)
     ) pos s
 
-let read_input () = Input.list_lines Fun.id
+let read_input () = Input2.lines ()
 
 let compute_code start keypad lines =
   let b = Buffer.create 16 in
-  lines |> List.fold_left (fun pos s ->
+  lines |> Iter.fold (fun pos s ->
       let pos' = get_digit keypad pos s in
       Buffer.add_char b keypad.G.!(pos');
       pos' 

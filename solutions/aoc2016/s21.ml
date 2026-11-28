@@ -62,7 +62,7 @@ type op =
 
 let int = int_of_string
 let read_input () =
-  Input.list_fields ' ' (
+  Input2.fields ' ' |> Iter.map (
     function
       [ "swap"; "position"; x; "with"; "position"; y ] -> Swap_position (int x, int y)
     | [ "swap"; "letter"; x; "with"; "letter"; y ] -> Swap_letter (x.[0], y.[0])
@@ -119,12 +119,12 @@ let invert_op s = function
 
 let apply s l =
   let b = Bytes.of_string s in
-  List.iter (fun op -> eval_op op b) l;
+  Iter.iter (fun op -> eval_op op b) l;
   Bytes.to_string b
 
 let reverse s l =
   let b = Bytes.of_string s in
-  List.iter (fun op -> eval_op (invert_op b op) b) (List.rev l);
+  List.iter (fun op -> eval_op (invert_op b op) b) (Iter.to_list_rev l);
   Bytes.to_string b
 
 let solve_part1 () =

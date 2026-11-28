@@ -4,7 +4,7 @@ include Solution.Default
   Brute-force works well enough.
 *)
 let read_input () =
-  Input.read_line ()
+  Input2.read_line ()
   |> String.split_on_char ','
   |> List.map 
     (fun s -> 

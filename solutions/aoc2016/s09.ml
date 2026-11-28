@@ -3,7 +3,9 @@ include Solution.Default
 
 let read_input () = 
   let b = Buffer.create 16 in
-  Input.fold_lines (fun () s -> Buffer.add_string b s) ();
+  Input2.lines () 
+  |> Iter.iter (fun s -> Buffer.add_string b s);
+  
   Buffer.contents b
 
 

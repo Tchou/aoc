@@ -4,9 +4,9 @@ open Utils
 include Solution.Default
 
 let input1() =
-  let timestamp = Input.read_line () |> int_of_string in
+  let timestamp = Input2.read_line () |> int_of_string in
   let bus_ids =
-    Input.read_line ()
+    Input2.read_line ()
     |> String.split_on_char ','
     |> List.filter_map int_of_string_opt
   in
@@ -29,9 +29,9 @@ let solve_part1 () =
 module ZMath = MathGen(Z)
 
 let solve_part2 () =
-  let _ = Input.read_line () in
+  let _ = Input2.read_line () in
   let _, l =
-    Input.read_line ()
+    Input2.read_line ()
     |> String.split_on_char ','
     |> List.fold_left (fun (acc_i, acc_l) s ->
         if s = "x" then Z.succ acc_i , acc_l

@@ -110,7 +110,6 @@ let read_until f cast =
 let read cast =
   read_until (fun _ -> false) cast
 
-
 module Make(L : LINE) = struct
 
   type elt = L.elt

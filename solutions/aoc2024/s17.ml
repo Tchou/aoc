@@ -55,11 +55,11 @@ let eval code state =
 let read_input () =
   let state = mk_state () in
   let open Scanf in
-  sscanf (Input.read_line ()) "Register A: %d" (fun n -> state.a <- n);
-  sscanf (Input.read_line ()) "Register B: %d" (fun n -> state.b <- n);
-  sscanf (Input.read_line ()) "Register C: %d" (fun n -> state.c <- n);
-  Input.read_line () |> ignore;
-  sscanf (Input.read_line ()) "Program: %s" (fun s ->
+  sscanf (Input2.read_line ()) "Register A: %d" (fun n -> state.a <- n);
+  sscanf (Input2.read_line ()) "Register B: %d" (fun n -> state.b <- n);
+  sscanf (Input2.read_line ()) "Register C: %d" (fun n -> state.c <- n);
+  Input2.read_line () |> ignore;
+  sscanf (Input2.read_line ()) "Program: %s" (fun s ->
       s
       |> String.split_on_char ','
       |> String.concat "", state)

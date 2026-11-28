@@ -300,7 +300,6 @@ struct
   let display ?(colbreaks=([],0)) keypads code punch_level progress count total =
     let buf = Buffer.create 16 in
     let fmt = Format.formatter_of_buffer buf in
-    let () = Ansi.set_for_tty fmt in
     let col_width = snd colbreaks in
     let colbreaks = ref (List.sort_uniq compare (max_int::(fst colbreaks))) in
     let cols = ref [] in

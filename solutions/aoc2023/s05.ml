@@ -1,11 +1,12 @@
 open Utils
 include Solution.Default
 
+let debug = add_mode "debug"
 let rec map lst n =
   match lst with
     [] -> n
   | (d, s, l)::_ when n >= s && n < s + l ->
-    Format.printf "Seed %d goes to %d because of %d %d %d\n%!"
+    if debug () then Format.printf "Seed %d goes to %d because of %d %d %d\n%!"
       n ( (n-s) + d) d s l;
     n + (d - s)
   | _ :: ll -> 
@@ -13,11 +14,11 @@ let rec map lst n =
 
 let load_input map =
   let seeds =
-    match String.split_on_char ' ' (Input.read_line ()) with
+    match String.split_on_char ' ' (Input2.read_line ()) with
       [] -> []
     | _ :: l -> List.map int_of_string l
   in
-  let _ = Input.read_line () in (* empty line *)
+  let _ = Input2.read_line () in (* empty line *)
   let maps,accl =
     Input.fold_lines (fun (accf, accl) ->  function
           "" -> ((map (List.rev accl))::accf), []

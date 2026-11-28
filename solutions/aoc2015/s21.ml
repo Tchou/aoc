@@ -79,7 +79,8 @@ let maximize_loss boss php =
 
 let read_input () =
   match
-    Input.list_scan "%[^:]: %d" (fun _ i -> i)
+    Input2.scan "%[^:]: %d" (fun _ i -> i)
+    |> Iter.to_list
   with 
     [hp; d; a] -> (hp, d, a)
   | _ -> assert false

@@ -39,7 +39,6 @@ let e_iter iter l =
   Ephemeral{ f = (fun f -> iter f l)}
 
 
-
 let of_iter = e_iter
 
 let map f (it : 'a t)  : 'b t =
@@ -77,6 +76,11 @@ let keys h =
 let values h =
   e_iter (fun f -> Hashtbl.iter (fun _ v -> f v)) h
 let option o = p_iter Option.iter o
+
+let fun_ ?(persistent=false) f =
+  if persistent then Persistent{f}
+  else Ephemeral{f}
+
 let count it =
   let c = ref 0 in
   it @. (fun _ -> incr c);
@@ -176,6 +180,19 @@ let fold f (init : 'b) (it : 'a t) =
   it @. (fun x -> acc := f !acc x);
   !acc
 
+let force : unit t -> unit =
+  fun it -> fold (fun () () -> ()) () it
+
+let fold_while f (init : 'b) (it : 'a t) =
+  let acc = ref init in
+  let () = try
+      it @. (fun x -> let b,a = f !acc x in
+              acc := a;
+              if not b then raise_notrace Exit;
+            )
+    with Exit -> ()
+  in !acc
+
 let to_list_rev_len it =
   let acc = ref [] in
   let len = ref 0 in
@@ -242,7 +259,8 @@ let swap a i j =
   a.(j) <- tmp
 
 let rec perm_aux f k a =
-  if k = 1 then
+  if k <= 0 then ()
+  else if k = 1 then
     f (Array.to_list a)
   else begin
     perm_aux f (k-1) a;
