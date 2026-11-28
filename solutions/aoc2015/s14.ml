@@ -20,7 +20,7 @@ let max_dist duration l =
 let solve_part1 () =
   let reindeers = read_input () in
   let n = max_dist 2503 reindeers in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let run_race duration reindeers =
   let tbl = ~%(List.map (fun (n,a,b,c) -> n, ((a,b,c), 0, 0)) reindeers) in
@@ -56,4 +56,4 @@ let run_race duration reindeers =
 let solve_part2 () =
   let reindeers = read_input () in
   let n = run_race 2503 reindeers in
-  Solution.printf "%d" n
+  Solution.result "%d" n

@@ -33,7 +33,7 @@ let solve_part1 () =
   Iter.(seeds
         |> list |> map (List.fold_right (@@) (List.rev maps))
         |> min_
-        |> Solution.printf "%d")
+        |> Solution.result "%d")
 
   (*
   For part two, we need to map interval to interval since
@@ -85,4 +85,4 @@ let solve_part2 () =
   let seeds, maps = load_input Fun.id in
   let seeds = make_seeds seeds [] in
   let res = List.fold_left apply_map seeds maps in
-  Iter.(res |> list |> map fst |> min_ |> Solution.printf "%d")
+  Iter.(res |> list |> map fst |> min_ |> Solution.result "%d")

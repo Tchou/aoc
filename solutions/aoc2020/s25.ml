@@ -63,5 +63,5 @@ let solve_part1 () =
   let pk1 = Input.read_line () |> int_of_string in
   let pk2 = Input.read_line () |> int_of_string in
   let n = find_solution pk1 pk2 100 in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part2 () = ()

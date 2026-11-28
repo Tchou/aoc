@@ -46,7 +46,7 @@ let transform1 l =
 let solve_part1 () =
   let l = read_input () in
   let n = transform1 l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let hex_digits = Array.init 256 (Format.sprintf "%02x")
 let knot_hash s =
@@ -76,4 +76,4 @@ let knot_hash s =
 let solve_part2 () =
   let s = Input.read_line () in
   let h = knot_hash s in
-  Solution.printf "%a" Format.pp_print_bytes h
+  Solution.result "%a" Format.pp_print_bytes h

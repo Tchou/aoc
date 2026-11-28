@@ -68,10 +68,10 @@ let solve_part1 () =
   let id = max_asleep map in
   let minute, _ = max_minute id map in
   let n = id * minute in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part2 () =
   let map = read_input () in
   let id, minute = max_asleep_on_minute map in
   let n = id * minute in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

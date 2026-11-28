@@ -178,7 +178,7 @@ let solve part2 =
     |> map int_of_bool
     |> sum int
   in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve false
 

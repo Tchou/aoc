@@ -213,7 +213,7 @@ let find_monsters image =
 let solve trigger =
   let tiles = read_input () in
   let n = try find_arrangement trigger tiles;0 with Found k -> k in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 () =
   let f grid =
     let k = Array.length grid - 1 in

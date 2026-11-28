@@ -82,7 +82,7 @@ let solve prio =
     |> map (eval prio)
     |> sum int
   in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve prio1
 let solve_part2 () = solve prio2

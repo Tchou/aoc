@@ -28,9 +28,9 @@ let solve_part1 () =
   let s = read_input () in
   let l = react (String.explode s) in
   let n = List.length l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part2 () =
   let s = read_input () in
   let n = find_bad_unit (String.explode s) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

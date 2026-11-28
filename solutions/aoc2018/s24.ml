@@ -184,7 +184,7 @@ let fight n1 n2 groups =
 let solve_part1 () =
   let (n1, g1), (n2, g2) = read_input () in
   let _winner, n = fight n1 n2 (g1@g2) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let find_smallest_boost n1 n2 groups =
   let orig_groups = List.map (fun g -> {g with id = g.id}) groups in
@@ -223,5 +223,5 @@ let find_smallest_boost n1 n2 groups =
 let solve_part2 () =
   let (n1, g1), (n2, g2) = read_input () in
   let n = find_smallest_boost n1 n2 (g1@g2) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

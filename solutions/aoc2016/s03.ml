@@ -29,7 +29,7 @@ let solve part1 =
   let l = read_input () in
   let l = if part1 then l else transform l [] in
   let n = count_triangles l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve true
 let solve_part2 () = solve false

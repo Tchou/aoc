@@ -26,6 +26,6 @@ let eval_dial l start part1 =
 let solve part1 () =
   let l = read_input () in
   let n = eval_dial l 50 part1 in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 = solve true
 let solve_part2 = solve false

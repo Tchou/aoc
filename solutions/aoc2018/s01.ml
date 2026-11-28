@@ -9,7 +9,7 @@ let sum l = Iter.(l |> list |> sum int)
 let solve_part1 () =
   let l = read_input () in
   let n = sum l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let repeat numbers =
   let cache = ~%[] in
@@ -29,6 +29,6 @@ let repeat numbers =
 let solve_part2 () =
   let l = read_input () in
   let n = repeat l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 

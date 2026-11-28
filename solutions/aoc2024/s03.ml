@@ -53,7 +53,13 @@ let solve fix =
   let s = read_input () in
   let () = fix s in
   let n = read_muls s in
-  Solution.printf "%d" n
-let solve_part1 () = solve ignore
-let solve_part2 () = solve erase_don't
+  Solution.result "%d" n
+
+let ocamllex = add_mode "ocamllex"
+let solve_part1 () = 
+  if ocamllex () then S03_ocamllex.solve_part1 () 
+  else  solve ignore
+let solve_part2 () = 
+  if ocamllex () then S03_ocamllex.solve_part2 () 
+  else solve erase_don't
 

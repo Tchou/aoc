@@ -80,7 +80,7 @@ let solve f =
       (fun acc n -> acc + find_at_pos cell0 len n)
       0 [ 1000; 2000; 3000 ]
   in
-  Solution.printf "%d" res
+  Solution.result "%d" res
 
 
 let solve_part1 () =

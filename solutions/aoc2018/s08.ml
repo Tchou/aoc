@@ -45,7 +45,7 @@ let solve f =
   let l = read_input () in
   let t = build_tree l in
   let n = f t in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let sum2 t =
   let rec loop t =

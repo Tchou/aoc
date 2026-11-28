@@ -54,7 +54,7 @@ module Algo = GraphAlgo (Graph)
 let find_all g finish targets =
   let finish_map = Algo.dijkstra g finish targets in
   let n = Hashtbl.fold (fun _ (s,_) acc -> min acc s) finish_map max_int in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 
 let solve_part1 () =

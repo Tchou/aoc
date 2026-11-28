@@ -42,7 +42,7 @@ let compute1 num_lines l =
 let solve compute () =
   let data, l = read_input () in
   let n = compute data l in 
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let compute2 data l =
   let data = Array.of_list data in

@@ -37,7 +37,7 @@ let iterate s n =
 let solve n () =
   let s = read_input () in
   let n = iterate s n in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 = solve 40
 let solve_part2 = solve 50

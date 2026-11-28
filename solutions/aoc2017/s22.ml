@@ -36,7 +36,7 @@ let choice2 c dir count =
 let solve f k =
   let map = read_input () in
   let n = spread f map k in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve choice1 10000
 let solve_part2 () = solve choice2 10000000

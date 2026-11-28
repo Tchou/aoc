@@ -19,7 +19,7 @@ let rec add_integers skip (json : Basic.t) =
 let solve skip () =
   let json = read_input () in
   let n = add_integers skip json in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 
 let solve_part1 = solve (Fun.const false)

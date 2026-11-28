@@ -66,8 +66,8 @@ module type GRID = sig
   val (.!()) : t -> position -> elt
   val get_line : t -> int -> line
   val (.!!()) : t -> position -> elt
-  val read_until : ?input:in_channel -> (string -> bool) -> t
-  val read : ?input:in_channel -> unit -> t
+  val read_until : (string -> bool) -> t
+  val read : unit -> t
   val find_from : (elt -> bool) -> t -> position -> position
   val find : (elt -> bool) -> t -> position
 
@@ -91,9 +91,8 @@ module type RWGRID = sig
   val copy : t -> t
 end
 
-let get_input = function Some ic -> ic | None -> Solution.get_input ()
-let read_until ?input f cast =
-  let input = get_input input in
+let read_until f cast =
+  let input = Solution.input () in
   let l = ref [] in
   let s = ref (input_line input) in
   let () =
@@ -108,8 +107,8 @@ let read_until ?input f cast =
   |> List.rev
   |> Array.of_list
 
-let read ?input cast =
-  read_until ?input (fun _ -> false) cast
+let read cast =
+  read_until (fun _ -> false) cast
 
 
 module Make(L : LINE) = struct
@@ -162,11 +161,11 @@ module Make(L : LINE) = struct
     let w = width t in
     List.iter (apply t w h p f) dir8
 
-  let read_until ?(input) f =
-    read_until ?input f L.of_string
+  let read_until f =
+    read_until f L.of_string
 
-  let read ?(input) () =
-    read ?input L.of_string
+  let read () =
+    read L.of_string
 
   let find_from f t (x0, y0) =
     let h = height t in

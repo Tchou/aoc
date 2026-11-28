@@ -62,10 +62,10 @@ let dfs init final prefix =
 let solve_part1 () =
   let prefix = read_input () in
   let s = bfs (0,0) (3,3) prefix in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 
 let solve_part2 () =
   let prefix = read_input () in
   let n = dfs (0,0) (3,3) prefix in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

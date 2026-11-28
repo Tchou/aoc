@@ -165,10 +165,10 @@ let count_steps2 machines =
 let solve_part1 () =
   let machines = read_input () in
   let n = count_steps machines in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part2 () =
   let machines = read_input () in
   let n = count_steps2 machines  in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 

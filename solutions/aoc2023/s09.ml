@@ -32,7 +32,7 @@ let solve dir =
     ) Seq.empty
   |> Iter.seq
   |> Iter.(sum int)
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 let solve_part1 () = solve Fun.id
 
 let solve_part2 () = solve List.rev

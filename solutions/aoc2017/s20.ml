@@ -70,7 +70,7 @@ let closest l = closest 1_000_000_000 l |> fst
 let solve_part1 () =
   let l = read_input () in
   let n = closest l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
   (*
   Two particles colide whenever 
@@ -157,5 +157,5 @@ let count_collisions l =
 let solve_part2 () =
   let l = read_input () in
   let n = count_collisions l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

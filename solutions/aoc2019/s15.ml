@@ -46,10 +46,10 @@ let bfs fill_mode start state =
 let solve_part1 () =
   let code = Intcode.read () in
   let _, _, dist = bfs false (0,0) (Intcode.make_state code) in
-  Solution.printf "%d" dist
+  Solution.result "%d" dist
 let solve_part2 () =
   let code = Intcode.read () in
   let state, tank, _ = bfs false (0,0) (Intcode.make_state code) in
   let _, _, time = bfs true tank state in
-  Solution.printf "%d" time
+  Solution.result "%d" time
 

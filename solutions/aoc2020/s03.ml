@@ -17,9 +17,9 @@ let count_trees d r grid =
 let solve_part1 () =
   load_input ()
   |> count_trees 1 3
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 let solve_part2 () =
   let grid = load_input () in
   let steps = [ 1,1; 1,3; 1,5; 1,7; 2,1 ] in
   List.fold_left (fun acc (d, r) -> acc * count_trees d r grid ) 1 steps
-  |> Solution.printf "%d"
+  |> Solution.result "%d"

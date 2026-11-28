@@ -15,7 +15,7 @@ let count s o =
   !total
 let solve s o =
   let n = count s o in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () =
   let s = read_input () in

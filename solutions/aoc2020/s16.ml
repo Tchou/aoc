@@ -45,7 +45,7 @@ let solve_part1 () =
         |> sum int)
     |> sum int
   in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 
 let is_compatible_interval all_tickets i inter =
@@ -108,4 +108,4 @@ let solve_part2 () =
         n := !n * my_ticket.(i)
     ) arr
   in
-  Solution.printf "%d" !n
+  Solution.result "%d" !n

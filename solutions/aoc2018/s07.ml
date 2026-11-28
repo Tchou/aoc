@@ -34,7 +34,7 @@ let rec sort deps =
 let solve_part1 () =
   let deps = read_input () in
   let s = sort deps in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 
 type worker = { mutable task : char; mutable time : int }
 let simulate cost num_workers deps =
@@ -75,4 +75,4 @@ let simulate cost num_workers deps =
 let solve_part2 () =
   let deps = read_input () in
   let n = simulate 60 5 deps in
-  Solution.printf "%d" n
+  Solution.result "%d" n

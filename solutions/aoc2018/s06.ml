@@ -107,7 +107,7 @@ let safe_area all =
 let solve f =
   let l = read_input () in
   let n = f l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 () = solve largest_area
 let solve_part2 () = solve safe_area
 

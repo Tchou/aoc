@@ -73,5 +73,5 @@ let repeat prog =
 let solve_part1 () =
   let prog = read_input () in 
   let n = repeat prog in 
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part2 () = ()

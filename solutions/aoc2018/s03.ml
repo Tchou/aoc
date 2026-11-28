@@ -82,7 +82,7 @@ let count_inter l =
 let solve_part1 () =
   let l = read_input () in
   let n = count_inter l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let find_single rects =
   List.find (fun (_, r) ->
@@ -92,5 +92,5 @@ let find_single rects =
 let solve_part2 () =
   let l = read_input () in
   let n = find_single l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

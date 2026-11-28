@@ -200,7 +200,7 @@ let run_blueprints f init bps n =
          f acc i geode)
       init bps
   in
-  Solution.printf "%d" res
+  Solution.result "%d" res
 
   let solve_part1 () =
     let blueprints = load_blueprints () in

@@ -117,7 +117,7 @@ let eval_for_var ?sym prog n =
 
 let solve_part1 () =
   let res = eval_for_var (read_prog ()) "root" in
-  Solution.printf "%a" pp_expr res
+  Solution.result "%a" pp_expr res
 
 let solve_part2 () =
   let prog = read_prog () in
@@ -126,5 +126,5 @@ let solve_part2 () =
     let s1 = eval_for_var ~sym:"humn" prog x1 in
     let s2 = eval_for_var ~sym:"humn" prog x2 in
     let f, _e = solve (Frac.int 0) (Binop (s1, Sub, s2)) in
-    Solution.printf "%a" Frac.pp f
+    Solution.result "%a" Frac.pp f
   | _ -> assert false

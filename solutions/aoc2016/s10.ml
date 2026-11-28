@@ -88,10 +88,10 @@ let eval_bots part1 v1 v2 bots =
 let solve_part1 () =
   let bots = read_input () in
   let id = eval_bots true 17 61  bots in
-  Solution.printf "%d" id
+  Solution.result "%d" id
 
 let solve_part2 () =
   let bots = read_input () in
   let id = eval_bots false 17 61  bots in
-  Solution.printf "%d" id
+  Solution.result "%d" id
 

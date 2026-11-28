@@ -23,5 +23,5 @@ let count_fit keys locks =
 let solve_part1 () =
   let keys, locks = read_input () in
   let n = count_fit keys locks in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part2 () = ()

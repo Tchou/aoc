@@ -35,9 +35,9 @@ let read_file f =
 
 let solve_part1 () =
   let n = read_file valid_game in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part2 () =
   let n = read_file cube_power in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

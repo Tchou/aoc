@@ -83,7 +83,7 @@ let solve n =
     ) ();
   let template = repeat map template n in
   let n = score template c0 cn in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve 10
 let solve_part2 () = solve 40

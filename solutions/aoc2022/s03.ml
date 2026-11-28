@@ -31,7 +31,7 @@ let solve_part1 () =
        let l = String.length s / 2 in
        total + priority (find_unique String.[ sub s 0 l; sub s l l ]))
     0
-  |>  Solution.printf "%d" 
+  |>  Solution.result "%d" 
 let solve_part2 () =
   let rec loop total =
     match
@@ -43,5 +43,5 @@ let solve_part2 () =
     | l -> loop (total + priority (find_unique l))
     | exception End_of_file -> total
   in
-  Solution.printf "%d" (loop 0)
+  Solution.result "%d" (loop 0)
 

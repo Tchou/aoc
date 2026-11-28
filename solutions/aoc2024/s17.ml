@@ -67,7 +67,7 @@ let solve_part1 () =
   let code, state = read_input () in
   let () = eval code state in
   let s = display state.stdout in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 
 
 (* if we decode the program from the input:
@@ -117,5 +117,5 @@ let solve_part2 () =
   let a = find_quine code state in
   let () = eval code { state_copy with a } in
   assert (code = (display state_copy.stdout |> String.split_on_char ',' |> String.concat ""));
-  Solution.printf "%d" a
+  Solution.result "%d" a
 

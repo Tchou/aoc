@@ -105,7 +105,7 @@ let solve (module M: Move) =
         | _ -> state
       ) initial moves
   in
-  Solution.printf "%d" (dist s)
+  Solution.result "%d" (dist s)
 
 let solve_part1 () = solve (module Move1)
 let solve_part2 () = solve (module Move2)

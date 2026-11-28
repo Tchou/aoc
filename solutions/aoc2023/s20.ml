@@ -76,7 +76,7 @@ let solve_part1 () =
     low := l + !low;
   done;
   let total = !high * !low in
-  Solution.printf "%d" total
+  Solution.result "%d" total
 
 (* By using the function below which prints the paths
    from rx to broadcaster, we see that the graph has this shape:
@@ -129,6 +129,6 @@ let solve_part2 () =
         ) found;
       if !watch_list = [] then raise Exit
     done;
-    Solution.printf "<SOLUTION NOT FOUND>"
+    Solution.result "<SOLUTION NOT FOUND>"
   with Exit ->
-    Solution.printf "%d" !lcm
+    Solution.result "%d" !lcm

@@ -49,7 +49,7 @@ let gen_rows n s =
 let solve n  =
   let s = read_input () in
   let n = gen_rows n s in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve 40
 let solve_part2 () = solve 400000

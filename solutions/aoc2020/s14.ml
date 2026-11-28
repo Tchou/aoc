@@ -56,7 +56,7 @@ let eval_instrs instrs =
 let solve_part1 () =
   let instrs = read_input () in
   let s = eval_instrs instrs in
-  Solution.printf "%d" s
+  Solution.result "%d" s
 
 type trie =
     Empty
@@ -120,4 +120,4 @@ let solve_part2 () =
       List.fold_left (insert instr.smask) t instr.instrs
     ) Empty instrs in
   let n = sum_trie trie in
-  Solution.printf "%d" n
+  Solution.result "%d" n

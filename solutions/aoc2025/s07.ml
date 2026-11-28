@@ -103,8 +103,6 @@ let pp_full grid =
   done;
   Ansi.(printf "%a%!" move_cursor (1,1))
 
-let modes = "animate" :: modes
-
 let count_splits animate grid =
   if animate then pp_full grid;
   let w = BytesGrid.width grid in
@@ -117,10 +115,12 @@ let count_splits animate grid =
   if animate then Ansi.(printf "%a%!" move_cursor (last+2,1));
   !total
 
+let animate = add_mode "animate"
+
 let solve_part1 () =
   let grid = read_input () in 
-  let n = count_splits (Solution.mode () = "animate") grid in
-  Solution.printf "%d" n
+  let n = count_splits (animate ()) grid in
+  Solution.result "%d" n
 
 (* rewrite as a recursive function + memo *)
 let count_timelines animate grid =     
@@ -161,5 +161,5 @@ let count_timelines animate grid =
 
 let solve_part2 () =
   let grid = read_input () in 
-  let n = count_timelines (Solution.mode () = "animate") grid in
-  Solution.printf "%d" n
+  let n = count_timelines (animate ()) grid in
+  Solution.result "%d" n

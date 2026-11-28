@@ -49,7 +49,7 @@ let solve follow_part =
   let steps = read_input () in
   let (x, y) = follow_part Grid.north steps in
   let d = abs x + abs y in
-  Solution.printf "%d" d
+  Solution.result "%d" d
 
 let solve_part1 () = solve follow1
 let solve_part2 () = solve follow2

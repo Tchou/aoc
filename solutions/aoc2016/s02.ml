@@ -39,6 +39,6 @@ let compute_code start keypad lines =
 let solve start keypad =
   let lines = read_input () in
   let s = compute_code start keypad lines in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 let solve_part1 () = solve (1,1) keypad1
 let solve_part2 () = solve (0,2) keypad2

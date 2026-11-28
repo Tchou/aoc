@@ -27,7 +27,7 @@ let solve valid =
   let entries = load_input () in
   List.fold_left (fun acc t -> acc + if valid t then 1 else 0)
     0 entries
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 
 let solve_part1 () = solve valid1

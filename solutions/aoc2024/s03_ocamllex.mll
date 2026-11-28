@@ -1,6 +1,4 @@
-{open Utils
- include Solution.Default
-}
+{open Utils}
 let digit = ['0'-'9']['0'-'9']?['0'-'9']?
 
 rule mul_reader acc = parse
@@ -33,7 +31,7 @@ and search_do buf = parse
           else lb
   in
   let n = mul_reader 0 lb in
-  Solution.printf "%d" n
+  Solution.result "%d" n
   let solve_part1 () = solve false
   let solve_part2 () = solve true
 

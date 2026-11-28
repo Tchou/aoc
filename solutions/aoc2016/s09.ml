@@ -34,7 +34,7 @@ let rec count_size recursive input i ilen =
 let solve recursive = 
   let b = read_input () in
   let n = count_size recursive b 0 (String.length b) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve false
 let solve_part2 () = solve true

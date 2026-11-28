@@ -17,7 +17,7 @@ let solve_part1 () =
   let code = Intcode.read () in
   let state = Intcode.make_state code in
   let n = scan code in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let dove_tail_search square_size code =
   let test x y =
@@ -75,4 +75,4 @@ let dove_tail_search square_size code =
 let solve_part2 () =
   let code = Intcode.read () in
   let n = dove_tail_search 99 code in
-  Solution.printf "%d" n
+  Solution.result "%d" n

@@ -96,5 +96,5 @@ let solve_part1 () =
   Random.self_init ();
   load_input  ()
   |> solve 1
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 let solve_part2 () = ()

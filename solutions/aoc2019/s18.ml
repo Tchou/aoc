@@ -184,7 +184,7 @@ let solve part1 =
   let grid = G.read () in
   let graph = init part1 grid in
   let n = min_dist (if part1 then 1 else 4) graph in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve true
 let solve_part2 () = solve false

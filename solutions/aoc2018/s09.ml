@@ -28,7 +28,7 @@ let play num_players last_marble =
 let solve c =
   let num_players, last_marble = read_input () in
   let n = play num_players (c * last_marble) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve 1
 

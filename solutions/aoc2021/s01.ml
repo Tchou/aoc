@@ -6,7 +6,7 @@ let solve_part1 () =
   Input.fold_scan "%d" (fun (count, prev) d ->
       (if d > prev then count+1 else count), d) (0, max_int)
   |> fst
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part2 () =
   let a0 = Input.read_line () |> int_of_string in
@@ -22,5 +22,5 @@ let solve_part2 () =
       window.(2) <- d;
       (count, nsum)) (0, sum)
   |> fst
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 

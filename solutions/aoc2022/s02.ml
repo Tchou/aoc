@@ -23,7 +23,7 @@ let solve decide =
          | _ -> total)
       0
   in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let decide2 old_score op_move result =
   let my_move = (op_move + result + 2) mod 3 in

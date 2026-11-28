@@ -112,7 +112,7 @@ end
 let solve_part1 () =
   let start, maze = Maze.load () in
   let n,_ = Maze.simplify maze start in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let part2 verbose =
   let start, maze = Maze.load () in
@@ -127,8 +127,8 @@ let part2 verbose =
         ) l;
       Ansi.printf "\n"
     ) out_maze;
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
-let solve_part2 () = part2 (Solution.mode () = "verbose")
-let modes = "verbose" :: modes
+let verbose2 = add_mode "verbose2"
+let solve_part2 () = part2 (verbose2 ())
 

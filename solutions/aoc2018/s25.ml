@@ -37,5 +37,5 @@ let merge groups =
 let solve_part1 () =
   let points = read_input () in
   let n = merge points in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part2 () = ()

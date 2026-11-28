@@ -34,7 +34,7 @@ let enumerate is_valid key =
 let solve is_valid () =
   let key = read_input () in
   let n = enumerate is_valid key in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 = solve is_valid5
 let solve_part2 = solve is_valid6

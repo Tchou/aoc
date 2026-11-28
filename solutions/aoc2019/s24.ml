@@ -37,7 +37,7 @@ let evolve grid =
 let solve_part1 () =
   let grid = G.read () in
   let n = evolve grid in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 module Coord =
 struct
@@ -103,4 +103,4 @@ let iterate grid n =
 let solve_part2 () =
   let grid = G.read () in
   let n = iterate grid 200 in
-  Solution.printf "%d" n
+  Solution.result "%d" n

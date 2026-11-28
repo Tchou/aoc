@@ -44,7 +44,7 @@ let sum order sort updates =
 let solve sort =
   let order, updates = read_input () in
   let n = sum order sort updates in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve is_sorted
 let solve_part2 () = solve sort_ord

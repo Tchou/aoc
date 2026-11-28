@@ -47,7 +47,7 @@ let load_input fp fd =
        let dys_list = fd (numbers s2) in
        acc + count_arrangements puzzle dys_list
     ) 0
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let five s l =
   List.concat [l;s;l;s;l;s;l;s;l]

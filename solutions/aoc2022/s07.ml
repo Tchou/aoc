@@ -68,7 +68,7 @@ let solve compute () =
       root_path
   in
   let t = Dir ~%[ "/", Dir root_dir ] in
-  Solution.printf "%d" (compute t)
+  Solution.result "%d" (compute t)
 
   let solve_part1 = solve (sum_size 100000)
   let solve_part2 = solve (find_dir 70000000 30000000)

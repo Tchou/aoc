@@ -42,11 +42,11 @@ let dump_grid grid =
   for y = 0 to max_y do
     for x = 0 to max_x do
       if grid %? (x, y) then
-        Ansi.(Solution.printf "%a %a" bbg green clear color)
+        Ansi.(Solution.result "%a %a" bbg green clear color)
       else
-        Solution.printf " "
+        Solution.result " "
     done;
-    Solution.printf "\n%!"
+    Solution.result "\n%!"
   done
 let solve_part1 () =
   let grid = read_points () in
@@ -56,7 +56,7 @@ let solve_part1 () =
     | `Y n :: _ -> apply_fold_y grid n
     | _ -> grid
   in
-  Solution.printf "%d" (Hashtbl.length ngrid)
+  Solution.result "%d" (Hashtbl.length ngrid)
 let solve_part2 () =
   let grid = read_points () in
   let instrs = read_instructions () in

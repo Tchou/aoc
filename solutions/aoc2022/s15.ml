@@ -61,7 +61,7 @@ let find_interval _v_min _v_max l =
 let solve_part1 () =
   load_level ()
   |> solve_for_y min_int max_int 10
-  |> count_intervals |> Solution.printf "%d"
+  |> count_intervals |> Solution.result "%d"
 
 let solve_part2 () =
   (* Brute force*)
@@ -78,9 +78,9 @@ let solve_part2 () =
         raise_notrace Exit
       end
     done;
-    Solution.printf "Not_found"
+    Solution.result "Not_found"
   with Exit ->
     let x, y = !point in
     let res = (4000000 * x) + y in
-    Solution.printf "%d" res
+    Solution.result "%d" res
 

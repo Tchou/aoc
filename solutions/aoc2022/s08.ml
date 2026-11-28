@@ -94,7 +94,7 @@ let solve f () =
       []
   in
   let res = Array.of_list (List.rev res) in
-  Solution.printf "%d" (f res)
+  Solution.result "%d" (f res)
 
 let solve_part1 = solve all_count
 let solve_part2 = solve all_scenic_scores

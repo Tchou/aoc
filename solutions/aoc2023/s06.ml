@@ -37,10 +37,10 @@ let solve_equation t r =
 let solve_part1 () =
   let times, records = load_input read_numbers in
   List.fold_left2 (fun acc t r -> acc * solve_equation t r) 1 times records
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part2 () =
   let t, r = load_input read_numbers2 in
   solve_equation t r
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 

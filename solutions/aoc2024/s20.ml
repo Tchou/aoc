@@ -54,7 +54,7 @@ let find_shortcuts cheat_len limit g start exit =
 let solve md limit =
   let grid, start, exit = read_input () in
   let n = find_shortcuts md limit grid start exit in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve 2 100
 let solve_part2 () = solve 20 100

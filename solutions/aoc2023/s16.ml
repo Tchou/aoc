@@ -98,7 +98,7 @@ let run start dir grid =
 let solve_part1 () =
   load_input ()
   |> run (0,0) Right
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part2 () =
   let grid = load_input () in
@@ -113,4 +113,4 @@ let solve_part2 () =
     n := max !n (run (0, c) Down grid);
     n := max !n (run (alen-1, c) Up grid);
   done;
-  Solution.printf "%d" !n
+  Solution.result "%d" !n

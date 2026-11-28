@@ -56,7 +56,7 @@ let count_valid is_valid l =
 let solve f () =
   let l = read_input () in
   let n = count_valid f l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 = solve is_valid1
 let solve_part2 = solve is_valid2

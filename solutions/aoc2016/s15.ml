@@ -26,6 +26,6 @@ let solve o =
     | Some (x, y) -> let i = 1 + List.length l in [compute_mod i x y]
   in
   let a, _ = Math.solve_crt (l @ extra) in
-  Solution.printf "%d" a 
+  Solution.result "%d" a 
 let solve_part1 () = solve None
 let solve_part2 () = solve (Some (11, 0))

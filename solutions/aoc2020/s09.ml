@@ -56,9 +56,9 @@ let solve_part1 () =
   load_input ()
   |> find_number 25
   |> snd
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 let solve_part2 () =
   let tab = load_input () in
   let i, v = find_number 25 tab in
   find_subset_before tab i v
-  |> Solution.printf "%d"
+  |> Solution.result "%d"

@@ -42,7 +42,7 @@ let count_valid_numbers valid_number i j =
 let solve f =
   let n1, n2 = read_input () in
   let n = count_valid_numbers f n1 n2 in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve valid_number1
 

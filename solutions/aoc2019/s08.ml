@@ -55,17 +55,17 @@ let flatten layers =
   done;
   Array.iter (fun b ->
       Bytes.iter (fun c ->
-          if c = '0' then Solution.printf " "
-          else Ansi.(Solution.printf "%a %a" bg green clear color)
+          if c = '0' then Solution.result " "
+          else Ansi.(Solution.result "%a %a" bg green clear color)
         ) b;
-      Solution.printf "\n%!"
+      Solution.result "\n%!"
     ) base
 
 
 let solve_part1 () =
   let layers = read_input () in
   let n = count_12 layers in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part2 () =
   let layers = read_input () in
   flatten layers

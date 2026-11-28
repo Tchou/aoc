@@ -89,7 +89,7 @@ let solve part2 () =
       if false then Format.printf "%a\n%!" pp_path p;
       min_len := min !min_len Iter.(p |> list |> map snd |> sum int)
     ) graph locs;
-  Solution.printf "%d" !min_len
+  Solution.result "%d" !min_len
 
 let solve_part1 = solve false
 let solve_part2 = solve true

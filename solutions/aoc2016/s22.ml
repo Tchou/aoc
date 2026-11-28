@@ -38,7 +38,7 @@ let viable g =
 let solve_part1 () =
   let g, width, height, empty = read_input () in
   let n = viable g in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 
 module Config : sig 
@@ -164,5 +164,5 @@ let shortest_path_opt map width height empty =
 let solve_part2 () =
   let map, width, height, empty = read_input () in
   let n = shortest_path_opt map width height empty in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

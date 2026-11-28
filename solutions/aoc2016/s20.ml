@@ -36,11 +36,11 @@ let solve_part1 () =
   let l = read_input () in
   let l = merge l in
   let n = min_outside l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part2 () =
   let l = read_input () in
   let l = merge l in
   let n = (1 lsl 32) - cardinal l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

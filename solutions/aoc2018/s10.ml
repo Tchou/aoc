@@ -36,10 +36,10 @@ let draw_message _ points =
     ) points;
   for y = !y_min to !y_max do
     for x = !x_min to !x_max do
-      if cache %? (x, y) then Ansi.(Solution.printf "%a %a" bg green clear color)
-      else Solution.printf " "
+      if cache %? (x, y) then Ansi.(Solution.result "%a %a" bg green clear color)
+      else Solution.result " "
     done;
-    Solution.printf "\n"
+    Solution.result "\n"
   done
 let find_message draw k points =
   let threshold = k *. float (List.length points) in
@@ -56,4 +56,4 @@ let solve draw =
 
 let solve_part1 () = solve draw_message
 
-let solve_part2 () = solve (fun n _ -> Solution.printf "%d" n)
+let solve_part2 () = solve (fun n _ -> Solution.result "%d" n)

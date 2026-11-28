@@ -85,79 +85,74 @@ end
 (** Input related functions. *)
 module Input :
 sig
-  val set_input : in_channel -> unit
-  (** [set_input ic] sets the default input channel for all the input reading functions.
-      Defaults to [stdin]. *)
-
-  val fold_lines : ?input:in_channel -> ('a -> string -> 'a) -> 'a -> 'a
+  val fold_lines : ('a -> string -> 'a) -> 'a -> 'a
   (** [fold_lines ~input f acc] folds over the lines of [input] if specified
       or to the default input channel (see [set_input])..
   *)
 
-  val fold_substrings : ?input:in_channel -> int ->
+  val fold_substrings : int ->
     ('a -> string list -> 'a) -> 'a -> 'a
   (** [fold_substrings ~input n f acc] folds over the lines of [input] if specified
       or to the default input channel (see [set_input]). The line is split into a list [[s1; ..; sk ]] where
       the [si] have length [n] except for [sk] which may be shorter.
   *)
 
-  val fold_scan : ?input:in_channel ->
-    ('a, Scanf.Scanning.scanbuf, 'b, 'c -> 'd, 'a -> 'e, 'e) format6 ->
+  val fold_scan :     ('a, Scanf.Scanning.scanbuf, 'b, 'c -> 'd, 'a -> 'e, 'e) format6 ->
     ('d -> 'c) -> 'd -> 'd
   (** [fold_scan ~input fmt f acc] folds over the lines of [input] if specified
       or to the default input channel (see [set_input]). Each line is parsed according to [fmt] and the
       results is passed to [f].
   *)
 
-  val fold_fields : ?input:in_channel -> char -> ('a -> string list -> 'a) -> 'a -> 'a
+  val fold_fields : char -> ('a -> string list -> 'a) -> 'a -> 'a
   (** [fold_fields c f acc] folds over the [c] separated lines of [input]
       if specified or to the default input channel (see [set_input]).
   *)
 
-  val fold_chars : ?input:in_channel -> ('a -> char -> 'a) -> 'a -> 'a
+  val fold_chars : ('a -> char -> 'a) -> 'a -> 'a
   (** [fold_chars f acc] folds over the characters of [input] if
       specified or to the default input channel (see [set_input]).
   *)
 
-  val fold_uchars : ?input:in_channel -> ('a -> Uchar.t -> 'a) -> 'a -> 'a
+  val fold_uchars : ('a -> Uchar.t -> 'a) -> 'a -> 'a
   (** [fold_chars f acc] folds over the unicode scalar values of [input], if
       specified or to the default input channel (see [set_input]). The input is assumed to be UTF-8 encoded.
   *)
 
-  val read_line : ?input:in_channel -> unit -> string
+  val read_line : unit -> string
   (** [read_line ()] reads one line of input from [input], if
       specified or to the default input channel (see [set_input]).
   *)
 
-  val read_char : ?input:in_channel -> unit -> char
+  val read_char : unit -> char
   (** [read_line ()] reads one char of input from [input], if
       specified or to the default input channel (see [set_input]).
   *)
 
-  val list_scan : ?input:in_channel -> 
+  val list_scan : 
     ('a, Scanf.Scanning.in_channel,'b,'c -> 'd, 'a -> 'e, 'e ) format6 -> 'c -> 'd list 
 
-  val list_lines : ?input:in_channel -> (string -> 'a) -> 'a list
+  val list_lines : (string -> 'a) -> 'a list
 
-  val list_fields : ?input:in_channel -> char -> (string list -> 'a) -> 'a list
+  val list_fields : char -> (string list -> 'a) -> 'a list
 
 end
 module InputUntil :
 sig
-  val fold_lines : ?input:in_channel -> ('a -> string -> bool*'a) -> 'a -> 'a
+  val fold_lines : ('a -> string -> bool*'a) -> 'a -> 'a
   (** [fold_lines ~input f acc] folds over the lines of [input] if specified
       or to the default input channel (see [set_input]). [f] must returns [true] to continue processing the
       input and [false] to stop.
   *)
 
-  val fold_substrings : ?input:in_channel -> int ->
+  val fold_substrings : int ->
     ('a -> string list -> bool*'a) -> 'a -> 'a
   (** [fold_substrings ~input n f acc] folds over the lines of [input] if specified
       or to the default input channel (see [set_input]). The line is split into a list [[s1; ..; sk ]] where
       the [si] have length [n] except for [sk] which may be shorter.
   *)
 
-  val fold_scan : ?input:in_channel ->
+  val fold_scan : 
     ('a, Scanf.Scanning.scanbuf, 'b, 'c -> bool * 'd, 'a -> 'e, 'e) format6 ->
     ('d -> 'c) -> 'd -> 'd
   (** [fold_scan ~input fmt f acc] folds over the lines of [input] if specified
@@ -166,30 +161,30 @@ sig
       input and [false] to stop.
   *)
 
-  val fold_fields : ?input:in_channel -> char -> ('a -> string list -> bool*'a) -> 'a -> 'a
+  val fold_fields : char -> ('a -> string list -> bool*'a) -> 'a -> 'a
   (** [fold_fields c f acc] folds over the [c] separated lines of [input] if
         specified or to the default input channel (see [set_input]). [f] must returns [true] to continue
         processing the input and [false] to stop.
   *)
 
-  val fold_chars : ?input:in_channel -> ('a -> char -> bool*'a) -> 'a -> 'a
+  val fold_chars : ('a -> char -> bool*'a) -> 'a -> 'a
   (** [fold_chars f acc] folds over the characters of [input] if specified or
         [stdin] by default. [f] must returns [true] to continue processing the
         input and [false] to stop.
   *)
 
-  val fold_uchars : ?input:in_channel -> ('a -> Uchar.t -> bool*'a) -> 'a -> 'a
+  val fold_uchars : ('a -> Uchar.t -> bool*'a) -> 'a -> 'a
   (** [fold_chars f acc] folds over the unicode scalar values of [input], if
       specified or to the default input channel (see [set_input]). The input is assumed to bu UTF-8 encoded.
       [f] must returns [true] to continue processing the input and [false] to stop.
   *)
 
-  val list_scan : ?input:in_channel -> 
+  val list_scan : 
     ('a, Scanf.Scanning.in_channel,'b,'c -> 'd option, 'a -> 'e, 'e ) format6 -> 'c -> 'd list 
 
-  val list_lines : ?input:in_channel -> (string -> 'a option) -> 'a list
+  val list_lines : (string -> 'a option) -> 'a list
 
-  val list_fields : ?input:in_channel -> char -> (string list -> 'a option) -> 'a list
+  val list_fields : char -> (string list -> 'a option) -> 'a list
 
 end
 

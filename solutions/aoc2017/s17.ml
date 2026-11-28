@@ -14,7 +14,7 @@ let gen_buffer step last =
 let solve_part1 () =
   let s = Input.read_line () |> int_of_string in
   let n = gen_buffer s 2017 in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 (* If we anchor our Dll at position 0, we only need to keep track of the position
    where we would insert a number.
@@ -32,4 +32,4 @@ let after_zero step last =
 let solve_part2 () =
   let s = Input.read_line () |> int_of_string in
   let n = after_zero s 50_000_000 in
-  Solution.printf "%d" n
+  Solution.result "%d" n

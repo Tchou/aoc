@@ -59,7 +59,7 @@ let solve joker =
   |> Array.fold_left (fun (i, total) (_, bid) ->
       (i+1, i*bid + total)) (1, 0)
   |> snd
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part1 () = solve false
 let solve_part2 () = solve true

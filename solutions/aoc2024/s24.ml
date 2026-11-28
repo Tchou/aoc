@@ -65,7 +65,7 @@ let solve_part1 () =
           let i = String.sub w 1 2 |> int_of_string in
           acc + (n lsl i)) wires 0
   in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 module Expr =
 struct
@@ -194,4 +194,4 @@ let rule_checker ?(debug=false) wires gates =
 let solve_part2 () =
   let wires, gates = read_input () in
   let s = rule_checker wires gates in
-  Solution.printf "%s" s
+  Solution.result "%s" s

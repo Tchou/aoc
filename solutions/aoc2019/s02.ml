@@ -24,10 +24,10 @@ let solve_part1 () =
   in
   let _ = Intcode.eval state in
   let n = state.Intcode.@(0) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part2 () =
   let code = Intcode.read () in
   let n = find_inputs code in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

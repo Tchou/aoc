@@ -367,7 +367,7 @@ let part1 display =
   let d = int_of_dir dir in
   if display then Ansi.printf "%a@\n%!" (pp_grid ~map:path) grid;
   let res = (1000 * (1 + r)) + (4 * (1 + c)) + d in
-  Solution.printf "%d" res
+  Solution.result "%d" res
 
 let part2 display =
   let grid, moves = load_level () in
@@ -378,8 +378,8 @@ let part2 display =
   let d = int_of_dir dir in
   if display then Ansi.printf "%a@\n%!" (pp_grid ~map:path) grid;
   let res = (1000 * (1 + r)) + (4 * (1 + c)) + d in
-  Solution.printf "%d" res
+  Solution.result "%d" res
 
-let solve_part1 () = part1 (Solution.mode () = "display")
-let solve_part2 () = part2 (Solution.mode () = "display")
-let modes = "display" :: modes 
+let display = add_mode "display"
+let solve_part1 () = part1 (display ())
+let solve_part2 () = part2 (display ())

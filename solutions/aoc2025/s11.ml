@@ -45,10 +45,10 @@ let count_path2 g src dst =
 let solve_part1 () =
   let g = read_input () in
   let n = count_path g "you" "out" [] in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part2 () =
   let g = read_input () in
   let n = count_path2 g "svr" "out"  in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

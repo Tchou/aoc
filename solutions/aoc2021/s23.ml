@@ -196,6 +196,6 @@ let search_dfs grid =
 let solve part1 =
   load_input part1
   |> search_dfs
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 let solve_part1 () = solve true
 let solve_part2 () = solve false

@@ -61,7 +61,7 @@ let read_input () =
 let solve k () =
   let l = read_input () in
   let n = split_in_k k l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 = solve 3
 let solve_part2 = solve 4
 

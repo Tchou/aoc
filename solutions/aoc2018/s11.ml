@@ -54,7 +54,7 @@ let find_max_in_range f t g_sum =
 let solve t f =
   let sn, g = read_input () in
   let (x, y), n = find_max_in_range t f g in
-  Solution.printf "%d,%d,%d" x y n
+  Solution.result "%d,%d,%d" x y n
 
 let solve_part1 () = solve 3 3
 let solve_part2 () = solve 1 300

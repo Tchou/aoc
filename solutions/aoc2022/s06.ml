@@ -15,7 +15,7 @@ let solve n () =
       | _ -> i
       | exception End_of_file -> i
   in
-  Solution.printf "%d" (loop 0 0)
+  Solution.result "%d" (loop 0 0)
 
 let solve_part1 = solve 4
 let solve_part2 = solve 14

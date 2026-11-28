@@ -26,7 +26,7 @@ let compute1, get_result1 =
       target_cycle := 40 + !target_cycle
     end
   in
-  let g1 () = Solution.printf "%d" !total in
+  let g1 () = Solution.result "%d" !total in
   (c1, g1)
 
 let compute2 cur_cycle cur_value =
@@ -34,9 +34,9 @@ let compute2 cur_cycle cur_value =
   let c =
     if cur_value - 1 <= line_pos && line_pos <= cur_value + 1 then "█" else " "
   in
-  if line_pos = 0 then Solution.printf "%3d: " cur_cycle;
-  Solution.printf "%s" c;
-  if line_pos = 39 then Solution.printf "%-3d@\n" cur_cycle
+  if line_pos = 0 then Solution.result "%3d: " cur_cycle;
+  Solution.result "%s" c;
+  if line_pos = 39 then Solution.result "%-3d@\n" cur_cycle
 
 let solve_part1 = solve compute1 get_result1
 

@@ -52,7 +52,7 @@ let bfs limit init final =
 let solve limit final = 
   let _ = read_input () in
   let n = bfs limit (1,1) final in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve max_int (31,39)
 let solve_part2 () = solve 50 (-1, -1)

@@ -61,7 +61,7 @@ let solve with_nat =
   let code = Intcode.read () in
   let network = init_network 50 code in
   let y = run_network with_nat  network in
-  Solution.printf "%d" y
+  Solution.result "%d" y
 let solve_part1 () = solve false
 
 let solve_part2 () = solve true

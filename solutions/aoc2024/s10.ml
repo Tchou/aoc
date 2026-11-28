@@ -33,7 +33,7 @@ let count_paths uniq grid =
 let solve uniq =
   let grid = G.read () in
   let n = count_paths uniq grid in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve true
 let solve_part2 () = solve false

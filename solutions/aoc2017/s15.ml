@@ -36,7 +36,7 @@ let gen_mult m gen =
 let solve gen1 gen2 limit =
   let a, b = read_input () in
   let n = count_matching gen1 gen2 limit a b in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () =
   solve gen gen 40_000_000

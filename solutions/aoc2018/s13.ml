@@ -119,10 +119,11 @@ let race anim part1 tracks carts =
   in
   if anim then Ansi.(printf "%a" clear screen );
   loop carts []
+
+let animate = add_mode "animate"
 let solve part1 =
   let tracks, carts = read_input () in
-  let x, y = race (Solution.mode () = "animate") part1 tracks carts in
-  Solution.printf "%d,%d" x y
+  let x, y = race (animate ()) part1 tracks carts in
+  Solution.result "%d,%d" x y
 let solve_part1 () = solve true
 let solve_part2 () = solve false
-let modes = "animates" :: modes

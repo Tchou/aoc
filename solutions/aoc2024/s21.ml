@@ -251,11 +251,11 @@ let lmap_part2 = (* 26 in total *)
     dir_conf; dir_conf; dir_conf; dir_conf; dir_conf;
   ]
 
+let verbose = add_mode "verbose" 
 let solve ?animate lmap =
   let l = read_input () in
-  let n = score ?animate (Solution.mode () = "verbose") lmap l in
-  Solution.printf "%d" n
-let modes = "verbose"::"animate"::modes
+  let n = score ?animate (verbose ()) lmap l in
+  Solution.result "%d" n
 
 (* Below is only for the animation *)
 
@@ -396,6 +396,8 @@ struct
 
 
 end
+
+let animate = add_mode "animate"
 let solve_part1 () =
   let open Animate in
   let keypads = [|
@@ -405,7 +407,7 @@ let solve_part1 () =
     dir_pad "You !"
   |]
   in
-  let animate = if Solution.mode () = "animate" then
+  let animate = if animate () then
       Some (render ~sleep:0.5 keypads)
     else None
   in
@@ -418,7 +420,7 @@ let solve_part2 () =
   done;
   keypads := { (num_pad ()) with title = "Robot 1" } :: !keypads;
   let keypads = Array.of_list !keypads in
-  let animate = if Solution.mode () = "animate" then
+  let animate = if animate () then
       Some (render ~colbreaks:([3;8;13;18;23],20) keypads)
     else None
   in

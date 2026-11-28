@@ -34,7 +34,7 @@ let count_variants table mol start stop =
 let solve_part1 () =
   let table, mol = read_input () in
   let n = count_variants table mol 0 (String.length mol - 1)|> Hashtbl.length in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 (* For part2, inverting the table and reducing from the end works,
    unexpectedly.
@@ -72,4 +72,4 @@ let count_steps orig_table mol target =
 let solve_part2 () =
   let table, mol = read_input () in
   let n = count_steps table mol "e" in
-  Solution.printf "%d" n
+  Solution.result "%d" n

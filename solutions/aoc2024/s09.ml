@@ -71,7 +71,7 @@ let solve insert =
   let blocks = rle s in
   let files = compact insert blocks in
   let n = checksum files in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve insert_split
 let solve_part2 () = solve insert_fit

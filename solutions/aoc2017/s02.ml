@@ -33,7 +33,7 @@ let sum_divide l =
 let solve f =
   let l = read_input () in
   let n = f l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 () = solve sum_diff_in_max
 
 let solve_part2 () = solve sum_divide

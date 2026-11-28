@@ -31,7 +31,7 @@ let play limit l =
 let solve n =
   let l = read_input () in
   let n = play n l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve 2020
 let solve_part2 () = solve 30000000

@@ -108,7 +108,7 @@ let solve_part1 () =
   let grid = load_input () in
   tilt_north grid;
   score grid
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part2 () =
   let grid_v = load_input () in
@@ -118,5 +118,5 @@ let solve_part2 () =
   for _ = 1 to start + rem do
     do_cycle grid_v grid_h;
   done;
-  Solution.printf "%d" (score grid_v)
+  Solution.result "%d" (score grid_v)
 

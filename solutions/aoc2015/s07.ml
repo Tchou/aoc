@@ -83,11 +83,11 @@ let eval graph final =
 let solve_part1 () =
   let graph = read_input () in
   let n = eval graph "a" in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part2 () = 
   let graph = read_input () in
   let n = eval graph "a" in
   let () = graph.%{"b"} <- Cst (Signal n) in
   let n = eval graph "a" in
-  Solution.printf "%d" n
+  Solution.result "%d" n

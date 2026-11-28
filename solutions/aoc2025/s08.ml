@@ -91,7 +91,7 @@ let merge_until l =
 let solve merge () =
   let l = read_input () in
   let n = merge l in 
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 = solve merge_circuits  
 let solve_part2 = solve merge_until
 

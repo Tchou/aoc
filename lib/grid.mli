@@ -133,10 +133,10 @@ sig
   val (.!!()) : t -> position -> elt
   (** Indexig operator unsafe get *)
 
-  val read_until : ?input:in_channel -> (string -> bool) -> t
+  val read_until : (string -> bool) -> t
   (** Reads an input line-by line. The line is first given to the test function until it returns true. *)
 
-  val read : ?input:in_channel -> unit -> t
+  val read : unit -> t
   (** Reads an input until the end. *)
 
   val find_from : (elt -> bool) -> t -> position -> position

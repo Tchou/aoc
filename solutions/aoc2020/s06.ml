@@ -30,7 +30,7 @@ let solve_part1 () =
   |> list
   |> map count_answers
   |> sum int
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let count_distinct_answers l =
   Bytes.fill tab 0 (Bytes.length tab) '\x00';
@@ -54,7 +54,7 @@ let solve fcount =
   |> list
   |> map fcount
   |> sum int
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part1 () = solve count_answers
 let solve_part2 () = solve count_distinct_answers

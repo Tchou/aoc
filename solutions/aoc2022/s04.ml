@@ -19,7 +19,7 @@ let solve test_interval =
          | _ -> total)
       0
   in
-  Solution.printf "%d" res
+  Solution.result "%d" res
 
 let intersect (a, b) (c, d) = (a <= c && c <= b) || (c <= a && a <= d)
 

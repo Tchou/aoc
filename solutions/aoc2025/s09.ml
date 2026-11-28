@@ -25,7 +25,7 @@ let largest_rectangle t =
 let solve_part1 () =
   let tiles = read_input () in
   let n = largest_rectangle tiles in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let inside_rectangle ((x1 : int), (y1 : int)) (x2, y2) (x, y) =
   let x1, x2 = if x1 > x2 then x2, x1 else x1, x2 in
@@ -87,5 +87,5 @@ let largest_rectangle_within t =
 let solve_part2 () =
   let tiles = read_input () in
   let n = largest_rectangle_within tiles in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

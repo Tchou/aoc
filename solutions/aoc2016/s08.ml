@@ -68,12 +68,12 @@ let solve_part1 () =
   let l = read_input () in
   eval l;
   let c = count_on () in
-  Solution.printf "%d" c
+  Solution.result "%d" c
 
 
 let solve_part2 () =
   let l = read_input () in
   eval l;
   let s = show () in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 

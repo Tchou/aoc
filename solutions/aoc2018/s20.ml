@@ -94,7 +94,7 @@ let solve f =
   let re = read_input () in
   let graph, l = map_positions re in
   let n = f graph l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve num_doors_max_path
 let solve_part2 () = solve more_than_1000_doors

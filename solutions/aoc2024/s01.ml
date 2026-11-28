@@ -8,7 +8,7 @@ let read_input () =
 let mk_sol f =
   let l1, l2 = read_input () in
   let res = f l1 l2 in
-  Solution.printf "%d" res
+  Solution.result "%d" res
 
 let solve_part1 () =
   mk_sol (fun l1 l2 ->

@@ -40,7 +40,7 @@ let count_bits_in_hashes seed =
 let solve_part1 () =
   let s = Input.read_line () in
   let n = count_bits_in_hashes s in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 
 module G = Grid.IntGrid
@@ -78,4 +78,4 @@ let count_regions grid =
 let solve_part2 () =
   let s = Input.read_line () in
   let n = count_regions (mk_grid s) in
-  Solution.printf "%d" n
+  Solution.result "%d" n

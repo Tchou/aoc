@@ -35,7 +35,7 @@ let read_input () =
 let solve_part1 () =
   let players = read_input () in
   play 0 1 players
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 (* We observe that backtracking individual
    dices score is not needed. Combining the result
@@ -80,4 +80,4 @@ let quantum_play players limit =
 let solve_part2 () =
   let players = read_input () in
   let (c0, c1) = quantum_play players 21 in
-  Solution.printf "%d" (max c0 c1)
+  Solution.result "%d" (max c0 c1)

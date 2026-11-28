@@ -84,7 +84,7 @@ let load_input () =
 let solve scoref =
   let maps = load_input () in
   List.fold_left (fun acc m -> acc + scoref m) 0 maps
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part1 () = solve score1
 let solve_part2 () = solve score2

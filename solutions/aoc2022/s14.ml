@@ -151,9 +151,9 @@ let count_sand ?(fall = false) ?(animate = false) g start =
 let solve animate fall =
   let g = load_level () in
   let n = count_sand ~fall ~animate g (0, 500) in
-  Solution.printf "%d" (if fall then n+1 else n)
+  Solution.result "%d" (if fall then n+1 else n)
 
-let modes = "animate" :: modes
-let solve_part1 () = solve (Solution.mode () = "animate") false
-let solve_part2 () = solve (Solution.mode () = "animate") true
+let animate = add_mode "animate"
+let solve_part1 () = solve (animate ()) false
+let solve_part2 () = solve (animate ()) true
 

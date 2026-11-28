@@ -11,7 +11,7 @@ let load_input f =
 let solve_part1 () =
   Iter.(load_input parse_binary
         |> list |> max_)
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 let solve_part2 () =
   let arr = Array.make 1024 false in
   Input.fold_lines (fun () s -> arr.(parse_binary s) <- true) ();
@@ -21,5 +21,5 @@ let solve_part2 () =
         arr.(i-1) && arr.(i+1) && not arr.(i)
       ))
   |>
-  Solution.printf "%d" 
+  Solution.result "%d" 
 

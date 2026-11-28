@@ -34,7 +34,7 @@ let eval init0 ip_reg prog =
 let solve_part1 () =
   let ip_reg, prog = read_input () in
   let n = (eval 0 ip_reg prog).(0) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
   (*
 #ip 3
@@ -114,5 +114,5 @@ let sum_divisors n =
 let solve_part2 () =
   let ip_reg, prog = read_input () in
   let n = patch ip_reg prog in
-  Solution.printf "%d" (sum_divisors n)
+  Solution.result "%d" (sum_divisors n)
 

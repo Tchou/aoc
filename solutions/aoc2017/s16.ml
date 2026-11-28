@@ -43,7 +43,7 @@ let exec l s =
 let solve_part1 () =
   let l = read_input () in
   let s = exec l "abcdefghijklmnop" in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 
 let compute_cycle l s rep =
   let lam, mu, x = Misc.find_cycle String.equal (exec l) s in
@@ -56,5 +56,5 @@ let compute_cycle l s rep =
 let solve_part2 () =
   let l = read_input () in
   let s = compute_cycle l "abcdefghijklmnop" 1_000_000_000 in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 

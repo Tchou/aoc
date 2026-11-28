@@ -215,7 +215,7 @@ let prepare () =
   let solve_part1 () =
     let g, dist_array = prepare () in
     let _, n = all_simple_paths 30 g dist_array g.name_to_id.%{"AA"} in
-    Solution.printf "%d" n
+    Solution.result "%d" n
 
   let solve_part2 () =
     let g, dist_array = prepare () in
@@ -237,4 +237,4 @@ let prepare () =
         done
       done
     in
-    Solution.printf "%d" !max_cost
+    Solution.result "%d" !max_cost

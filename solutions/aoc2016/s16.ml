@@ -47,6 +47,6 @@ let solve len =
   let pattern = read_input () in
   let t = expand_until len pattern in
   let s = find_crc t len in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 let solve_part1 () = solve 272
 let solve_part2 () = solve 35651584

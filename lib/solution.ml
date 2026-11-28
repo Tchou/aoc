@@ -1,17 +1,28 @@
-
-let input = ref stdin
-let set_input ic = input := ic
-
-let get_input () = !input
+open Effect
+open Effect.Deep
 
 exception Error of string
+
+type _ Effect.t += 
+    GetInput : in_channel Effect.t
+  | GetMode : string Effect.t
+let input () =
+  try perform GetInput with
+    Unhandled GetInput -> stdin
+
+let get_mode () = 
+  try perform GetMode with
+    Unhandled GetMode -> 
+    raise @@ Error "Solution.mode called outside of Solution.exec"
+
 let table = Hashtbl.create 16
 let add (n : string list) (solve : unit -> unit) = Hashtbl.replace table n solve
 let get (n : string list) = Hashtbl.find_opt table n
 let list () = table |> Hashtbl.to_seq_keys |> List.of_seq |> List.sort compare
 
 module type S = sig 
-  val modes : string list
+  val modes : unit -> string list
+  val add_mode : string -> (unit -> bool)
   val solve_part1 : unit -> unit
   val solve_part2 : unit -> unit
 end
@@ -20,14 +31,17 @@ let not_implemented i =
           bbg red bfg white i clear color
        )
 module Default : S = struct
-  let modes = [ ]
+  let modes, add_mode = 
+    let m = ref [ ] in
+    (fun () -> !m), 
+    (fun s -> (m := s :: !m); (fun () -> get_mode () = s))
   let solve_part1 () = not_implemented 1
   let solve_part2 () = not_implemented 2
 end
 
 let register prefix name (module S : S) =
   let modes =
-       List.filter ((<>) "default") S.modes 
+    List.filter ((<>) "default") (S.modes ())
     |> List.sort_uniq String.compare
   in
   let modes = [] :: List.map (fun s -> [ s ]) modes in
@@ -48,7 +62,7 @@ let color_time t =
 
 let buffer = Buffer.create 16
 let bfmt = Format.formatter_of_buffer buffer
-let printf x = Format.fprintf bfmt x
+let result x = Format.fprintf bfmt x
 
 let mode, set_mode = 
   let m = ref "default" in
@@ -59,7 +73,6 @@ let exec l =
       [ _; _; _; v] -> v
     | _ -> "default"
   in
-  let () = set_mode variant in
   match get l with
     Some f ->
     let s = String.(concat " " l) in
@@ -68,7 +81,7 @@ let exec l =
     let () = Format.pp_print_flush bfmt () in
     let () = Buffer.clear buffer in
     let t0 = Unix.gettimeofday () in
-    let () = f () in
+    let () = try f () with effect GetMode, k -> continue k variant in
     let t1 = Unix.gettimeofday () in
     let t = 1000. *. (t1 -. t0) in
     let col = color_time t in
@@ -103,10 +116,14 @@ let exec_dir prefix dir =
         try
           for i = 1 to 2 do
             let ic = open_in input in
-            set_input ic;
-            Fun.protect
-              ~finally:(fun () -> try close_in ic;set_input stdin with _ -> ())
-              (fun () -> exec (sol @ [string_of_int i]))
+            try 
+              exec (sol @ [string_of_int i]);
+              close_in ic;
+            with 
+            effect GetInput, k -> continue k ic
+            | e  -> close_in ic; 
+              let bt = Printexc.get_raw_backtrace () in
+              Printexc.raise_with_backtrace e bt
           done;
           Ansi.printf "\n";
         with Sys_error msg -> raise (Error msg)
@@ -116,7 +133,6 @@ let exec_dir prefix dir =
   let t = 1000. *. (t1 -. t0) in
   let col = if t < 1000. then Ansi.green else if t < 5000. then Ansi.cyan else Ansi.red in
   Ansi.(printf "\n%a%s, total time:   %a%fms%a\n%!" fg yellow  prefix bfg col t clear color)
-
 
 let run argv =
   match List.tl (Array.to_list argv) with

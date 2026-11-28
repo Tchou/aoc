@@ -27,7 +27,7 @@ let enumerate capacity containers =
 let solve get () = 
   let containers = read_input () in
   let r = enumerate 150 containers in
-  Solution.printf "%d" (get r)
+  Solution.result "%d" (get r)
 let solve_part1 = solve fst
 let solve_part2 = solve snd 
 

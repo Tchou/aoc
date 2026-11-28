@@ -25,7 +25,7 @@ let find2020 l =
 let solve_part1 () =
   load_input ()
   |> find2020
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 let solve_part2 () =
   let numbers = load_input () in
   let cache = ~%[] in
@@ -38,7 +38,7 @@ let solve_part2 () =
   List.find (fun k ->
       let c = 2020 - k in
       match cache.%?{c} with
-        Some (n,m) -> Solution.printf "%d" (k*n*m); true
+        Some (n,m) -> Solution.result "%d" (k*n*m); true
       | None -> false
     ) numbers
   |> ignore

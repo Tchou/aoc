@@ -129,7 +129,7 @@ let count g =
 let solve k =
   let rules = read_input () in
   let n = count (iterate rules init k) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve 5
 let solve_part2 () = solve 18

@@ -143,7 +143,7 @@ let collect_info blocks =
 let solve_part1 () =
   let blocks = load_input () in
   let can_be_removed = collect_info blocks in
-  Solution.printf "%d" (List.length can_be_removed) 
+  Solution.result "%d" (List.length can_be_removed) 
 
 
 let count_movable blocks =
@@ -167,4 +167,4 @@ let count_movable blocks =
 let solve_part2 () =
   let blocks = load_input () in
   count_movable blocks
-  |> Solution.printf "%d"
+  |> Solution.result "%d"

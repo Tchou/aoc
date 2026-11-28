@@ -25,7 +25,7 @@ let eval instrs =
 let solve f =
   let instrs = read_input () in
   let n = f (eval instrs) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve fst
 let solve_part2 () = solve snd

@@ -34,7 +34,7 @@ let solve_part1 () =
         res := Char.code v - Char.code '0' + 1 + !res;
     done;
   done;
-  Solution.printf "%d" !res
+  Solution.result "%d" !res
 
 let rec find_basin grid nr nc r c visited count =
   if not (visited %? (r, c)) then begin
@@ -61,5 +61,5 @@ let solve_part2 () =
   done;
   match List.sort (fun a b -> compare b a) !res with
     x :: y :: z :: _ ->
-    Solution.printf "%d" (x * y * z)
+    Solution.result "%d" (x * y * z)
   | _ -> assert false

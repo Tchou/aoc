@@ -44,6 +44,6 @@ let run r l =
 let solve n =
   let l = read_input () in
   let n = run n l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 () = solve 25
 let solve_part2 () = solve 75

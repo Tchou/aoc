@@ -46,7 +46,7 @@ let solve revisit =
       ) ~%[]
   in
   let n = dfs revisit graph in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve false
 let solve_part2 () = solve true

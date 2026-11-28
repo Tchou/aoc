@@ -45,7 +45,7 @@ let strongest_bridge part1 m l =
 let solve part1 =
   let m, l = read_input () in
   let n = strongest_bridge part1 m l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve true
 

@@ -42,7 +42,7 @@ let total_risk_level depth ((tx, ty) as target) =
 let solve_part1 () =
   let depth, target = read_input () in
   let _, n = total_risk_level depth target in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 type tool = Neither | Torch | ClimbingGear
 
@@ -93,4 +93,4 @@ let fastest_path depth target =
 let solve_part2 () =
   let depth, target = read_input () in
   let n = fastest_path depth target in
-  Solution.printf "%d" n
+  Solution.result "%d" n

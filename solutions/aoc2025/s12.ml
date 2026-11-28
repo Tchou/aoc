@@ -18,5 +18,5 @@ let read_input () =
     ) 0 
 let solve_part1 () =
   let n = read_input () in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part2 () = ()

@@ -29,11 +29,11 @@ let count_houses  ?(pred=(fun _ -> true)) t dirs =
 let solve_part1 () =
   let dirs = read_input () in
   let n = count_houses ~%[(0,0), 1] dirs in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part2 () = 
   let dirs = read_input () in
   let t = ~%[(0,0), 1] in
   let _ = count_houses t ~pred:(fun i -> i mod 2 = 0) dirs in
   let n = count_houses t ~pred:(fun i -> i mod 2 = 1) dirs in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

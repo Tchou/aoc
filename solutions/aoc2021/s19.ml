@@ -170,7 +170,7 @@ let solve () =
 
 let solve_part1 () =
   let beacons, _ = solve () in
-  Solution.printf "%d" (PointSet.cardinal beacons)
+  Solution.result "%d" (PointSet.cardinal beacons)
 let solve_part2 () =
   let _, scanner_pos = solve () in
   let max_dist = ref 0 in
@@ -181,4 +181,4 @@ let solve_part2 () =
       max_dist := max !max_dist (abs d.x + abs d.y + abs d.z);
     done
   done;
-  Solution.printf "%d" !max_dist
+  Solution.result "%d" !max_dist

@@ -56,7 +56,7 @@ let solve_list part1 l =
 let solve part1  =
   let eqn = read_input () in
   let n = solve_list part1 eqn in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve true
 let solve_part2 () = solve false

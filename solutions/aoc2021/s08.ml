@@ -12,7 +12,7 @@ let solve_part1 () =
               acc+1
             else acc) acc
       | _ -> acc) 0
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 module CharSet = Set.Make(Char)
 
@@ -75,4 +75,4 @@ let solve_part2 () =
           );
         acc + !s
              | _ -> acc) 0
-  |> Solution.printf "%d"
+  |> Solution.result "%d"

@@ -96,7 +96,7 @@ let eval_single code =
 let solve_part1 () =
   let instrs = read_input () in
   let n = eval_single instrs in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let eval_both instrs =
   let reg = Array.make 256 0 in
@@ -132,5 +132,5 @@ let eval_both instrs =
 let solve_part2 () =
   let instrs = read_input () in
   let n = eval_both instrs in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

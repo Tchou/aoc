@@ -35,6 +35,6 @@ let sum_of_max size l =
 let solve size () =
   let l = read_input () in
   let n = sum_of_max size l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 = solve 2
 let solve_part2 = solve 12

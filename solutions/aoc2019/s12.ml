@@ -93,7 +93,7 @@ let solve_part1 () =
   let moons = read_input () in
   let velocities = simulate 1000 moons in
   let n = energy moons velocities in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part2 () =
   let moons = read_input () in
@@ -102,5 +102,5 @@ let solve_part2 () =
       ignore (simulate (-1) moons); -1
     with Found tab -> Array.fold_left (Math.lcm) 1 tab
   in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

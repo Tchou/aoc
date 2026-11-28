@@ -49,8 +49,8 @@ let count_arrangements l =
 let solve_part1 () =
   load_input ()
   |> count_diff
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 let solve_part2 () =
   load_input ()
   |> count_arrangements
-  |> Solution.printf "%d"
+  |> Solution.result "%d"

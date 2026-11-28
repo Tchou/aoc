@@ -35,7 +35,7 @@ let build_tree table =
 let solve_part1 () =
   let table = read_input () in
   let { name; _ } = build_tree table in
-  Solution.printf "%s" name
+  Solution.result "%s" name
 
 let rec compute_weight {name; value=w; children } =
   let w', l' = List.fold_left (fun (accw, accl) node ->
@@ -71,5 +71,5 @@ let solve_part2 () =
   let t = build_tree table in
   match find_unballanced (compute_weight t |> snd) with
     None -> assert false
-  | Some n -> Solution.printf "%d" n
+  | Some n -> Solution.result "%d" n
 

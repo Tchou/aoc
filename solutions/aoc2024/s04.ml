@@ -47,7 +47,7 @@ let count_2mas grid =
 let solve count  =
   let grid = G.read () in
   let n = count grid in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () =
   solve count_xmas

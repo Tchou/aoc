@@ -72,7 +72,7 @@ let count_all_comb_valid map_ l =
 let solve count =
   let map, l = read_input () in
   let n = count map l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve count_valid
 let solve_part2 () = solve count_all_comb_valid

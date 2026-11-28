@@ -22,7 +22,7 @@ let solve n =
       pool.(i) <- pool.(i) + 1);
   simulate n pool new_pool
   |> Array.fold_left (+) 0
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part1 () = solve 80
 

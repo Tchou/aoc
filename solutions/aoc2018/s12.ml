@@ -72,7 +72,7 @@ let simulate rules first last pots n =
 let solve_part1 () =
   let pots, first, last, rules = read_input () in
   let count = simulate rules first last pots 2345 in
-  Solution.printf "%d" count
+  Solution.result "%d" count
 
 (*
    By printing the values we see that the pattern of pots reaches
@@ -108,4 +108,4 @@ let compute_cycle rules first last pots n =
 let solve_part2 () =
   let pots, first, last, rules = read_input () in
   let n = compute_cycle rules first last pots 50_000_000_000 in
-  Solution.printf "%d" n
+  Solution.result "%d" n

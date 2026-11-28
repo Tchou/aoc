@@ -39,7 +39,7 @@ let follow hex l =
 let solve f =
   let l = read_input () in
   let n = f (follow origin l) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve fst
 let solve_part2 () = solve snd

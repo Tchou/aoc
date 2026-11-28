@@ -49,7 +49,7 @@ let solve_part1 () =
   let g, start, exit = read_input () in
   let map = Alg.dijkstra g start [exit] in
   let n = fst map.%{exit} in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 module Graph2  =
 struct
@@ -70,4 +70,4 @@ let solve_part2 () =
   let g, start, exit = read_input () in
   let map = Alg2.dijkstra g (start,0) [(exit,0)] in
   let n = fst map.%{exit,0} in
-  Solution.printf "%d" n
+  Solution.result "%d" n

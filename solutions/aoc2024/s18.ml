@@ -41,7 +41,7 @@ let min_dist limit grid positions =
 let solve_part1 () =
   let grid, positions = read_input 71 in
   let n,_, _ = min_dist 1024 grid positions in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let rec min_block limit grid positions =
   let _, l, rem_positions = min_dist limit grid positions in
@@ -70,5 +70,5 @@ let rec min_block limit grid positions =
 let solve_part2 () =
   let grid, positions = read_input 71 in
   let x, y = min_block 1024 grid positions in
-  Solution.printf "%d,%d" x y
+  Solution.result "%d,%d" x y
 

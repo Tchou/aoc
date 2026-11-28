@@ -19,7 +19,7 @@ let count_valid tr l =
 let solve tr =
   let l = read_input () in
   let n = count_valid tr l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve Fun.id
 

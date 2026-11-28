@@ -63,7 +63,7 @@ let solve_part1 () =
         else acc
       ) 0 num_list
   in
-  Solution.printf "%d" sum
+  Solution.result "%d" sum
 
 let solve_part2 () =
   let num_list, symbols = load_input () in
@@ -81,4 +81,4 @@ let solve_part2 () =
     |> map (function [g1;g2] ->g1 * g2 | _ -> 0)
     |> sum int
   in
-  Solution.printf "%d" sum
+  Solution.result "%d" sum

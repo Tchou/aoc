@@ -55,7 +55,7 @@ let solve eval_cmd ()=
   let grid = make_grid () in
   let () = apply_commands eval_cmd grid cmds in
   let n = count_on grid in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 = solve eval_cmd1
 let solve_part2 = solve eval_cmd2

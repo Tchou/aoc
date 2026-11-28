@@ -48,7 +48,7 @@ let solve_part1 () =
   let byte_out = Bytes.copy byte_in in
   let byte_out = fft phase 0 100 byte_in byte_out in
   let s = Bytes.sub_string (output_byte byte_out) 0 8 in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 
 
 let expand byte =
@@ -71,5 +71,5 @@ let solve_part2 () =
   let byte_out = fft phase2 offset 100 byte byte in
   let outb = Bytes.sub byte offset 8 in
   let s = output_byte outb |> Bytes.to_string in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 

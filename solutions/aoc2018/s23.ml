@@ -17,7 +17,7 @@ let count_in_radius l bot =
 let solve_part1 () =
   let bots, mbot = read_input () in
   let n = count_in_radius bots mbot in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let pp fmt bot =
   Format.printf "{%d, %d, %d},%d" bot.x bot.y bot.z bot.r
@@ -73,4 +73,4 @@ let search_space bots =
 let solve_part2 () =
   let bots, _ = read_input () in
   let n = search_space bots in
-  Solution.printf "%d" n
+  Solution.result "%d" n

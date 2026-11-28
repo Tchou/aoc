@@ -55,7 +55,7 @@ let read_input () =
 let solve reg_c =
   let prog = read_input () in
   let n = eval reg_c prog in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve 0
 let solve_part2 () = solve 1

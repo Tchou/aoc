@@ -53,7 +53,7 @@ let compute_distances (galaxies, rows, columns) =
 let solve factor =
   load_input factor
   |> compute_distances
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part1 () = solve 2
 let solve_part2 () = solve 1_000_000

@@ -59,6 +59,6 @@ let count_reps test rl  =
 let solve test =
   let rl = read_input () in
   let n = count_reps test rl in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 () = solve is_two_rep
 let solve_part2 () = solve is_any_rep

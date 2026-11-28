@@ -78,7 +78,7 @@ let locate_dividers lp =
 let solve f =
   let packets = parse_packets () in
   let n = f packets in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve count_ordered
 let solve_part2 () = solve locate_dividers

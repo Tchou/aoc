@@ -29,6 +29,6 @@ let cost f init graph =
 let solve f init () =
   let graph = read_input () in
   let n = cost f init graph in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 = solve min max_int
 let solve_part2 = solve max 0

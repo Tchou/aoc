@@ -69,7 +69,7 @@ let debug a s =
   printf "%a@\n" print_array a;
   Unix.sleepf 0.5
 
-let solve ?(animate = false) do_n_move () =
+let solve ?(animate = false) do_n_move =
   let a = load_level () in
   let () = if animate then debug a "" in
   a
@@ -83,7 +83,7 @@ let solve ?(animate = false) do_n_move () =
         a
       | _ -> a)
   |> Array.map (function c :: _ -> String.make 1 c | _ -> "")
-  |> Array.to_list |> String.concat "" |> Solution.printf "%s"
+  |> Array.to_list |> String.concat "" |> Solution.result "%s"
 
 let split_n l n =
   let rec loop n l acc =
@@ -98,6 +98,6 @@ let move_9001 a i j n =
   let dest = List.rev_append to_move a.(j) in
   a.(i) <- staying; a.(j) <- dest
 
-let solve_part1 = solve ~animate:(Solution.mode () = "animate") move_9000
-let solve_part2 = solve ~animate:(Solution.mode () = "animate") move_9001
-let modes = "animate" :: modes
+let animate = add_mode "animate"
+let solve_part1 () = solve ~animate:(animate ()) move_9000 
+let solve_part2 () = solve ~animate:(animate ()) move_9001

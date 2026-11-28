@@ -3,10 +3,7 @@ include Solution.Default
 open Syntax
 
 module G = Grid.BytesGrid
-let animate () = 
-  Solution.mode () = "animate"
-
-let modes = "animate" :: modes
+let animate = add_mode "animate"
 
 type creature = {
   id : int; (* only used for pretty-printing *)
@@ -219,7 +216,7 @@ let read_input () =
 let solve_part1 () =
   let grid, creatures = read_input () in
   let n = game false 3 grid creatures in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 
 let binary_search grid creatures =
@@ -245,5 +242,5 @@ let binary_search grid creatures =
 let solve_part2 () =
   let grid, creatures = read_input () in
   let n = binary_search grid creatures in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

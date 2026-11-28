@@ -20,7 +20,7 @@ let execute part2 tab =
 let solve part2 =
   let instrs = read_input () in
   let n = execute part2 instrs in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve false
 let solve_part2 () = solve true

@@ -86,7 +86,7 @@ let eval reg_a prog =
 let solve n () =
   let code = read_input () in
   let a = eval n (Array.copy code) in 
-  Solution.printf "%d" a
+  Solution.result "%d" a
 
 let solve_part1 = solve 7
 let solve_part2 = solve 12

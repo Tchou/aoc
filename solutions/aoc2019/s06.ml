@@ -66,7 +66,7 @@ let min_orbital_transfers map =
 let solve count  =
   let map = read_input () in
   let n = count map in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve count_orbits
 let solve_part2 () = solve min_orbital_transfers

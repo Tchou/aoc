@@ -268,7 +268,7 @@ let solve forward =
   let () = HExpr.clear memo in
   let () = enum_opt inputs forward z in
   String.join "" (Array.map string_of_int inputs)
-  |> Solution.printf "%s"
+  |> Solution.result "%s"
 
 let solve_part1 () = solve false
 let solve_part2 () = solve true

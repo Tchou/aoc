@@ -11,6 +11,6 @@ let solve input =
     |> List.of_seq
     |> String.concat ","
   in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 let solve_part1 () = solve 1
 let solve_part2 () = solve 2

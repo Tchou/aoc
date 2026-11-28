@@ -104,9 +104,9 @@ let find_larger_than n =
 let solve_part1 () =
   let s = Input.read_line () |> String.trim |> int_of_string in
   let x, y = coord_of_pos s in
-  Solution.printf "%d" (abs x + abs y)
+  Solution.result "%d" (abs x + abs y)
 
 let solve_part2 () =
   let s = Input.read_line () |> String.trim |> int_of_string in
   let n = find_larger_than s in
-  Solution.printf "%d" n
+  Solution.result "%d" n

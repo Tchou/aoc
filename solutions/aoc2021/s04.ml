@@ -54,8 +54,8 @@ let solve stop =
               false;
             end
             else true)
-      ); Solution.printf "%d" !res
-  with Exit -> Solution.printf "%d" !res
+      ); Solution.result "%d" !res
+  with Exit -> Solution.result "%d" !res
 
 
 let solve_part1 () = solve (fun () -> raise Exit)

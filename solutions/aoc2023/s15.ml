@@ -15,7 +15,7 @@ let solve_part1 () =
       List.fold_left (fun acc s -> acc + hash_string s)
 
     ) 0 in
-  Solution.printf "%d" acc
+  Solution.result "%d" acc
 
 let[@tail_mod_cons] rec remove lab box =
   match box with
@@ -72,5 +72,5 @@ let solve_part2 () =
         List.iter (fun i -> run boxes i) l) ()
   in
   score boxes
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 

@@ -46,7 +46,7 @@ let solve part2 () =
   let grid = read_input () in
   let out_grid = animate part2 100 grid in
   let n = count_on out_grid in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 = solve false
 let solve_part2 = solve true

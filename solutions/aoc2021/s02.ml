@@ -11,7 +11,7 @@ let solve_part1 () =
         | "up" -> (hpos, depth - d)
         | _ -> assert false
       ) (0, 0)
-  in Solution.printf "%d" (x*y)
+  in Solution.result "%d" (x*y)
 let solve_part2 () =
   let x, y, _ =
     Input.fold_scan "%s %d" (fun (hpos, depth, aim) s d ->
@@ -21,5 +21,5 @@ let solve_part2 () =
         | "up" -> (hpos, depth, aim - d)
         | _ -> assert false
       ) (0, 0, 0)
-  in Solution.printf "%d" (x*y)
+  in Solution.result "%d" (x*y)
 

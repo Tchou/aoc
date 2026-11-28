@@ -55,7 +55,7 @@ let count_max_visible grid =
 let solve_part1 () =
   let grid = read_input () in
   let n, _, _ = count_max_visible grid in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 (* Angle between V1 and V2, with origin V0,
    clockwise in degrees.
@@ -100,5 +100,5 @@ let solve_part2 () =
   let grid = read_input () in
   let _, ((x0, y0) as origin), all_points = count_max_visible grid in
   let x, y = vaporize 200 origin all_points in
-  Solution.printf "%d" (x*100+y)
+  Solution.result "%d" (x*100+y)
 

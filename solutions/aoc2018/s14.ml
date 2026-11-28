@@ -57,6 +57,6 @@ let simulate part1 n =
 let solve part1 =
   let n = read_input () in
   let s = simulate part1 n in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 let solve_part1 () = solve true
 let solve_part2 () = solve false

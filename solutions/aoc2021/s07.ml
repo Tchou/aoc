@@ -26,7 +26,7 @@ let solve phi =
       min_pos := i;
     end
   done;
-  Solution.printf "%d" !min_cost
+  Solution.result "%d" !min_cost
 let solve_part1 () = solve (fun x -> x)
 
 let solve_part2 () = solve (fun x -> x * (x + 1) / 2)

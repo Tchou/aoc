@@ -59,12 +59,12 @@ let solve_part1 () =
   let t = read_input () in
   let t1 = play 9 100 t in
   let s = collect t1 in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 
 let solve_part2 () =
   let t = read_input () in
   let t = fill_million t in
   let t1 = play 1_000_000 10_000_000 t in
   let n = Dll.(peek (next t1)) * Dll.(peek (next (next t1))) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

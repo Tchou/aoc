@@ -86,7 +86,7 @@ let nethack code =
 let solve_part1 () =
   let code = Intcode.read () in
   let message = nethack code in
-  Solution.printf "%s" message
+  Solution.result "%s" message
 
 
 let solve_part2 () = ()

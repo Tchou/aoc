@@ -51,6 +51,6 @@ let solve f =
   let wire1 = read_wire () in
   let wire2 = read_wire () in
   let n = f (run_wires wire1 wire2) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 () = solve fst
 let solve_part2 () = solve snd

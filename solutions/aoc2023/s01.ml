@@ -39,10 +39,8 @@ let solve debug read_digit  =
         if debug then Printf.printf "%s %d%d\n" line d1 d2;
         d1 * 10 + d2 + acc) 0
   in
-  Solution.printf "%d" res
+  Solution.result "%d" res
 
-
-let solve_part1 () = solve (Solution.mode () = "debug") digit_from
-let solve_part2 () = solve (Solution.mode () = "debug") words_or_digits_from
-
-let modes = "debug" :: modes
+let debug = add_mode "debug"
+let solve_part1 () = solve (debug ()) digit_from
+let solve_part2 () = solve (debug ()) words_or_digits_from

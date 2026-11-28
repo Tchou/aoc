@@ -30,8 +30,9 @@ let read_input () =
 
 let buff = Buffer.create 16
 let bfmt = Format.formatter_of_buffer buff
+let animate = add_mode "animate"
 let display (clay, water, stack_pos, (x_min, x_max, y_min, y_max)) pos =
-  if Solution.mode () = "animate" then begin
+  if animate () then begin
     Buffer.clear buff;
     Format.pp_print_flush bfmt ();
     let _, yp = pos in
@@ -87,16 +88,15 @@ let simulate part2 clay ((_, _, y_min, y_max) as dims) =
     else if not (clay %? dst'|| water %? dst') then Some dst, acc
     else (spread_dir dst (dst::acc) dir)
   in
-  if Solution.mode () = "animate" then Ansi.(printf "%a%a%!" clear screen hide_cursor ());
+  if animate () then Ansi.(printf "%a%a%!" clear screen hide_cursor ());
   let r = fall [(500, y_min)] in
-  if Solution.mode () = "animate" then Ansi.(printf "%a%!" show_cursor ());
+  if animate () then Ansi.(printf "%a%!" show_cursor ());
   r
 
 let solve part2 =
   let clay, dims = read_input () in
   let n = simulate part2 clay dims in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve false
 let solve_part2 () = solve true
-let modes = "animate" :: modes

@@ -185,11 +185,10 @@ module Time = struct
     let t1 = Unix.gettimeofday () in
     res, 1000. *. (t1 -. t0)
 end
-let get_input = function None -> Solution.get_input () | Some i -> i
 module InputUntil = struct
 
-  let list_lines ?input f =
-    let input = get_input input in
+  let list_lines f =
+    let input = Solution.input () in
     let [@tail_mod_cons] rec loop () =
       match input_line input with
       | s -> begin match f s with
@@ -200,19 +199,19 @@ module InputUntil = struct
     in
     loop ()
 
-  let list_scan ?input fmt f =
-    list_lines ?input (fun s -> Scanf.sscanf s fmt f)
+  let list_scan fmt f =
+    list_lines (fun s -> Scanf.sscanf s fmt f)
 
-  let list_fields ?input c f =
-    list_lines ?input (fun s -> f (String.split_on_char c s))
+  let list_fields c f =
+    list_lines (fun s -> f (String.split_on_char c s))
 
 
-  let rec fold_lines ?input f acc =
-    let input = get_input input in
+  let rec fold_lines f acc =
+    let input = Solution.input () in
     match input_line input with
     | s ->
       let continue, acc = f acc s in
-      if continue then fold_lines ~input f acc else acc
+      if continue then fold_lines f acc else acc
     | exception End_of_file -> acc
 
   let split_string s n =
@@ -232,25 +231,25 @@ module InputUntil = struct
     done;
     !fields
 
-  let fold_substrings ?input n f acc =
+  let fold_substrings n f acc =
     if n <= 0 then invalid_arg "fold_substrings";
-    fold_lines ?input (fun acc s ->
+    fold_lines (fun acc s ->
         f acc (split_string s n)
       ) acc
 
-  let fold_scan ?input fmt f acc =
-    fold_lines ?input (fun acc s ->
+  let fold_scan fmt f acc =
+    fold_lines (fun acc s ->
         Scanf.sscanf s fmt (f acc)) acc
 
-  let fold_fields ?input sep f acc =
-    fold_lines ?input (fun acc l -> f acc (String.split_on_char sep l)) acc
+  let fold_fields sep f acc =
+    fold_lines (fun acc l -> f acc (String.split_on_char sep l)) acc
 
-  let rec fold_chars ?input f acc =
-    let input = get_input input in
+  let rec fold_chars f acc =
+    let input = Solution.input () in
     match input_char input with
     | c ->
       let continue, acc = f acc c in
-      if continue then fold_chars ~input f acc else acc
+      if continue then fold_chars f acc else acc
     | exception End_of_file -> acc
 
 
@@ -264,8 +263,8 @@ module InputUntil = struct
     else if b < 240 then 3
     else 4
 
-  let fold_uchars ?input f acc =
-    let input = get_input input in
+  let fold_uchars f acc =
+    let input = Solution.input () in
     let buffer = Bytes.create 4 in
     let get_uchar input =
       let c = input_char input in
@@ -288,30 +287,29 @@ module InputUntil = struct
 end
 module Input =
 struct
-  let set_input = Solution.set_input
-  let fold_lines ?input f = InputUntil.fold_lines ?input (fun a e -> true, f a e)
-  let fold_scan ?input fmt f acc =
-    fold_lines ?input (fun acc s -> Scanf.sscanf s fmt (f acc)) acc
+  let fold_lines f = InputUntil.fold_lines (fun a e -> true, f a e)
+  let fold_scan fmt f acc =
+    fold_lines (fun acc s -> Scanf.sscanf s fmt (f acc)) acc
 
-  let fold_substrings ?input n f acc =
-    InputUntil.fold_substrings ?input n (fun acc l -> true, f acc l) acc
-  let fold_fields ?input c f = InputUntil.fold_fields ?input c (fun a e -> true, f a e)
-  let fold_chars ?input f = InputUntil.fold_chars ?input (fun a e -> true, f a e)
-  let fold_uchars ?input f = InputUntil.fold_uchars ?input (fun a e -> true, f a e)
+  let fold_substrings n f acc =
+    InputUntil.fold_substrings n (fun acc l -> true, f acc l) acc
+  let fold_fields c f = InputUntil.fold_fields c (fun a e -> true, f a e)
+  let fold_chars f = InputUntil.fold_chars (fun a e -> true, f a e)
+  let fold_uchars f = InputUntil.fold_uchars (fun a e -> true, f a e)
 
-  let read_line ?input () =
-    let input = get_input input in
+  let read_line () =
+    let input = Solution.input () in
     input_line input
 
-  let read_char ?input () =
-    let input = get_input input in
+  let read_char () =
+    let input = Solution.input () in
     input_char input
 
-  let list_lines ?input f = InputUntil.list_lines ?input (fun e -> Some (f e))
-  let list_scan ?input fmt f =
-    list_lines ?input (fun s -> Scanf.sscanf s fmt f)
+  let list_lines f = InputUntil.list_lines (fun e -> Some (f e))
+  let list_scan fmt f =
+    list_lines (fun s -> Scanf.sscanf s fmt f)
 
-  let list_fields ?input c f = InputUntil.list_fields ?input c (fun l -> Some (f l))
+  let list_fields c f = InputUntil.list_fields c (fun l -> Some (f l))
 
 end
 module Ansi = Ansi

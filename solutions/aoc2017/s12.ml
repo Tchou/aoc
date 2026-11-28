@@ -24,7 +24,7 @@ let visit graph v =
 let solve_part1 () =
   let graph = read_input () in
   let n = Hashtbl.length (visit graph 0) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let choose graph =
   let exception Found of int in
@@ -51,4 +51,4 @@ let count_groups graph =
 let solve_part2 () =
   let graph = read_input () in
   let n = count_groups graph in
-  Solution.printf "%d" n
+  Solution.result "%d" n

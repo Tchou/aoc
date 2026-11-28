@@ -20,6 +20,6 @@ let ribbon (l, w, h) =
 let solve f () =
   let l = read_input () in
   let n = Iter. (list l |> fold (fun acc d -> acc + f d) 0) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 = solve paper
 let solve_part2 = solve ribbon

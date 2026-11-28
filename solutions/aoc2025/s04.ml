@@ -53,9 +53,9 @@ let remove_all_possible g_from =
 let solve_part1 () =
   let g = read_input () in
   let n = count_rolls g in 
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part2 () =
   let g = read_input () in
   let n = remove_all_possible g in
-  Solution.printf "%d" n
+  Solution.result "%d" n

@@ -161,7 +161,7 @@ let solve reducer rounds () =
   let monkeys = parse_monkeys reducer () in
   let () = eval reducer monkeys rounds in
   let mb = monkey_business monkeys in
-  Solution.printf "%d" mb
+  Solution.result "%d" mb
 
 let solve_part1 = solve 3 20
 let solve_part2 = solve 1 10000

@@ -128,7 +128,7 @@ let read_input () =
 let solve part2 () =
   let boss_hp, boss_damage = read_input () in
   let n = find_best_strategy part2 boss_hp boss_damage in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 = solve false
 
 let solve_part2 = solve true

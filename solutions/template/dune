@@ -6,9 +6,10 @@ let files = Sys.readdir (Sys.getcwd ())
       |> List.sort String.compare
 
 let sol_name s =
- if String.length s >= 3 &&
+ if String.length s = 6 &&
  s.[0] = 's' && Char.Ascii.is_digit s.[1]
              && Char.Ascii.is_digit s.[2]
+ && Filename.check_suffix s ".ml"
  then Some (Filename.remove_extension s)
  else None
 

@@ -93,7 +93,7 @@ let read_input () = Input.read_line ()
 let solve rounds = 
   let s = read_input () in
   let n = enumerate (md5_n rounds) s in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve 0
 let solve_part2 () = solve 2016

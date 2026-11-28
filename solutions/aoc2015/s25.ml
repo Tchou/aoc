@@ -22,5 +22,5 @@ let read_input () =
 let solve_part1 () =
   let row, col = read_input () in
   let n = iterate_until row col in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part2 () = ()

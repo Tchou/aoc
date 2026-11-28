@@ -77,9 +77,9 @@ let count_cycles start grid =
 let solve_part1 () =
   let start, grid = read_input () in
   let _, n = explore start grid in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part2 () =
   let start, grid = read_input () in
   let n = count_cycles start grid in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

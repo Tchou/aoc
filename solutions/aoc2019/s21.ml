@@ -34,7 +34,7 @@ WALK\n"
 let solve txt =
   let code = Intcode.read () in
   let n = advance code txt |> List.hd in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve walk
 

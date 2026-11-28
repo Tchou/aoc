@@ -44,10 +44,10 @@ let solve_part1 () =
   load_input ()
   |> eval [] 0 0
   |> fst
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part2 () =
   load_input ()
   |> fix_loop
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 

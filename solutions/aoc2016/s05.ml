@@ -74,7 +74,7 @@ let find_password2 h =
 let solve find =
   let h = read_input () in
   let s = find h in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 
 let solve_part1 () = solve find_password
 let solve_part2 () = solve find_password2

@@ -50,7 +50,7 @@ let valid2 h =
     false
 let solve valid =
   let n, _ = load_input valid in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve valid1
 let solve_part2 () = solve valid2

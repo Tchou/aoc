@@ -66,10 +66,10 @@ let brute_force area limit =
 let solve_part1 () =
   let area = read_input () in
   let y_max,_ = brute_force area area.x_max in
-  Solution.printf "%d" y_max
+  Solution.result "%d" y_max
 
 let solve_part2 () =
   let area = read_input () in
   let _, distinct = brute_force area area.x_max in
-  Solution.printf "%d" distinct
+  Solution.result "%d" distinct
 

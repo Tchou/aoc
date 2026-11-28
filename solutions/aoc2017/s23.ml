@@ -37,7 +37,7 @@ let eval instrs =
 let solve_part1 () =
   let instrs = read_input () in
   let n = eval instrs in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 (*
 Analysing the code:
 00    set b 65                # b := 65
@@ -158,5 +158,5 @@ let simulate_prog () =
 let solve_part2 () =
   let instrs = read_input () in
   let n = simulate_prog () in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

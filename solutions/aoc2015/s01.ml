@@ -19,10 +19,10 @@ let find_basement_step s =
 let solve_part1 () =
   let s = read_input () in
   let n = count s in 
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part2 () =
   let s = read_input () in
   let n = find_basement_step s in 
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

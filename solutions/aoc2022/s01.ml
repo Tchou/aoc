@@ -21,7 +21,7 @@ let solve len =
       0
   in
   let n = Array.fold_left ( + ) 0 arr_max in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve 1
 let solve_part2 () = solve 3

@@ -25,7 +25,7 @@ let max_thruster code =
 let solve_part1 () =
   let code = Intcode.read () in
   let n = max_thruster code in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let feedback_loop code settings =
   let state = Intcode.make_state code in
@@ -63,5 +63,5 @@ let find_max_output code =
 let solve_part2 () =
   let code = Intcode.read () in
   let n = find_max_output code in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

@@ -137,12 +137,12 @@ let animate n () =
          config)
       config cmd
   in
-  Solution.printf "%d" (Hashtbl.length config.grid)
+  Solution.result "%d" (Hashtbl.length config.grid)
 
-let solve_part2 = 
-  if Solution.mode () = "animate" then 
-    solve 10
+let animate2 = add_mode "animate2"
+let solve_part2 () = 
+  if animate2 () then 
+    animate 10 ()
   else
-    animate 10
+    solve 10 ()
 
-let modes = "animate" :: modes

@@ -198,7 +198,7 @@ let solve bound =
          else Cube.remove acc cube
        else acc) []
   |> count
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part1 () = solve 50
 let solve_part2 () = solve (max_int - 1) 

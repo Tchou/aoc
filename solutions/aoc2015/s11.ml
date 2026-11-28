@@ -64,10 +64,10 @@ let find_next_valid password =
 let solve_part1 () =
   let password = read_input () in
   let s = find_next_valid password in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 let solve_part2 () =
   let password = read_input () in
   let s = find_next_valid password in
   let s' = find_next_valid s in
-  Solution.printf "%s" s'
+  Solution.result "%s" s'
 

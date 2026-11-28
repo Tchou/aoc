@@ -55,7 +55,7 @@ let eval regs prog =
 let solve regs () =
   let prog = read_input () in
   eval regs prog;
-  Solution.printf "%d" regs.(1)
+  Solution.result "%d" regs.(1)
 
 let solve_part1 = solve [|0;0|]
 let solve_part2 = solve [|1;0|]

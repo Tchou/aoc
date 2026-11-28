@@ -49,9 +49,9 @@ let read_input () =
 let solve_part1 () =
   let grid, start, exit = read_input () in
   let n,_ = score false grid start exit in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part2 () =
   let grid, start, exit = read_input () in
   let _, n = score true grid start exit in
-  Solution.printf "%d" n
+  Solution.result "%d" n

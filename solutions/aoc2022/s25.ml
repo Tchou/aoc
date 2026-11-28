@@ -39,7 +39,7 @@ let solve_part1 () =
   let l = load_numbers () in
   let sum = List.fold_left (fun acc i -> acc + int_of_snafu i) 0 l in
   let u = snafu_of_int sum in
-  Solution.printf "%s" u
+  Solution.result "%s" u
 
 let solve_part2 () = ()
 

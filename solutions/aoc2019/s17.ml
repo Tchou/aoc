@@ -42,7 +42,7 @@ let solve_part1 () =
   let map = get_map code in
   let n = count_inter map in
   (*Array.iter (Format.printf "%s\n%!") map;*)
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let right (i, j) = (-j, i)
 let left (i, j)  = (j, -i)
@@ -229,5 +229,5 @@ let solve_part2 () =
   in
   let res = Intcode.eval state in
   let n =  state.stdout |> Queue.to_seq |> List.of_seq |> List.rev |> List.hd in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

@@ -50,7 +50,7 @@ let solve_part1 () =
   let len = Z.of_int 10007 in
   let op = compose_list len ops in
   let n = apply len op (Z.of_int 2019) in
-  Solution.printf "%a" Z.pp n
+  Solution.result "%a" Z.pp n
 
 module ZMath = MathGen(Z)
 
@@ -73,5 +73,5 @@ let solve_part2 () =
   let ainv, _, _ = ZMath.egcd a len in
   let b = Z.((-b * ainv) mod len) in
   let n = apply len (ainv, b) Z.(of_int 2020) in
-  Solution.printf "%a" Z.pp n
+  Solution.result "%a" Z.pp n
 

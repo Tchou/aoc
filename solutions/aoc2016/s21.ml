@@ -130,11 +130,11 @@ let reverse s l =
 let solve_part1 () =
   let l = read_input () in
   let s = apply "abcdefgh" l in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 
 
 let solve_part2 () = 
   let l = read_input () in
   let s = reverse "fbgdceah" l in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 

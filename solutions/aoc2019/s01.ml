@@ -22,7 +22,7 @@ let solve calc =
           |> map calc
           |> sum int) 
   in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve fuel
 

@@ -21,7 +21,7 @@ let score1 acc _id win my =
 
 let solve_part1 () =
   load_input score1 0
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part2 () =
   let card_list =
@@ -42,4 +42,4 @@ let solve_part2 () =
         done;
         num_id)
     |> sum int)
-  |> Solution.printf "%d"
+  |> Solution.result "%d"

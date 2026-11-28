@@ -115,7 +115,7 @@ let count_samples samples =
 let solve_part1 () =
   let samples, _ = read_input () in
   let n = count_samples samples in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 module StrSet = Set.Make(String)
 let op_set =
@@ -165,5 +165,5 @@ let solve_part2 () =
   let samples, prog = read_input () in
   let opcodes = find_opcodes samples in
   let n = eval opcodes prog in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

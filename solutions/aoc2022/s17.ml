@@ -206,17 +206,15 @@ let load_level () =
   let gas = Buffer.contents gbuff in
   gas
 
-
+let animate1 = add_mode "animate1"
 let solve_part1 () =
   let gas = load_level () in
   let chamber = Chamber.make () in
-  let n = Chamber.simulate ~animate:(Solution.mode () = "animate1") chamber gas 2022 in
-  Solution.printf "%d" n
+  let n = Chamber.simulate ~animate:(animate1 ()) chamber gas 2022 in
+  Solution.result "%d" n
 
 let solve_part2 () =
   let gas = load_level () in
   let chamber = Chamber.make () in
   let n = Chamber.simulate_large chamber gas 1000000000000 in
-  Solution.printf "%d" n
-
-let modes = "animate1"::modes
+  Solution.result "%d" n

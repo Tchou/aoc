@@ -74,6 +74,6 @@ let patch2 ip_reg prog =
 let solve patch =
   let ip_reg, prog = read_input () in
   let n = patch ip_reg prog in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 () = solve patch1
 let solve_part2 () = solve patch2

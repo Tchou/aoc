@@ -29,7 +29,7 @@ let walk dirs map start =
 let solve_part1 () =
   let dirs, map = load_input () in
   walk dirs map "AAA"
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 let solve_part2 () =
   let dirs, map = load_input () in
   Hashtbl.to_seq_keys map
@@ -37,4 +37,4 @@ let solve_part2 () =
   |> List.filter (fun s -> s.[2] = 'A')
   |> List.rev_map (walk dirs map)
   |> List.fold_left Math.lcm 1
-  |> Solution.printf "%d"
+  |> Solution.result "%d"

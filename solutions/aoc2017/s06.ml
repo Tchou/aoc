@@ -46,7 +46,7 @@ let distribute part2 bank =
 let solve part2 =
   let bank = read_input () in
   let n = distribute part2 bank in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve false
 

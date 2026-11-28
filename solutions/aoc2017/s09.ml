@@ -34,7 +34,7 @@ let parse s =
 let solve f =
   let s = read_input () in
   let n = f (parse s) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve fst
 let solve_part2 () = solve snd

@@ -68,7 +68,7 @@ let solve_part1 () =
   let parts = load_parts () in
   eval rule_table parts
   |> compute_score
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 
 let eval_constr table =
@@ -136,5 +136,5 @@ let solve_part2 () =
   |> List.map merge_intervals
   |> Iter.list 
   |> Iter.(sum int)
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 

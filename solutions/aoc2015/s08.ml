@@ -47,7 +47,7 @@ let sum_repr f l =
 let solve f () =
   let l = read_input () in
   let n = sum_repr f l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 = solve count_esc_chars
 let solve_part2 = solve count_unesc_chars

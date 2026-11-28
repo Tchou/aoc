@@ -24,7 +24,7 @@ let count l =
 let solve_part1 () =
   let letters  = read_input () in
   let n = count letters in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let differ_by_one s1 s2 =
   assert (String.length s1 = String.length s2);
@@ -51,4 +51,4 @@ let find_ids ids =
 let solve_part2 () =
   let ids = read_input () in
   let s = find_ids ids in
-  Solution.printf "%s" s
+  Solution.result "%s" s

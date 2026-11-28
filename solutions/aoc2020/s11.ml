@@ -82,9 +82,9 @@ let stabilize count_occuppied_adjacent num_adjacents grid =
 let solve_part1 () =
   load_input ()
   |> stabilize count_occuppied_adjacent 4
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part2 () =
   load_input ()
   |> stabilize count_occuppied_diagonal 5
-  |> Solution.printf "%d"
+  |> Solution.result "%d"

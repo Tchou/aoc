@@ -33,7 +33,7 @@ let sum_valid_ids l =
 let solve_part1 () =
   let l = read_input () in
   let n = sum_valid_ids l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 
 let decypher n s =
@@ -55,5 +55,5 @@ let find_room l =
 let solve_part2 () =
   let l = read_input () in
   let id = find_room l in
-  Solution.printf "%d" id
+  Solution.result "%d" id
 

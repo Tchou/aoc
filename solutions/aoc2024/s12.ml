@@ -109,7 +109,7 @@ let solve perim =
   let grid = G.read () in
   let map = map_plots2 grid in
   let n = count_plots perim grid map in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 () = solve perimeter
 let solve_part2 () = solve sides
 

@@ -69,7 +69,7 @@ let find_matching f map =
 let solve_part1 () =
   let food_list = read_input () in
   let _, n = count_non_allergen food_list in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part2 () =
   let food_list = read_input () in
@@ -86,5 +86,5 @@ let solve_part2 () =
       |> List.map snd
       |> String.concat ","
   in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 

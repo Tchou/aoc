@@ -26,7 +26,7 @@ let solve_part1 () =
       | Some '}' -> 1197 + acc
       | Some '>' -> 25137 + acc
       | _ -> acc) 0
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 let solve_part2 () =
   let scores =
     Input.fold_lines (fun acc s ->
@@ -45,4 +45,4 @@ let solve_part2 () =
   let scores = Array.of_list scores in
   let () = Array.sort compare scores in
   let len = Array.length scores / 2 in
-  Solution.printf "%d" scores.(len)
+  Solution.result "%d" scores.(len)

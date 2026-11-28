@@ -26,7 +26,7 @@ let score l =
 let solve_part1 () =
   let l = read_input () in
   let n = score l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 (* semi brute-force works well.
 
@@ -83,4 +83,4 @@ let find_max numbers =
 let solve_part2 () =
   let numbers = read_input () in
   let n = find_max numbers in
-  Solution.printf "%d" n
+  Solution.result "%d" n

@@ -64,7 +64,7 @@ let solve part2 =
     map := cycle !map;
   done;
   let n = Hashtbl.length !map in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve false
 let solve_part2 () = solve true

@@ -46,7 +46,7 @@ let score grid =
 let solve_part1 () =
   let grid = read_input () in
   let n = score (simulate 10 grid) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let find_cycle n grid =
   let lam, mu, grid' = Misc.find_cycle G.equal (simulate 1) grid in
@@ -57,5 +57,5 @@ let find_cycle n grid =
 let solve_part2 () =
   let grid = read_input () in
   let n = find_cycle 1000000000 grid in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

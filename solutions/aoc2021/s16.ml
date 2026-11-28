@@ -149,7 +149,7 @@ let solve score =
   let b = Bits.make s in
   let _, op = parse_packet b 0 in
   let n = score op in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 () = solve score1
 
 let solve_part2 () = solve score2

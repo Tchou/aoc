@@ -24,7 +24,7 @@ let solve_part1 () =
         if diff < adif then (bid, diff) else acc
       ) (-1, max_int) bus_ids
   in
-  Solution.printf "%d" (bid * d)
+  Solution.result "%d" (bid * d)
 
 module ZMath = MathGen(Z)
 
@@ -43,6 +43,6 @@ let solve_part2 () =
 
   in
   let t, _ = ZMath.solve_crt l in
-  Solution.printf "%a" Z.pp_print t
+  Solution.result "%a" Z.pp_print t
 
 

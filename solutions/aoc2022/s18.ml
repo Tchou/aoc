@@ -69,7 +69,7 @@ let dfs cache cubes limits start =
 let solve_part1 () =
   let cubes = load_cubes () in
   let n = count_faces ~%[] cubes in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part2 () =
   let cubes = load_cubes () in
@@ -89,5 +89,5 @@ let solve_part2 () =
     done
   done;
   let n = count_faces trapped cubes in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

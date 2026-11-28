@@ -54,7 +54,7 @@ let solve_part1 () =
   let grid, start = load_input () in
   walk grid 64 (PosSet.singleton start)
   |> PosSet.cardinal
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let emod a b = ((a  mod b) + b ) mod b
 let ediv a b = if a >= 0 then a / b else ((a+1) /b) - 1
@@ -111,4 +111,4 @@ let solve_part2 () =
     ((x-x2) * (x-x3)) / ((x1-x2) * (x1-x3)) * y1 + ((x-x1) * (x-x3)) / ((x2-x1) * (x2-x3)) * y2 + ((x-x1) * (x-x2)) / ((x3-x1) * (x3-x2)) * y3
   in
   let res0 = f 202300 in
-  Solution.printf "%d" res0
+  Solution.result "%d" res0

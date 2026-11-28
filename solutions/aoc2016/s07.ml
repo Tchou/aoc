@@ -31,7 +31,7 @@ let count_tls l = Iter.(l |> list |> count_if has_tls)
 let solve_part1 () =
   let l = read_input () in
   let n = count_tls l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let collect_aba h s =
   for i = 0 to String.length s - 3 do
@@ -59,5 +59,5 @@ let count_ssl l = Iter.(l |> list |> count_if has_ssl)
 let solve_part2 () =
   let l = read_input () in
   let n = count_ssl l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

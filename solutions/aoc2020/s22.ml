@@ -91,7 +91,7 @@ let solve recursive =
   let _, n = Pqueue.fold
       (fun (i, n) c -> (i-1, n+i*c)) (l, 0) q
   in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve false
 

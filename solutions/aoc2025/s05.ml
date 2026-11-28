@@ -20,6 +20,6 @@ let count_intervals (int_list : Interval.Set.t) _ =
 let solve count () =
   let ints, ids = read_input () in
   let n = count ints ids in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 = solve count_ids
 let solve_part2 = solve count_intervals

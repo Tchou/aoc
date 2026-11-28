@@ -93,5 +93,5 @@ let eval init steps a =
 let solve_part1 () =
   let init, steps, a = read_input () in
   let n = eval init steps a in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part2 () = ()

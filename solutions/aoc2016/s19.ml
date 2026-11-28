@@ -16,7 +16,7 @@ let josephus n =
 let solve_part1 () =
   let n = read_input () in
   let r = josephus n in
-  Solution.printf "%d" r
+  Solution.result "%d" r
 
 (*
 
@@ -131,5 +131,5 @@ let solve_part2 () =
   let size = read_input () in
   let dll = mk_dll size in
   let r = simulate dll size in
-  Solution.printf "%d" r
+  Solution.result "%d" r
 

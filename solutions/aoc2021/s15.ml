@@ -73,7 +73,7 @@ let solve size =
   let graph = read_input () in
   let n, _p = path_finder size graph in
   (*display size graph p;*)
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 () = solve 1
 
 let solve_part2 () = solve 5

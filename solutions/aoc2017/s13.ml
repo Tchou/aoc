@@ -16,7 +16,7 @@ let calc_severity l =
 let solve_part1 () =
   let l = read_input () in
   let n = calc_severity l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 
 let sieve l =
@@ -31,5 +31,5 @@ let sieve l =
 let solve_part2 () =
   let l = read_input () in
   let n = sieve l in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 

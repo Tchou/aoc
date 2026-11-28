@@ -38,7 +38,7 @@ let solve f =
       |> map f
       |> count_if Fun.id)
   in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve is_safe
 let solve_part2 () = solve is_mostly_safe

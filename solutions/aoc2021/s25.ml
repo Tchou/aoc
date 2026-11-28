@@ -41,5 +41,5 @@ let simulate grid =
 let solve_part1 () =
   load_input()
   |> simulate
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 let solve_part2 () = ()

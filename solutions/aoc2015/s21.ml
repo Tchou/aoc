@@ -88,7 +88,7 @@ let read_input () =
 let solve f () =
   let boss = read_input () in
   let n = f boss 100 in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 = solve find_min_cost
 let solve_part2 = solve maximize_loss

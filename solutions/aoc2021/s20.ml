@@ -124,7 +124,7 @@ let load_input () =
 let solve applied =
   let img = { (load_input ()) with applied  } in
   let n = count_lit_pixels img in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve 2
 

@@ -96,7 +96,7 @@ let solve_part1 () =
       let nacc = add acc n in
       nacc) n1
   |> magnitude
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part2 () =
   let numbers =
@@ -111,5 +111,5 @@ let solve_part2 () =
       max_m := max !max_m (magnitude (add numbers.(j) numbers.(i)));
     done;
   done;
-  Solution.printf "%d" !max_m
+  Solution.result "%d" !max_m
 

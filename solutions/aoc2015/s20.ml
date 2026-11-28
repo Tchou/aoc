@@ -25,7 +25,7 @@ let solve factor part2 () =
         |> find (fun i ->
             let n = sum_divisors part2 i in
             n >= target
-          )) |> Solution.printf "%d"
+          )) |> Solution.result "%d"
 
 let solve_part1 = solve 10 true
 let solve_part2 = solve 11 false

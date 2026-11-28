@@ -50,7 +50,7 @@ let find_sue constraints sue_list =
 let solve constraints () = 
   let sue_list = read_input () in
   let n = find_sue constraints sue_list in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 = solve constraints1
 let solve_part2 = solve constraints2
 

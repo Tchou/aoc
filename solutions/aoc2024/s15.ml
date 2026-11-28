@@ -2,19 +2,14 @@ open Utils
 include Solution.Default
 type config = { animate : float ; random : bool; skip : int }
 let default = { animate = Float.nan; random = false; skip = 0 }
-let configs = 
-  [
-    "animate", { default with animate = 0.1 } ;
-    "animate_random", { default with animate = 0.1; random = true };
-    "animate_random_skip", { animate = -0.5; random = true; skip = 5000}
-  ]
+let animate = add_mode "animate"
+let animate_random = add_mode "animate_random"
+let animate_random_skip = add_mode "animate_random_skip"
 let config () =
-  let m = Solution.mode () in
-  match List.assoc_opt m configs with
-    Some c  -> c
-  | None -> default 
-
-let modes = (List.map fst configs) @ modes
+  if animate () then { default with animate = 0.1 }
+  else if animate_random () then { default with animate = 0.1; random = true }
+  else if animate_random_skip () then { animate = -0.5; random = true; skip = 5000}
+  else default
 
 module G = Grid.BytesGrid
 let sym_dirs = Grid.[ '>',east; '<',west; 'v',south; '^',north]
@@ -95,7 +90,7 @@ let solve_part1 () =
       (if cfg.random then Seq.of_dispenser random_dir else List.to_seq moves)
   in
   let n = score grid in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let zoom grid =
   grid |> G.map_lines (fun b ->
@@ -180,4 +175,4 @@ let solve_part2 () =
       (if cfg.random then Seq.of_dispenser random_dir else List.to_seq moves)
   in
   let n = score grid in
-  Solution.printf "%d" n
+  Solution.result "%d" n

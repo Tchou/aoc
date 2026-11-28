@@ -71,9 +71,9 @@ let binary_search map ore =
 let solve_part1 () =
   let map = read_input () in
   let n = expand map [(1, "FUEL")] in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part2 () =
   let map = read_input () in
   let n = binary_search map 1000000000000 in
-  Solution.printf "%d" n
+  Solution.result "%d" n

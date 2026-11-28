@@ -1,8 +1,8 @@
 open Utils
 include Solution.Default
 
-let vizualize () = Solution.mode () = "visualize"
-let modes = "visualize" :: modes
+let visualize = add_mode "visualize"
+
 module Graph =
 struct
   type t = string array
@@ -108,7 +108,7 @@ let solve (module G : G) =
         if c < acc then (c, (List.flatten p)) else (acc,accp)
       ) final_map (max_int,[])
   in
-  if vizualize () then begin
+  if visualize () then begin
     let open Ansi in
     Array.iteri (fun r s ->
         String.iteri (fun c b ->
@@ -118,8 +118,8 @@ let solve (module G : G) =
           )
           s; printf "\n" )g
   end;
-  Solution.printf "%d" len
+  Solution.result "%d" len
 
 
-let solve_part1 () = solve (module  Graph)
-let solve_part2 () = solve (module  Graph2)
+let solve_part1 () = solve (module Graph)
+let solve_part2 () = solve (module Graph2)

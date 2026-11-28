@@ -44,6 +44,6 @@ let enumerate part2 ts ingredients =
 let solve part2 () =
   let ingredients = read_input () in
   let n = enumerate part2 100 ingredients in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 = solve false
 let solve_part2 = solve true

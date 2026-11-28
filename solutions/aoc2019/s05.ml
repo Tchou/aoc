@@ -6,7 +6,7 @@ let solve input =
   let () = Queue.push input state.stdin in
   let _ = Intcode.eval state in
   let n = Queue.take state.stdout in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve 1
 let solve_part2 () = solve 5

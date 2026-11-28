@@ -39,7 +39,7 @@ let total_calibration_result part2 l =
 let solve ops =
   let lst = read_input () in
   let n = total_calibration_result ops lst in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve false
 

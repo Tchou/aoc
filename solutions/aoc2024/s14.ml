@@ -76,7 +76,7 @@ let solve_part1 () =
   let l = simulate w h 100 l in
   let res = count w h l in
   let n = res.(0) * res.(1) * res.(2) * res.(3) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part2_gen display =
   let w = 101 in
@@ -85,7 +85,9 @@ let solve_part2_gen display =
   let num_robots = List.length l in
   let n,l' = find_tree w h l num_robots in
   if display then print w h l';
-  Solution.printf "%d" n
-let solve_part2 () = solve_part2_gen (Solution.mode () = "display")
-let modes = "display" :: modes
+  Solution.result "%d" n
+
+let display2 = add_mode "display2"
+let solve_part2 () = solve_part2_gen (display2 ())
+
 

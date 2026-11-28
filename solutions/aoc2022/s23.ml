@@ -105,9 +105,9 @@ let solve_part1 () =
   let min_x, max_x, min_y, max_y = count_elves elves in
   let size = (max_x - min_x + 1) * (max_y - min_y + 1) in
   let empty = size - Hashtbl.length elves in
-  Solution.printf "%d" empty
+  Solution.result "%d" empty
 
 let solve_part2 () =
   let elves = load_level () in
   let n = simulate elves max_int in
-  Solution.printf "%d" (n + 1)
+  Solution.result "%d" (n + 1)

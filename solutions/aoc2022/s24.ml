@@ -152,7 +152,7 @@ let solve_part1 () =
   let finish_map = Algo.dijkstra graph (start, 0) goals in
   let res = Hashtbl.fold (fun _ (n, _) acc -> min n acc) finish_map max_int in
 
-  Solution.printf "%d" res
+  Solution.result "%d" res
 
 let solve_part2 () =
   let start, exit, width, height, grid = load_level () in
@@ -191,4 +191,4 @@ let solve_part2 () =
       finish_map2
       ((start, 0), max_int)
   in
-  Solution.printf "%d" (len1 + len2 + len3)
+  Solution.result "%d" (len1 + len2 + len3)

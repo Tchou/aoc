@@ -20,7 +20,7 @@ let solve_part1 () =
     epsilon := !epsilon + !pow * (1-k);
     pow := !pow * 2;
   done;
-  Solution.printf "%d" (!gamma * !epsilon)
+  Solution.result "%d" (!gamma * !epsilon)
 
 
 let filter_by_bits i cmp def lst =
@@ -55,5 +55,5 @@ let solve_part2 () =
     let res =
       (int_of_string ("0b" ^ s1)) * (int_of_string ("0b" ^ s2))
     in
-    Solution.printf "%d" res
+    Solution.result "%d" res
   | _ -> assert false

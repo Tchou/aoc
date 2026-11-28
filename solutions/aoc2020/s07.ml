@@ -41,7 +41,7 @@ let count_shiny_gold tree =
 let solve_part1 () =
   load_input ()
   |> count_shiny_gold
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 
 let rec count_bags k tree =
@@ -53,5 +53,5 @@ let solve_part2 () =
   load_input ()
   |> count_bags "shiny gold"
   |> pred
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 

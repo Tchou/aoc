@@ -71,7 +71,7 @@ let dims grid =
 let solve_part1 () =
   let grid, start, dest = load_input () in
   path_finder grid (dims grid) next_part1 start dest
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let rec replace w n l =
   match l with
@@ -124,5 +124,5 @@ let solve_part2 () =
     | _ -> stop, 0
   in
   c + path_finder igraph gdims next_part2 start stop'
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 

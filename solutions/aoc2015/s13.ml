@@ -38,6 +38,6 @@ let add_myself graph =
 let solve patch () =
   let cost = read_input () in
   let n = enumerate (patch cost) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 let solve_part1 = solve Fun.id
 let solve_part2 = solve add_myself

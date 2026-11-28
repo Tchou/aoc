@@ -37,7 +37,7 @@ let count_triangles seq =
 let solve_part1 () =
   let graph = read_input () in
   let n = count_triangles (find_triangles graph) in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 (* Bron–Kerbosch algorithm, can't be used for part 1 since the triangles are not maximal cliques *)
 
@@ -68,4 +68,4 @@ let solve_part2 () =
   let graph = read_input () in
   let clique = find_max_clique graph in
   let s = clique |> StrSet.elements |> String.concat "," in
-  Solution.printf "%s" s
+  Solution.result "%s" s

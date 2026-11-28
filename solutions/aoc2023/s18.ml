@@ -67,7 +67,7 @@ let solve take =
   let input = load_input () in
   let rects, perim = make_rect take input in
   let area = shoelace rects in
-  Solution.printf "%d" (area + perim / 2 + 1)
+  Solution.result "%d" (area + perim / 2 + 1)
 let solve_part1 () = solve fst
 
 let solve_part2 () = solve snd

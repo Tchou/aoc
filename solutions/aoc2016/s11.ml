@@ -213,7 +213,7 @@ let solve l =
   init.(0) <- init.(0) @ l;
   let init, final = build_config init in
   let n = bfs init final in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let solve_part1 () = solve []
 let solve_part2 () = solve [`Chip, "elerium"; `Chip, "dilithium"; `Gen, "elerium"; `Gen, "dilithium"]

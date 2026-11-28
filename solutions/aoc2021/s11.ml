@@ -75,7 +75,7 @@ let simulate c stop grid  =
 let solve_part1 () =
   load_grid ()
   |> simulate 100 (fun _ n -> n > 0)
-  |> Solution.printf "%d"
+  |> Solution.result "%d"
 
 let solve_part2 () =
   let step = ref 0 in
@@ -87,5 +87,5 @@ let solve_part2 () =
         incr step;true
       )
     |> ignore
-  with Exit -> Solution.printf "%d" !step
+  with Exit -> Solution.result "%d" !step
 

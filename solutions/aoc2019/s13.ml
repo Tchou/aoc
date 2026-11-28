@@ -18,7 +18,7 @@ let solve_part1 () =
   let state = Intcode.make_state code in
   let _ = Intcode.eval state in
   let n = count_blocks state.stdout in
-  Solution.printf "%d" n
+  Solution.result "%d" n
 
 let play animate state =
   let screen = Array.init 100 (fun _ -> Bytes.make 100 '\x00') in
@@ -87,6 +87,7 @@ let solve2 animate =
   code.(0) <- 2;
   let state = Intcode.make_state code in
   let n = play animate state in
-  Solution.printf "%d" n
-let solve_part2 () = solve2 (Solution.mode() = "animate")
-let modes = "animate" :: modes
+  Solution.result "%d" n
+
+let animate2 = add_mode "animate2"
+let solve_part2 () = solve2 (animate2 ())

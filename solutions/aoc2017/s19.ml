@@ -34,7 +34,7 @@ let run grid start =
 let solve f =
   let start, grid = read_input () in
   let s = f (run grid start) in
-  Solution.printf "%s" s
+  Solution.result "%s" s
 
 let solve_part1 () = solve fst
 let solve_part2 () = solve snd

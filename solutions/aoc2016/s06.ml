@@ -29,7 +29,7 @@ let read_input () = Input.list_lines Fun.id
 let solve comp =
   let l = read_input () in
   let w = word comp l in
-  Solution.printf "%s" w
+  Solution.result "%s" w
 
 let solve_part1 () = solve compare_max
 let solve_part2 () = solve compare_min
