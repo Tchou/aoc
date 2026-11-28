@@ -2,8 +2,8 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input.list_scan "%d" Fun.id
-  |> Array.of_list
+  Input2.scan "%d" Fun.id
+  |> Iter.to_array
 
 let execute part2 tab =
   let tab = Array.copy tab in

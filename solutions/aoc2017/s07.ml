@@ -4,12 +4,12 @@ include Solution.Default
 
 let read_input () =
   let table = ~%[] in
-  Input.fold_scan "%s (%d) %[->]%[a-z, ]" 
-    (fun acc n w _ l ->
+  Input2.scan "%s (%d) %[->]%[a-z, ]" 
+    (fun n w _ l ->
        table.%{n} <- (w, 
                       if l = "" then [] 
                       else l |> String.split_on_char ',' |> List.map String.trim)
-    ) ();
+    ) |> Iter.force;
   table
 
 type 'a tree = { name : string; value : 'a; children : 'a tree list }

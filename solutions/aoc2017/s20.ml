@@ -20,13 +20,13 @@ module V3 = struct
 end
 type p = { p : V3.t; v : V3.t ; a : V3.t }
 let read_input () =
-  Input.list_scan "p=<%d,%d,%d>, v=<%d,%d,%d>, a=<%d,%d,%d>"
+  Input2.scan "p=<%d,%d,%d>, v=<%d,%d,%d>, a=<%d,%d,%d>"
     (fun px py pz vx vy vz ax ay az ->
        let open Z in
        { p = V3.{x= of_int px; y = of_int py; z = of_int pz};
          v = V3.{x= of_int vx; y = of_int vy; z = of_int vz};
          a = V3.{x= of_int ax; y = of_int ay; z = of_int az}}
-    ) |> List.mapi (fun i x -> (i, x))
+    ) |> Iter.enum
 
   (*
     If we compute the position as a function of the time:
@@ -62,8 +62,9 @@ let closest k l =
     let m2 = V3.(mdist o2.p zero) in
     Z.compare m1 m2
   in
-  let l = List.map (fun (i, p) -> i, move Z.(of_int k) p) l in
-  Iter.(l |> list |> min_ ~compare:cmp)
+  Iter.(l 
+        |> map (fun (i, p) -> i, move Z.(of_int k) p)
+        |> min_ ~compare:cmp)
 
 
 let closest l = closest 1_000_000_000 l |> fst
@@ -124,7 +125,8 @@ let (let**) l f =
   | x -> f x
 
 let count_collisions l =
-  let ll = List.map snd l |> Array.of_list in
+  let ll = Iter.(l |> map snd |> to_array) in
+  let ll_len = Array.length ll in
   let h_time = ~%[] in
   for i = 0 to Array.length ll - 1 do
     let u = ll.(i) in
@@ -144,7 +146,7 @@ let count_collisions l =
   let h = ~%[] in
   let rec loop ls =
     match ls with
-      [] -> List.length l - Hashtbl.length h 
+      [] -> ll_len - Hashtbl.length h 
     | (t, ll) :: lss ->
       (* Remove particles that disappeared at an earlier time *)
       let ll = List.filter (fun (i, j)-> not (h %? i || h %? j)) ll in
