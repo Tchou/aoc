@@ -1,42 +1,40 @@
 open Utils
-module S =
-struct
-  let name = Name.mk "s19"
+include Solution.Default
 
-  let ops_by_name = List.map
-      (fun (op,name) ->
-         name,
-         (fun a b c rsrc -> ignore @@ op rsrc rsrc a b c)) S16.S.ops
+let ops_by_name = List.map
+    (fun (op,name) ->
+       name,
+       (fun a b c rsrc -> ignore @@ op rsrc rsrc a b c)) S16.ops
 
-  let read_input () =
-    let reg_line = Input.read_line () in
-    let ip_reg = Scanf.sscanf reg_line "#ip %d" Fun.id in
-    let prog =
-      Input.fold_lines (fun acc line ->
-          Scanf.sscanf line "%s %d %d %d"
-            (fun name a b c ->
-               ((List.assoc name ops_by_name) a b c)::acc)
-        ) []
-    in
-    ip_reg, List.rev prog |> Array.of_list
+let read_input () =
+  let reg_line = Input.read_line () in
+  let ip_reg = Scanf.sscanf reg_line "#ip %d" Fun.id in
+  let prog =
+    Input.fold_lines (fun acc line ->
+        Scanf.sscanf line "%s %d %d %d"
+          (fun name a b c ->
+             ((List.assoc name ops_by_name) a b c)::acc)
+      ) []
+  in
+  ip_reg, List.rev prog |> Array.of_list
 
-  let eval init0 ip_reg prog =
-    let regs = Array.make 6 0 in
-    let len = Array.length prog in
-    let rec loop ip =
-      Array.(unsafe_set regs ip_reg ip);
-      Array.(unsafe_get prog ip) regs;
-      let ip' = 1 + Array.(unsafe_get regs ip_reg) in
-      if ip' < len then loop ip'
-    in
-    regs.(0) <- init0;
-    loop 0;
-    regs
+let eval init0 ip_reg prog =
+  let regs = Array.make 6 0 in
+  let len = Array.length prog in
+  let rec loop ip =
+    Array.(unsafe_set regs ip_reg ip);
+    Array.(unsafe_get prog ip) regs;
+    let ip' = 1 + Array.(unsafe_get regs ip_reg) in
+    if ip' < len then loop ip'
+  in
+  regs.(0) <- init0;
+  loop 0;
+  regs
 
-  let solve_part1 () =
-    let ip_reg, prog = read_input () in
-    let n = (eval 0 ip_reg prog).(0) in
-    Solution.printf "%d" n
+let solve_part1 () =
+  let ip_reg, prog = read_input () in
+  let n = (eval 0 ip_reg prog).(0) in
+  Solution.printf "%d" n
 
   (*
 #ip 3
@@ -101,23 +99,20 @@ To have a somewhat generic solution we patch the program to exit after
 initializing r4, and compute the sum of all its divisors.
 
 *)
-  let patch ip_reg prog =
-    prog.(1)<- (List.assoc "setr" ops_by_name) 4 0 3;
-    (eval 1 ip_reg prog).(4)
+let patch ip_reg prog =
+  prog.(1)<- (List.assoc "setr" ops_by_name) 4 0 3;
+  (eval 1 ip_reg prog).(4)
 
-  let sum_divisors n =
-    let k = int_of_float (sqrt (float n)) in
-    assert (k*k < n); (* don't bother with perfect squares *)
-    let res = ref 0 in
-    for i = 1 to k do
-      if n mod i = 0 then res := !res + i + n/i;
-    done;
-    !res
-  let solve_part2 () =
-    let ip_reg, prog = read_input () in
-    let n = patch ip_reg prog in
-    Solution.printf "%d" (sum_divisors n)
+let sum_divisors n =
+  let k = int_of_float (sqrt (float n)) in
+  assert (k*k < n); (* don't bother with perfect squares *)
+  let res = ref 0 in
+  for i = 1 to k do
+    if n mod i = 0 then res := !res + i + n/i;
+  done;
+  !res
+let solve_part2 () =
+  let ip_reg, prog = read_input () in
+  let n = patch ip_reg prog in
+  Solution.printf "%d" (sum_divisors n)
 
-end
-
-let () = Solution.register_mod (module S)

@@ -1,4 +1,6 @@
 open Utils
+include Solution.Default
+
 let () = Format.pp_set_margin Format.err_formatter 180
 
 type monkey = {
@@ -42,25 +44,25 @@ let eval reducer monkeys rounds =
       let () =
         Array.iter
           (fun monkey ->
-            Queue.iter
-              (fun wlevel ->
-                let wlevel =
-                  List.map
-                    (fun (div, v) -> (div, monkey.operation div v))
-                    wlevel
-                in
-                let wlevel =
-                  List.rev_map (fun (div, v) -> (div, v / reducer)) wlevel
-                in
-                let dest =
-                  if get_int monkey.divisor wlevel mod monkey.divisor = 0 then
-                    monkey.dest_true
-                  else monkey.dest_false
-                in
-                monkey.count <- monkey.count + 1;
-                Queue.add wlevel monkeys.(dest).items)
-              monkey.items;
-            Queue.clear monkey.items)
+             Queue.iter
+               (fun wlevel ->
+                  let wlevel =
+                    List.map
+                      (fun (div, v) -> (div, monkey.operation div v))
+                      wlevel
+                  in
+                  let wlevel =
+                    List.rev_map (fun (div, v) -> (div, v / reducer)) wlevel
+                  in
+                  let dest =
+                    if get_int monkey.divisor wlevel mod monkey.divisor = 0 then
+                      monkey.dest_true
+                    else monkey.dest_false
+                  in
+                  monkey.count <- monkey.count + 1;
+                  Queue.add wlevel monkeys.(dest).items)
+               monkey.items;
+             Queue.clear monkey.items)
           monkeys
       in
       loop (r + 1)
@@ -80,13 +82,13 @@ let mk_arg = function "old" -> None | s -> Some (int_of_string s)
 
 let mk_operation = function
   | [ arg1_s; op_s; arg2_s ] ->
-      let op = List.assoc op_s [ ("+", ( + )); ("*", ( * )) ] in
-      let arg1 = mk_arg arg1_s in
-      let arg2 = mk_arg arg2_s in
-      fun div x ->
-        let v1 = Option.value arg1 ~default:x in
-        let v2 = Option.value arg2 ~default:x in
-        op (v1 mod div) (v2 mod div) mod div
+    let op = List.assoc op_s [ ("+", ( + )); ("*", ( * )) ] in
+    let arg1 = mk_arg arg1_s in
+    let arg2 = mk_arg arg2_s in
+    fun div x ->
+      let v1 = Option.value arg1 ~default:x in
+      let v2 = Option.value arg2 ~default:x in
+      op (v1 mod div) (v2 mod div) mod div
   | _ -> failwith "Invalid compute syntax"
 
 let parse_monkeys reducer () =
@@ -97,19 +99,19 @@ let parse_monkeys reducer () =
     let items =
       match String.split_on_char ':' (Input.read_line ()) with
       | [ _; lst ] ->
-          let values =
-            lst |> String.split_on_char ',' |> List.map String.trim
-            |> List.map int_of_string
-          in
-          let q = Queue.create () in
-          List.iter (fun x -> Queue.add [ (max_int, x) ] q) values;
-          q
+        let values =
+          lst |> String.split_on_char ',' |> List.map String.trim
+          |> List.map int_of_string
+        in
+        let q = Queue.create () in
+        List.iter (fun x -> Queue.add [ (max_int, x) ] q) values;
+        q
       | _ -> failwith "Invalid item spec:"
     in
     let operation =
       match String.split_on_char '=' (Input.read_line ()) with
       | [ _; formula ] ->
-          formula |> String.trim |> String.split_on_char ' ' |> mk_operation
+        formula |> String.trim |> String.split_on_char ' ' |> mk_operation
       | _ -> failwith "Invalid compute spec"
     in
     let divisor =
@@ -139,18 +141,18 @@ let parse_monkeys reducer () =
   let () =
     Array.iter
       (fun monkey ->
-        let l =
-          Queue.fold
-            (fun acc -> function
-              | [ (_, x) ] as l ->
+         let l =
+           Queue.fold
+             (fun acc -> function
+                | [ (_, x) ] as l ->
                   (if reducer <> 1 then l
-                  else List.map (fun d -> (d, x)) !divisors)
+                   else List.map (fun d -> (d, x)) !divisors)
                   :: acc
-              | _ -> acc)
-            [] monkey.items
-        in
-        Queue.clear monkey.items;
-        List.iter (fun e -> Queue.add e monkey.items) l)
+                | _ -> acc)
+             [] monkey.items
+         in
+         Queue.clear monkey.items;
+         List.iter (fun e -> Queue.add e monkey.items) l)
       monkeys
   in
   monkeys
@@ -161,10 +163,5 @@ let solve reducer rounds () =
   let mb = monkey_business monkeys in
   Solution.printf "%d" mb
 
-module Sol = struct
-  let name = Name.mk "s11"
-  let solve_part1 = solve 3 20
-  let solve_part2 = solve 1 10000
-end
-
-let () = Solution.register_mod (module Sol)
+let solve_part1 = solve 3 20
+let solve_part2 = solve 1 10000

@@ -1,45 +1,43 @@
 open Utils
-module S =
-struct
-  let name = Name.mk "s23"
-  open S18.S
+include Solution.Default
+open S18
 
-  type instr += 
-    | Sub of arg * arg
-    | Jnz of arg * arg
+type instr += 
+  | Sub of arg * arg
+  | Jnz of arg * arg
 
-  let read_input () =
-    read_input ~others:(function 
-        | ["sub"; a1; a2 ] -> Sub (arg a1,arg a2)
-        | ["jnz"; a1; a2 ] -> Jnz (arg a1, arg a2)
-        | l -> parse_others l) ()
+let read_input () =
+  read_input ~others:(function 
+      | ["sub"; a1; a2 ] -> Sub (arg a1,arg a2)
+      | ["jnz"; a1; a2 ] -> Jnz (arg a1, arg a2)
+      | l -> parse_others l) ()
 
-  let eval instrs =
-    let reg = Array.make 256 0 in
-    let count_mul = ref 0 in
-    let rec loop i =
-      if i < 0 || i >= Array.length instrs then !count_mul
-      else
-        let i' =
-          match instrs.(i) with
-            Set (a1, a2) -> 
-            set reg a1 (get reg a2); i + 1
-          | Sub (a1, a2) -> 
-            set reg a1 ((get reg a1) - (get reg a2)); i + 1
-          | Mul (a1, a2) -> incr count_mul; set reg a1 ((get reg a1) * (get reg a2)); i + 1
-          | Jnz (a1, a2) ->
-            if (get reg a1) <> 0 then i + (get reg a2) else i + 1
-          | _ -> failwith "Unsupported operation"
-        in
-        loop i'
-    in
-    loop 0
+let eval instrs =
+  let reg = Array.make 256 0 in
+  let count_mul = ref 0 in
+  let rec loop i =
+    if i < 0 || i >= Array.length instrs then !count_mul
+    else
+      let i' =
+        match instrs.(i) with
+          Set (a1, a2) -> 
+          set reg a1 (get reg a2); i + 1
+        | Sub (a1, a2) -> 
+          set reg a1 ((get reg a1) - (get reg a2)); i + 1
+        | Mul (a1, a2) -> incr count_mul; set reg a1 ((get reg a1) * (get reg a2)); i + 1
+        | Jnz (a1, a2) ->
+          if (get reg a1) <> 0 then i + (get reg a2) else i + 1
+        | _ -> failwith "Unsupported operation"
+      in
+      loop i'
+  in
+  loop 0
 
 
-  let solve_part1 () =
-    let instrs = read_input () in
-    let n = eval instrs in
-    Solution.printf "%d" n
+let solve_part1 () =
+  let instrs = read_input () in
+  let n = eval instrs in
+  Solution.printf "%d" n
 (*
 Analysing the code:
 00    set b 65                # b := 65
@@ -140,28 +138,25 @@ and sets f to 0 whenever e*d = b. In otherwords,
 The program counts the number of non prime numbers between
 b and c
 *)
-  let simulate_prog () =
-    let rec loop b c step total =
-      let n = int_of_float (sqrt (float b)) in
-      let found = ref false in
-      let i = ref 2 in
-      while not !found && !i <= n do
-        if b mod !i = 0 then
-          found := true;
-        incr i;
-      done;
-      let total = if !found then total + 1 else total in
-      if b == c then total
-      else loop (b+step) c step total
-    in
-    loop 106500 123500 17 0
+let simulate_prog () =
+  let rec loop b c step total =
+    let n = int_of_float (sqrt (float b)) in
+    let found = ref false in
+    let i = ref 2 in
+    while not !found && !i <= n do
+      if b mod !i = 0 then
+        found := true;
+      incr i;
+    done;
+    let total = if !found then total + 1 else total in
+    if b == c then total
+    else loop (b+step) c step total
+  in
+  loop 106500 123500 17 0
 
 
-  let solve_part2 () =
-    let instrs = read_input () in
-    let n = simulate_prog () in
-    Solution.printf "%d" n
+let solve_part2 () =
+  let instrs = read_input () in
+  let n = simulate_prog () in
+  Solution.printf "%d" n
 
-end
-
-let () = Solution.register_mod (module S)

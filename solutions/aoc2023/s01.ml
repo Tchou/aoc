@@ -1,4 +1,6 @@
 open Utils
+include Solution.Default
+
 open Syntax
 
 let predicate_from pred s step from to_ =
@@ -39,15 +41,8 @@ let solve debug read_digit  =
   in
   Solution.printf "%d" res
 
-let mk_sol ?variant debug =
-  let module S = struct
-    let name = Name.mk "s01"
 
-    let solve_part1 () = solve debug digit_from
-    let solve_part2 () = solve debug words_or_digits_from
+let solve_part1 () = solve (Solution.mode () = "debug") digit_from
+let solve_part2 () = solve (Solution.mode () = "debug") words_or_digits_from
 
-  end in Solution.register_mod ?variant (module S)
-
-let () =
-  mk_sol false;
-  mk_sol ~variant:"debug" true
+let modes = "debug" :: modes

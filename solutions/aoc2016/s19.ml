@@ -1,24 +1,22 @@
 open Utils
-module S =
-struct
-  let name = Name.mk "s19"
-  (* Instance of the Josephus problem *)
+include Solution.Default
+(* Instance of the Josephus problem *)
 
-  let read_input () = Input.read_line () |> int_of_string
+let read_input () = Input.read_line () |> int_of_string
 
-  let log2 n = 
-    n |> float
-    |> Float.log2
-    |> int_of_float
+let log2 n = 
+  n |> float
+  |> Float.log2
+  |> int_of_float
 
-  let josephus n =
-    let l = n - (1 lsl (log2 n)) in
-    2 * l + 1
+let josephus n =
+  let l = n - (1 lsl (log2 n)) in
+  2 * l + 1
 
-  let solve_part1 () =
-    let n = read_input () in
-    let r = josephus n in
-    Solution.printf "%d" r
+let solve_part1 () =
+  let n = read_input () in
+  let r = josephus n in
+  Solution.printf "%d" r
 
 (*
 
@@ -110,31 +108,28 @@ So position Current and Opposite then :
 - repeat until only 1 person remains.
 *)
 
-  let mk_dll n =
-    let first = Dll.singleton 1 in
-    let l = ref first in
-    for i = 2 to n do
-      l := Dll.insert_after !l i
-    done;
-    first
+let mk_dll n =
+  let first = Dll.singleton 1 in
+  let l = ref first in
+  for i = 2 to n do
+    l := Dll.insert_after !l i
+  done;
+  first
 
-  let simulate dll size =
-    let rec loop current opposite n =
-      if n = 1 then Dll.peek current else
-        let _, opposite = Dll.pop opposite in
-        let opposite = if n mod 2 = 0 then opposite else Dll.next opposite in
-        loop (Dll.next current) opposite (n-1)
-    in
-    loop dll (Dll.forward (size/2) dll) size
+let simulate dll size =
+  let rec loop current opposite n =
+    if n = 1 then Dll.peek current else
+      let _, opposite = Dll.pop opposite in
+      let opposite = if n mod 2 = 0 then opposite else Dll.next opposite in
+      loop (Dll.next current) opposite (n-1)
+  in
+  loop dll (Dll.forward (size/2) dll) size
 
 
 
-  let solve_part2 () =
-    let size = read_input () in
-    let dll = mk_dll size in
-    let r = simulate dll size in
-    Solution.printf "%d" r
+let solve_part2 () =
+  let size = read_input () in
+  let dll = mk_dll size in
+  let r = simulate dll size in
+  Solution.printf "%d" r
 
-end
-
-let () = Solution.register_mod (module S)

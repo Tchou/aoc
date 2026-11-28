@@ -1,4 +1,5 @@
 open Utils
+include Solution.Default
 open Syntax
 
 module BitSet = struct
@@ -47,8 +48,8 @@ module Graph = struct
       g.edges.(i) <-
         List.sort_uniq
           (fun (v1, c1) (v2, c2) ->
-            let c = compare c2 c1 in
-            if c = 0 then compare v1 v2 else c)
+             let c = compare c2 c1 in
+             if c = 0 then compare v1 v2 else c)
           g.edges.(i)
     done
 
@@ -91,9 +92,9 @@ module Graph = struct
     in
     List.iter
       (fun (s, (t, c)) ->
-        let is = name_to_id.%{s} in
-        let it = name_to_id.%{t} in
-        edges.(is) <- (it, c) :: edges.(is))
+         let is = name_to_id.%{s} in
+         let it = name_to_id.%{t} in
+         edges.(is) <- (it, c) :: edges.(is))
       e_list;
     { edges; name_to_id; id_to_name; valves; valve_mask }
 
@@ -146,14 +147,14 @@ let all_simple_paths n (g : Graph.t) dist root =
         else
           fold_absent_valves g
             (fun acc w ->
-              let vset = BitSet.add w vset in
-              let d = dist.(v).(w) in
-              let w_flow_rate = g.valves.%{w} in
-              let d = max (i - d) 0 in
-              let total = total + (d * w_flow_rate) in
-              let ninfo = pack_simple_info d w vset in
-              let vval = vval + w_flow_rate in
-              max acc (loop d ninfo total vval))
+               let vset = BitSet.add w vset in
+               let d = dist.(v).(w) in
+               let w_flow_rate = g.valves.%{w} in
+               let d = max (i - d) 0 in
+               let total = total + (d * w_flow_rate) in
+               let ninfo = pack_simple_info d w vset in
+               let vval = vval + w_flow_rate in
+               max acc (loop d ninfo total vval))
             total vset
       in
       res
@@ -166,22 +167,22 @@ let load_level () =
   let edges = ref [] in
   Input.fold_fields ' '
     (fun () -> function
-      | "Valve" :: src :: "has" :: "flow" :: rate
-        :: ("tunnels" | "tunnel")
-        :: ("lead" | "leads")
-        :: "to"
-        :: ("valves" | "valve")
-        :: valves ->
-          let rate = Scanf.sscanf rate "rate=%d;" (fun x -> x) in
-          if rate <> 0 then rates := (src, rate) :: !rates;
-          valves
-          |> List.iter (fun s ->
-                 match String.split_on_char ',' (String.trim s) with
-                 | dst :: _ -> begin
-                     edges := (src, (dst, 1)) :: (dst, (src, 1)) :: !edges
-                   end
-                 | _ -> assert false)
-      | _ -> ())
+       | "Valve" :: src :: "has" :: "flow" :: rate
+         :: ("tunnels" | "tunnel")
+         :: ("lead" | "leads")
+         :: "to"
+         :: ("valves" | "valve")
+         :: valves ->
+         let rate = Scanf.sscanf rate "rate=%d;" (fun x -> x) in
+         if rate <> 0 then rates := (src, rate) :: !rates;
+         valves
+         |> List.iter (fun s ->
+             match String.split_on_char ',' (String.trim s) with
+             | dst :: _ -> begin
+                 edges := (src, (dst, 1)) :: (dst, (src, 1)) :: !edges
+               end
+             | _ -> assert false)
+       | _ -> ())
     ();
   let rates = List.sort compare !rates in
   let () = assert (List.length rates < 32) in
@@ -194,9 +195,9 @@ let load_level () =
   let () =
     List.iter
       (fun (s, _) ->
-        let sop_id = g.name_to_id.%{s ^ "o"} in
-        g.edges.(sop_id) <-
-          List.filter (fun (id, _) -> id <> sop_id) g.edges.(g.name_to_id.%{s}))
+         let sop_id = g.name_to_id.%{s ^ "o"} in
+         g.edges.(sop_id) <-
+           List.filter (fun (id, _) -> id <> sop_id) g.edges.(g.name_to_id.%{s}))
       rates
   in
   g
@@ -210,9 +211,6 @@ let prepare () =
   in
   let () = Hashtbl.iter (fun (i, j) d -> dist_array.(i).(j) <- d) dist in
   g, dist_array
-
-module Sol = struct
-  let name = Name.mk "s16"
 
   let solve_part1 () =
     let g, dist_array = prepare () in
@@ -240,6 +238,3 @@ module Sol = struct
       done
     in
     Solution.printf "%d" !max_cost
-end
-
-let () = Solution.register_mod (module Sol)

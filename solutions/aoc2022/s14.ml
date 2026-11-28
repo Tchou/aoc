@@ -1,4 +1,6 @@
 open Utils
+include Solution.Default
+
 open Syntax
 
 module Grid = struct
@@ -151,18 +153,7 @@ let solve animate fall =
   let n = count_sand ~fall ~animate g (0, 500) in
   Solution.printf "%d" (if fall then n+1 else n)
 
-module Sol = struct
-  let name = Name.mk "s14"
+let modes = "animate" :: modes
+let solve_part1 () = solve (Solution.mode () = "animate") false
+let solve_part2 () = solve (Solution.mode () = "animate") true
 
-  let solve_part1 () = solve false false
-  let solve_part2 () = solve false true
-end
-
-let () = Solution.register_mod (module Sol)
-module SA = struct
-  let name = Name.mk "s14"
-
-  let solve_part1 () = solve true false
-  let solve_part2 () = solve true true
-end
-let () = Solution.register_mod ~variant:"animate" (module SA)

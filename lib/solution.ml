@@ -1,3 +1,4 @@
+
 let input = ref stdin
 let set_input ic = input := ic
 
@@ -5,22 +6,35 @@ let get_input () = !input
 
 exception Error of string
 let table = Hashtbl.create 16
-let register (n : string list) (solve : unit -> unit) = Hashtbl.replace table n solve
+let add (n : string list) (solve : unit -> unit) = Hashtbl.replace table n solve
 let get (n : string list) = Hashtbl.find_opt table n
 let list () = table |> Hashtbl.to_seq_keys |> List.of_seq |> List.sort compare
 
-module type S = sig
-  val name : string * string
+module type S = sig 
+  val modes : string list
   val solve_part1 : unit -> unit
   val solve_part2 : unit -> unit
 end
+let not_implemented i =
+  Ansi.(printf "%a%aSOLUTION %d IS NOT IMPLEMENTED%a"
+          bbg red bfg white i clear color
+       )
+module Default : S = struct
+  let modes = [ ]
+  let solve_part1 () = not_implemented 1
+  let solve_part2 () = not_implemented 2
+end
 
-let register_mod ?variant (module X : S) =
-  let variant = Option.to_list variant in
-  let prefix, name = X.name in
-  register ([prefix; name; "1" ] @ variant) X.solve_part1;
-  register ([prefix; name; "2" ] @ variant) X.solve_part2
-
+let register prefix name (module S : S) =
+  let modes =
+       List.filter ((<>) "default") S.modes 
+    |> List.sort_uniq String.compare
+  in
+  let modes = [] :: List.map (fun s -> [ s ]) modes in
+  List.iter (fun m -> 
+      add ([prefix; name; "1" ] @ m) S.solve_part1;
+      add ([prefix; name; "2" ] @ m) S.solve_part2
+    ) modes
 let default_prefix =
   let open Unix in
   let tm = gmtime (gettimeofday ()) in
@@ -35,7 +49,17 @@ let color_time t =
 let buffer = Buffer.create 16
 let bfmt = Format.formatter_of_buffer buffer
 let printf x = Format.fprintf bfmt x
+
+let mode, set_mode = 
+  let m = ref "default" in
+  (fun () -> !m), (fun s -> m := s) 
+
 let exec l =
+  let variant = match l with
+      [ _; _; _; v] -> v
+    | _ -> "default"
+  in
+  let () = set_mode variant in
   match get l with
     Some f ->
     let s = String.(concat " " l) in
@@ -64,9 +88,9 @@ let exec l =
 let is_digit s = Option.is_some (int_of_string_opt s)
 let exec_dir prefix dir =
   let entries = Sys.readdir dir 
-                |> Array.to_list
-                |> List.filter_map int_of_string_opt
-                |> List.sort Int.compare
+    |> Array.to_list
+    |> List.filter_map int_of_string_opt
+    |> List.sort Int.compare
   in
   let t0 = Unix.gettimeofday () in
   entries

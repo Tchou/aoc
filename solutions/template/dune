@@ -1,19 +1,41 @@
 (* -*- tuareg -*- *)
 let name = Filename.basename (Sys.getcwd ())
 
-let mllex = Sys.readdir (Sys.getcwd ())
-  |> Array.to_list
+let files = Sys.readdir (Sys.getcwd ()) 
+      |> Array.to_list
+      |> List.sort String.compare
+
+let sol_name s =
+ if String.length s >= 3 &&
+ s.[0] = 's' && Char.Ascii.is_digit s.[1]
+             && Char.Ascii.is_digit s.[2]
+ then Some (Filename.remove_extension s)
+ else None
+
+let solutions = files
+  |> List.filter_map sol_name
+  |> List.map (fun s -> 
+     Printf.sprintf 
+     "  register \\\"%s\\\" \\\"%s\\\" (module %s : S)"
+     name s (String.capitalize_ascii s)
+  ) 
+let solutions = 
+   "()" :: solutions
+   |> String.concat ";\n"
+
+let mllex = files
   |> List.filter_map (Filename.chop_suffix_opt ~suffix:".mll")
   |> String.concat " "
 let mllex = if mllex = "" then "" else
    "(ocamllex " ^ mllex ^ ")"
 
-let mlyacc = Sys.readdir (Sys.getcwd())
-|> Array.to_list
+let mlyacc = files
   |> List.filter_map (Filename.chop_suffix_opt ~suffix:".mly")
   |> String.concat " "
 let mlyacc = if mlyacc = "" then "" else
    "(ocamlyacc " ^ mlyacc ^ ")"
+
+
 let () = Printf.sprintf {|
 (library
  (name %s)
@@ -25,7 +47,7 @@ let () = Printf.sprintf {|
 %s
 
  (rule
-   (target name.ml)
-   (action (write-file %%{target} "let mk (s:string) = \"%s\", s "))
+   (target init.ml)
+   (action (write-file %%{target} "let [@warning \"-33\"] () = Utils.Solution.(\n%s) "))
   )
-  |} name mllex mlyacc name |> Jbuild_plugin.V1.send
+  |} name mllex mlyacc solutions |> Jbuild_plugin.V1.send

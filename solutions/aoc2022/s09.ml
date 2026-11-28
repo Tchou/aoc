@@ -1,4 +1,6 @@
 open Utils
+include Solution.Default
+
 open Syntax
 
 type config = {
@@ -83,13 +85,8 @@ let solve n () =
   let r = Hashtbl.length config.grid in
   Printf.printf "%d\n" r
 
-module Sol = struct
-  let name = Name.mk "s09"
-  let solve_part1 = solve 2
-  let solve_part2 = solve 10
-end
+let solve_part1 = solve 2
 
-let () = Solution.register_mod (module Sol)
 
 (** Longer code to animate the rope in the terminal *)
 
@@ -142,10 +139,10 @@ let animate n () =
   in
   Solution.printf "%d" (Hashtbl.length config.grid)
 
-module SA =
-struct
-  let name = Name.mk "s09"
-  let solve_part1 () = ()
-  let solve_part2 () = animate 10 ()
-end
-let () = Solution.register_mod ~variant:"animate" (module SA)
+let solve_part2 = 
+  if Solution.mode () = "animate" then 
+    solve 10
+  else
+    animate 10
+
+let modes = "animate" :: modes

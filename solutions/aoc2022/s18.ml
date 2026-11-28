@@ -1,4 +1,6 @@
 open Utils
+include Solution.Default
+
 open Syntax
 
 type status = Visited | Trapped | Reachable
@@ -63,33 +65,29 @@ let dfs cache cubes limits start =
   in
   loop start
 
-module Sol = struct
-  let name = Name.mk "s18"
 
-  let solve_part1 () =
-    let cubes = load_cubes () in
-    let n = count_faces ~%[] cubes in
-    Solution.printf "%d" n
+let solve_part1 () =
+  let cubes = load_cubes () in
+  let n = count_faces ~%[] cubes in
+  Solution.printf "%d" n
 
-  let solve_part2 () =
-    let cubes = load_cubes () in
-    let ((xmin, xmax, ymin, ymax, zmin, zmax) as limits) = get_limits cubes in
-    let cache = ~%[] in
-    let trapped = ~%[] in
-    for x = xmin to xmax do
-      for y = ymin to ymax do
-        for z = zmin to zmax do
-          let cube = x, y, z in
-          if not (cubes %? cube) then
-            match dfs cache cubes limits cube with
-            | Reachable -> ()
-            | Trapped -> trapped.%{cube} <- ()
-            | _ -> assert false
-        done
+let solve_part2 () =
+  let cubes = load_cubes () in
+  let ((xmin, xmax, ymin, ymax, zmin, zmax) as limits) = get_limits cubes in
+  let cache = ~%[] in
+  let trapped = ~%[] in
+  for x = xmin to xmax do
+    for y = ymin to ymax do
+      for z = zmin to zmax do
+        let cube = x, y, z in
+        if not (cubes %? cube) then
+          match dfs cache cubes limits cube with
+          | Reachable -> ()
+          | Trapped -> trapped.%{cube} <- ()
+          | _ -> assert false
       done
-    done;
-    let n = count_faces trapped cubes in
-    Solution.printf "%d" n
-end
+    done
+  done;
+  let n = count_faces trapped cubes in
+  Solution.printf "%d" n
 
-let () = Solution.register_mod (module Sol)

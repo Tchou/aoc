@@ -1,4 +1,5 @@
 open Utils
+include Solution.Default
 open Syntax
 
 module Chamber = struct
@@ -205,24 +206,17 @@ let load_level () =
   let gas = Buffer.contents gbuff in
   gas
 
-let mk_sol animate =
-  let module Sol = struct
-    let name = Name.mk "s17"
 
-    let solve_part1 () =
-      let gas = load_level () in
-      let chamber = Chamber.make () in
-      let n = Chamber.simulate ~animate chamber gas 2022 in
-      Solution.printf "%d" n
+let solve_part1 () =
+  let gas = load_level () in
+  let chamber = Chamber.make () in
+  let n = Chamber.simulate ~animate:(Solution.mode () = "animate1") chamber gas 2022 in
+  Solution.printf "%d" n
 
-    let solve_part2 () = if animate then () else
-        let gas = load_level () in
-        let chamber = Chamber.make () in
-        let n = Chamber.simulate_large chamber gas 1000000000000 in
-        Solution.printf "%d" n
-  end
-  in
-  let variant = if animate then Some "animate" else None in
-  Solution.register_mod ?variant (module Sol)
+let solve_part2 () =
+  let gas = load_level () in
+  let chamber = Chamber.make () in
+  let n = Chamber.simulate_large chamber gas 1000000000000 in
+  Solution.printf "%d" n
 
-let () = mk_sol false; mk_sol true
+let modes = "animate1"::modes

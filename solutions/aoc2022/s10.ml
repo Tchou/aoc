@@ -1,4 +1,5 @@
 open Utils
+include Solution.Default
 
 let solve compute print_result () =
   let _ =
@@ -37,12 +38,7 @@ let compute2 cur_cycle cur_value =
   Solution.printf "%s" c;
   if line_pos = 39 then Solution.printf "%-3d@\n" cur_cycle
 
-module Sol = struct
-  let name = Name.mk "s10"
-  let solve_part1 = solve compute1 get_result1
+let solve_part1 = solve compute1 get_result1
 
-  let solve_part2 =
-    solve compute2 ignore
-end
+let solve_part2 = solve compute2 ignore
 
-let () = Solution.register_mod (module Sol)

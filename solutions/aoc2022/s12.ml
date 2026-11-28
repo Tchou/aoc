@@ -1,4 +1,5 @@
 open Utils
+include Solution.Default
 
 module Graph : sig
   include GRAPH
@@ -34,15 +35,15 @@ end = struct
     let _, gl =
       Input.fold_lines
         (fun (row, accl) l ->
-          ( row + 1,
-            Array.init (String.length l) (fun col ->
-                let v = row, col in
-                let c = l.[col] in
-                if c = 'S' then start := v else if c = 'E' then finish := v;
-                let c = max 0 (Char.code c - Char.code 'a') in
-                if c = 0 then lowest_points := v :: !lowest_points;
-                c)
-            :: accl ))
+           ( row + 1,
+             Array.init (String.length l) (fun col ->
+                 let v = row, col in
+                 let c = l.[col] in
+                 if c = 'S' then start := v else if c = 'E' then finish := v;
+                 let c = max 0 (Char.code c - Char.code 'a') in
+                 if c = 0 then lowest_points := v :: !lowest_points;
+                 c)
+             :: accl ))
         (0, [])
     in
     !lowest_points, !start, !finish, gl |> List.rev |> Array.of_list
@@ -55,16 +56,11 @@ let find_all g finish targets =
   let n = Hashtbl.fold (fun _ (s,_) acc -> min acc s) finish_map max_int in
   Solution.printf "%d" n
 
-module Sol = struct
-  let name = Name.mk "s12"
 
-  let solve_part1 () =
-    let _, start, finish, g = Graph.load_level () in
-    find_all g finish [ start ]
+let solve_part1 () =
+  let _, start, finish, g = Graph.load_level () in
+  find_all g finish [ start ]
 
-  let solve_part2 () =
-    let lowest_points, _, finish, g = Graph.load_level () in
-    find_all g finish lowest_points
-end
-
-let () = Solution.register_mod (module Sol)
+let solve_part2 () =
+  let lowest_points, _, finish, g = Graph.load_level () in
+  find_all g finish lowest_points

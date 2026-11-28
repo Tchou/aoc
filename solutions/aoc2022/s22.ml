@@ -1,4 +1,5 @@
 open Utils
+include Solution.Default
 open Syntax
 
 (*
@@ -357,41 +358,28 @@ let walk step init_pos to2d grid orders =
   in
   loop init_pos (0, 1) orders
 
-module Sol = struct
-  let name = Name.mk "s22"
 
-  let part1 display =
-    let grid, moves = load_level () in
-    let (r, c), dir =
-      walk step2d (0, grid.rows.(0).start) (fun x -> x) grid moves
-    in
-    let d = int_of_dir dir in
-    if display then Ansi.printf "%a@\n%!" (pp_grid ~map:path) grid;
-    let res = (1000 * (1 + r)) + (4 * (1 + c)) + d in
-    Solution.printf "%d" res
+let part1 display =
+  let grid, moves = load_level () in
+  let (r, c), dir =
+    walk step2d (0, grid.rows.(0).start) (fun x -> x) grid moves
+  in
+  let d = int_of_dir dir in
+  if display then Ansi.printf "%a@\n%!" (pp_grid ~map:path) grid;
+  let res = (1000 * (1 + r)) + (4 * (1 + c)) + d in
+  Solution.printf "%d" res
 
-  let part2 display =
-    let grid, moves = load_level () in
-    let _ = prepare_faces grid in
-    let init = grid.faces.%{1}, (0, 0) in
-    let fpos, dir = walk step3d init p3d_to_2d grid moves in
-    let r, c = p3d_to_2d fpos in
-    let d = int_of_dir dir in
-    if display then Ansi.printf "%a@\n%!" (pp_grid ~map:path) grid;
-    let res = (1000 * (1 + r)) + (4 * (1 + c)) + d in
-    Solution.printf "%d" res
+let part2 display =
+  let grid, moves = load_level () in
+  let _ = prepare_faces grid in
+  let init = grid.faces.%{1}, (0, 0) in
+  let fpos, dir = walk step3d init p3d_to_2d grid moves in
+  let r, c = p3d_to_2d fpos in
+  let d = int_of_dir dir in
+  if display then Ansi.printf "%a@\n%!" (pp_grid ~map:path) grid;
+  let res = (1000 * (1 + r)) + (4 * (1 + c)) + d in
+  Solution.printf "%d" res
 
-  let solve_part1 () = part1 false
-  let solve_part2 () = part2 false
-end
-
-let () = Solution.register_mod (module Sol)
-
-module SA =
-struct
-  let name = Sol.name
-  let solve_part1 () = Sol.part1 true
-  let solve_part2 () = Sol.part2 true
-end
-
-let () = Solution.register_mod ~variant:"display" (module SA)
+let solve_part1 () = part1 (Solution.mode () = "display")
+let solve_part2 () = part2 (Solution.mode () = "display")
+let modes = "display" :: modes 

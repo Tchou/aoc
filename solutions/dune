@@ -4,7 +4,8 @@ let names =
   let elems = Sys.readdir cwd in
   elems
   |> Array.to_list
-  |> List.filter (Sys.is_directory)
+  |> List.filter (fun s -> Sys.is_directory s && 
+                  String.starts_with ~prefix:"aoc" s)
 
 let () = Format.asprintf {|
 (library

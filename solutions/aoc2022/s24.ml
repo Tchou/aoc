@@ -1,4 +1,5 @@
 open Utils
+include Solution.Default
 open Syntax
 
 let dirs = [ 0, 1; 0, -1; -1, 0; 1, 0; 0, 0 ]
@@ -31,13 +32,13 @@ let advance grid width height =
   if false then Format.eprintf "%a@\n--@\n%!" pp_grid (grid, width, height);
   Hashtbl.iter
     (fun (r, c) dirs ->
-      List.iter
-        (fun (i, j) ->
-          let nc = (c + j + width) mod width in
-          let nr = (r + i + height) mod height in
-          ngrid.%{nr, nc} <-
-            (i, j) :: (ngrid.%?{nr, nc} or [] ))
-        dirs)
+       List.iter
+         (fun (i, j) ->
+            let nc = (c + j + width) mod width in
+            let nr = (r + i + height) mod height in
+            ngrid.%{nr, nc} <-
+              (i, j) :: (ngrid.%?{nr, nc} or [] ))
+         dirs)
     grid;
   ngrid
 
@@ -81,11 +82,11 @@ let create_digrpah start exit width height period grid =
       in
       List.iter
         (fun (i, j) ->
-          let dest = r + i, c + j in
-          if valid start exit ngrid width height dest then begin
-            graph.%{point, n} <- (dest, (n + 1) mod period) :: graph.%{point, n};
-            todo := dest :: !todo
-          end)
+           let dest = r + i, c + j in
+           if valid start exit ngrid width height dest then begin
+             graph.%{point, n} <- (dest, (n + 1) mod period) :: graph.%{point, n};
+             todo := dest :: !todo
+           end)
         dirs;
       List.iter (loop ngrid ((n + 1) mod period)) !todo
     end
@@ -100,22 +101,22 @@ let load_level () =
   let height =
     Input.fold_lines
       (fun row line ->
-        if row < 0 then start := String.index line '.', -1;
-        let hash = ref 0 in
-        if !width < 0 then width := String.length line - 2;
-        String.iteri
-          (fun col c ->
-            let col = col - 1 in
-            match c with
-            | '<' -> grid.%{row, col} <- [ 0, -1 ]
-            | '>' -> grid.%{row, col} <- [ 0, 1 ]
-            | 'v' -> grid.%{row, col} <- [ 1, 0 ]
-            | '^' -> grid.%{row, col} <- [ -1, 0 ]
-            | '#' -> incr hash
-            | _ -> ())
-          line;
-        if !hash > 2 then exit := row, String.index line '.' - 1;
-        row + 1)
+         if row < 0 then start := String.index line '.', -1;
+         let hash = ref 0 in
+         if !width < 0 then width := String.length line - 2;
+         String.iteri
+           (fun col c ->
+              let col = col - 1 in
+              match c with
+              | '<' -> grid.%{row, col} <- [ 0, -1 ]
+              | '>' -> grid.%{row, col} <- [ 0, 1 ]
+              | 'v' -> grid.%{row, col} <- [ 1, 0 ]
+              | '^' -> grid.%{row, col} <- [ -1, 0 ]
+              | '#' -> incr hash
+              | _ -> ())
+           line;
+         if !hash > 2 then exit := row, String.index line '.' - 1;
+         row + 1)
       (-1)
   in
   !start, !exit, !width, height - 1, grid
@@ -144,56 +145,50 @@ module Algo = Utils.GraphAlgo (Graph)
 
 let pp_node fmt ((a, b), c) = Format.fprintf fmt "%d,%d %d" a b c
 
-module Sol = struct
-  let name = Name.mk "s24"
+let solve_part1 () =
+  let start, exit, width, height, grid = load_level () in
+  let period = find_period grid width height in
+  let graph, goals = create_digrpah start exit width height period grid in
+  let finish_map = Algo.dijkstra graph (start, 0) goals in
+  let res = Hashtbl.fold (fun _ (n, _) acc -> min n acc) finish_map max_int in
 
-  let solve_part1 () =
-    let start, exit, width, height, grid = load_level () in
-    let period = find_period grid width height in
-    let graph, goals = create_digrpah start exit width height period grid in
-    let finish_map = Algo.dijkstra graph (start, 0) goals in
-    let res = Hashtbl.fold (fun _ (n, _) acc -> min n acc) finish_map max_int in
+  Solution.printf "%d" res
 
-    Solution.printf "%d" res
-
-  let solve_part2 () =
-    let start, exit, width, height, grid = load_level () in
-    let period = find_period grid width height in
-    let graph, goals = create_digrpah start exit width height period grid in
-    let finish_map = Algo.dijkstra graph (start, 0) goals in
-    let (start1, round1), len1 =
-      Hashtbl.fold
-        (fun p (n, _) (pacc, nacc) -> if n < nacc then p, n else pacc, nacc)
-        finish_map
-        ((start, 0), max_int)
-    in
-    let targets1 = ref [] in
-    let () =
-      for i = 0 to period - 1 do
-        if graph %? (start, i) then targets1 := (start, i) :: !targets1
-      done
-    in
-    let finish_map1 = Algo.dijkstra graph (start1, round1) !targets1 in
-    let (start2, round2), len2 =
-      Hashtbl.fold
-        (fun p (n, _) (pacc, nacc) -> if n < nacc then p, n else pacc, nacc)
-        finish_map1
-        ((start, 0), max_int)
-    in
-    let targets2 = ref [] in
-    let () =
-      for i = 0 to period - 1 do
-        if graph %? (exit, i) then targets2 := (exit, i) :: !targets2
-      done
-    in
-    let finish_map2 = Algo.dijkstra graph (start2, round2) !targets2 in
-    let _, len3 =
-      Hashtbl.fold
-        (fun p (n, _) (pacc, nacc) -> if n < nacc then p, n else pacc, nacc)
-        finish_map2
-        ((start, 0), max_int)
-    in
-    Solution.printf "%d" (len1 + len2 + len3)
-end
-
-let () = Solution.register_mod (module Sol)
+let solve_part2 () =
+  let start, exit, width, height, grid = load_level () in
+  let period = find_period grid width height in
+  let graph, goals = create_digrpah start exit width height period grid in
+  let finish_map = Algo.dijkstra graph (start, 0) goals in
+  let (start1, round1), len1 =
+    Hashtbl.fold
+      (fun p (n, _) (pacc, nacc) -> if n < nacc then p, n else pacc, nacc)
+      finish_map
+      ((start, 0), max_int)
+  in
+  let targets1 = ref [] in
+  let () =
+    for i = 0 to period - 1 do
+      if graph %? (start, i) then targets1 := (start, i) :: !targets1
+    done
+  in
+  let finish_map1 = Algo.dijkstra graph (start1, round1) !targets1 in
+  let (start2, round2), len2 =
+    Hashtbl.fold
+      (fun p (n, _) (pacc, nacc) -> if n < nacc then p, n else pacc, nacc)
+      finish_map1
+      ((start, 0), max_int)
+  in
+  let targets2 = ref [] in
+  let () =
+    for i = 0 to period - 1 do
+      if graph %? (exit, i) then targets2 := (exit, i) :: !targets2
+    done
+  in
+  let finish_map2 = Algo.dijkstra graph (start2, round2) !targets2 in
+  let _, len3 =
+    Hashtbl.fold
+      (fun p (n, _) (pacc, nacc) -> if n < nacc then p, n else pacc, nacc)
+      finish_map2
+      ((start, 0), max_int)
+  in
+  Solution.printf "%d" (len1 + len2 + len3)

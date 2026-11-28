@@ -1,5 +1,5 @@
 open Utils
-
+include Solution.Default
 let _ROCK = 0
 let _PAPER = 1
 let _SCISSORS = 2
@@ -29,10 +29,6 @@ let decide2 old_score op_move result =
   let my_move = (op_move + result + 2) mod 3 in
   old_score + score_move op_move my_move
 
-module S = struct
-  let name = Name.mk "s02"
-  let solve_part1 () = solve decide1
-  let solve_part2 () = solve decide2
-end
+let solve_part1 () = solve decide1
+let solve_part2 () = solve decide2
 
-let () = Solution.register_mod (module S)

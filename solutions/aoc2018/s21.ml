@@ -1,7 +1,5 @@
 open Utils
-module S =
-struct
-  let name = Name.mk "s21"
+include Solution.Default
   (*
 #ip 4
 00: seti 123 0 2               R2 <- 123
@@ -49,36 +47,33 @@ So we patch instruction 28 to tabulate and find the second time we see the same 
 The number we seek is the one just before that.
 *)
 
-  let read_input () = S19.S.read_input ()
-  exception Found of int
-  let patch1 ip_reg prog =
-    try
-      prog.(28) <- (fun reg -> raise (Found reg.(2)));
-      ignore (S19.S.eval 0 ip_reg prog);
-      -1
-    with Found n -> n
+let read_input () = S19.read_input ()
+exception Found of int
+let patch1 ip_reg prog =
+  try
+    prog.(28) <- (fun reg -> raise (Found reg.(2)));
+    ignore (S19.eval 0 ip_reg prog);
+    -1
+  with Found n -> n
 
-  let patch2 ip_reg prog =
-    try
-      let table = Array.make (1 lsl 24) false in
-      let prev = ref (-1) in
-      let old = prog.(28) in
-      prog.(28) <- (fun reg ->
-          let r2 = reg.(2) in
-          if Array.unsafe_get table r2 then raise (Found (!prev)) else begin
-            Array.unsafe_set table r2 true;
-            prev := r2;
-          end;
-          old reg);
-      ignore (S19.S.eval 0 ip_reg prog);
-      -1
-    with Found n -> n
-  let solve patch =
-    let ip_reg, prog = read_input () in
-    let n = patch ip_reg prog in
-    Solution.printf "%d" n
-  let solve_part1 () = solve patch1
-  let solve_part2 () = solve patch2
-end
-
-let () = Solution.register_mod (module S)
+let patch2 ip_reg prog =
+  try
+    let table = Array.make (1 lsl 24) false in
+    let prev = ref (-1) in
+    let old = prog.(28) in
+    prog.(28) <- (fun reg ->
+        let r2 = reg.(2) in
+        if Array.unsafe_get table r2 then raise (Found (!prev)) else begin
+          Array.unsafe_set table r2 true;
+          prev := r2;
+        end;
+        old reg);
+    ignore (S19.eval 0 ip_reg prog);
+    -1
+  with Found n -> n
+let solve patch =
+  let ip_reg, prog = read_input () in
+  let n = patch ip_reg prog in
+  Solution.printf "%d" n
+let solve_part1 () = solve patch1
+let solve_part2 () = solve patch2

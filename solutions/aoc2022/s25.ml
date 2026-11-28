@@ -1,5 +1,5 @@
 open Utils
-
+include Solution.Default
 let snafu_digit = function
   | '0' -> 0
   | '1' -> 1
@@ -35,16 +35,11 @@ let snafu_of_int n =
 
 let load_numbers () = Input.fold_lines (fun acc l -> l :: acc) [] |> List.rev
 
-module Sol = struct
-  let name = Name.mk "s25"
+let solve_part1 () =
+  let l = load_numbers () in
+  let sum = List.fold_left (fun acc i -> acc + int_of_snafu i) 0 l in
+  let u = snafu_of_int sum in
+  Solution.printf "%s" u
 
-  let solve_part1 () =
-    let l = load_numbers () in
-    let sum = List.fold_left (fun acc i -> acc + int_of_snafu i) 0 l in
-    let u = snafu_of_int sum in
-    Solution.printf "%s" u
+let solve_part2 () = ()
 
-  let solve_part2 () = ()
-end
-
-let () = Solution.register_mod (module Sol)

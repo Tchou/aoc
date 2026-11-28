@@ -1,4 +1,5 @@
 open Utils
+include Solution.Default
 open Syntax
 
 module Frac = struct
@@ -48,11 +49,11 @@ let pp_expr fmt expr =
     | Frac f -> Frac.pp fmt f
     | Var v -> Format.fprintf fmt "%s" v
     | Binop (e1, op, e2) ->
-        let l = level op in
-        if lvl > level op then Format.fprintf fmt "(";
-        Format.fprintf fmt "@[%a %s %a@]" (loop l) e1 (string_of_op op) (loop l)
-          e2;
-        if lvl > level op then Format.fprintf fmt ")"
+      let l = level op in
+      if lvl > level op then Format.fprintf fmt "(";
+      Format.fprintf fmt "@[%a %s %a@]" (loop l) e1 (string_of_op op) (loop l)
+        e2;
+      if lvl > level op then Format.fprintf fmt ")"
   in
   loop 0 fmt expr
 
@@ -65,14 +66,14 @@ let inv_op = function Add -> Sub | Sub -> Add | Mul -> Div | Div -> Mul
 let read_prog () =
   Input.fold_fields ' '
     (fun g -> function
-      | [ res; n ] ->
-          g.%{Filename.chop_suffix res ":"} <- Frac (Frac.int (int_of_string n));
-          g
-      | [ res; e1; op; e2 ] ->
-          g.%{Filename.chop_suffix res ":"} <-
-            Binop (Var e1, op_of_string op, Var e2);
-          g
-      | _ -> g)
+       | [ res; n ] ->
+         g.%{Filename.chop_suffix res ":"} <- Frac (Frac.int (int_of_string n));
+         g
+       | [ res; e1; op; e2 ] ->
+         g.%{Filename.chop_suffix res ":"} <-
+           Binop (Var e1, op_of_string op, Var e2);
+         g
+       | _ -> g)
     ~%[]
 
 let rec solve f e =
@@ -88,7 +89,7 @@ let rec solve f e =
 (* evaluate the definition of variable [n] in program [prog]
    If ~sym is given, it is the name of a variable that remains
    symbolic throughout the computation.
-   *)
+*)
 let eval_for_var ?sym prog n =
   let rec eval = function
     | Frac v -> Frac v
@@ -99,8 +100,8 @@ let eval_for_var ?sym prog n =
             match prog.%{m} with
             | Frac _ as e -> e
             | e ->
-                let v = eval e in
-                prog.%{m} <- v; v
+              let v = eval e in
+              prog.%{m} <- v; v
             | exception Not_found -> failwith ("No definition for variable " ^ m)
           end
       end
@@ -114,22 +115,16 @@ let eval_for_var ?sym prog n =
 
   eval (Var n)
 
-module Sol = struct
-  let name = Name.mk "s21"
+let solve_part1 () =
+  let res = eval_for_var (read_prog ()) "root" in
+  Solution.printf "%a" pp_expr res
 
-  let solve_part1 () =
-    let res = eval_for_var (read_prog ()) "root" in
-    Solution.printf "%a" pp_expr res
-
-  let solve_part2 () =
-    let prog = read_prog () in
-    match prog.%{"root"} with
-    | Binop (Var x1, _, Var x2) ->
-        let s1 = eval_for_var ~sym:"humn" prog x1 in
-        let s2 = eval_for_var ~sym:"humn" prog x2 in
-        let f, _e = solve (Frac.int 0) (Binop (s1, Sub, s2)) in
-        Solution.printf "%a" Frac.pp f
-    | _ -> assert false
-end
-
-let () = Solution.register_mod (module Sol)
+let solve_part2 () =
+  let prog = read_prog () in
+  match prog.%{"root"} with
+  | Binop (Var x1, _, Var x2) ->
+    let s1 = eval_for_var ~sym:"humn" prog x1 in
+    let s2 = eval_for_var ~sym:"humn" prog x2 in
+    let f, _e = solve (Frac.int 0) (Binop (s1, Sub, s2)) in
+    Solution.printf "%a" Frac.pp f
+  | _ -> assert false

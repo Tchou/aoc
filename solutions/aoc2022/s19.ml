@@ -1,4 +1,6 @@
 open Utils
+include Solution.Default
+
 open Syntax
 
 module Resource = struct
@@ -200,9 +202,6 @@ let run_blueprints f init bps n =
   in
   Solution.printf "%d" res
 
-module Sol = struct
-  let name = Name.mk "s19"
-
   let solve_part1 () =
     let blueprints = load_blueprints () in
     run_blueprints (fun acc i geode -> acc + (i * geode)) 0 blueprints 24
@@ -214,6 +213,4 @@ module Sol = struct
       | x :: y :: z :: _ -> [ x; y; z ]
     in
     run_blueprints (fun acc _ geode -> acc * geode) 1 blueprints 32
-end
 
-let () = Solution.register_mod (module Sol)

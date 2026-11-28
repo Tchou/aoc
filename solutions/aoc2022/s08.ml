@@ -1,4 +1,5 @@
 open Utils
+include Solution.Default
 
 (** Generic interation row/column -wise, forward/backward *)
 let init_col_fwd row _a = row, 0
@@ -38,12 +39,12 @@ let count_visible accu tab next init =
     match next tab pos with
     | None -> sum
     | Some (npos, v) ->
-        if v < 0 then loop npos (max max_found (v + min_int)) sum
-        else if v > max_found then begin
-          tab.(r).(c) <- v + min_int;
-          loop npos v (sum + 1)
-        end
-        else loop npos max_found sum
+      if v < 0 then loop npos (max max_found (v + min_int)) sum
+      else if v > max_found then begin
+        tab.(r).(c) <- v + min_int;
+        loop npos v (sum + 1)
+      end
+      else loop npos max_found sum
   in
   accu := loop (init tab) ~-1 !accu
 
@@ -65,9 +66,9 @@ let compute_scenic_score tab_res tab next init =
     match next tab pos with
     | None -> ()
     | Some (npos, v) ->
-        tab_res.(r).(c) <-
-          dist_to_passed_elems passed_elems v :: tab_res.(r).(c);
-        loop npos (v :: passed_elems)
+      tab_res.(r).(c) <-
+        dist_to_passed_elems passed_elems v :: tab_res.(r).(c);
+      loop npos (v :: passed_elems)
   in
   loop (init tab) []
 
@@ -76,29 +77,24 @@ let all_scenic_scores tab =
   iter_all_directions (compute_scenic_score tab_res) tab;
   Array.fold_left
     (fun max_found a ->
-      Array.fold_left
-        (fun max_found l ->
-          let p = List.fold_left ( * ) 1 l in
-          if p > max_found then p else max_found)
-        max_found a)
+       Array.fold_left
+         (fun max_found l ->
+            let p = List.fold_left ( * ) 1 l in
+            if p > max_found then p else max_found)
+         max_found a)
     0 tab_res
 
 let solve f () =
   let res =
     Input.fold_lines
       (fun acc s ->
-        (s |> String.to_seq |> Array.of_seq
-        |> Array.map (fun x -> Char.code x - Char.code '0'))
-        :: acc)
+         (s |> String.to_seq |> Array.of_seq
+          |> Array.map (fun x -> Char.code x - Char.code '0'))
+         :: acc)
       []
   in
   let res = Array.of_list (List.rev res) in
   Solution.printf "%d" (f res)
 
-module Sol = struct
-  let name = Name.mk "s08"
-  let solve_part1 = solve all_count
-  let solve_part2 = solve all_scenic_scores
-end
-
-let () = Solution.register_mod (module Sol)
+let solve_part1 = solve all_count
+let solve_part2 = solve all_scenic_scores

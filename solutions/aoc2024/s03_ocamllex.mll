@@ -1,4 +1,6 @@
-{open Utils}
+{open Utils
+ include Solution.Default
+}
 let digit = ['0'-'9']['0'-'9']?['0'-'9']?
 
 rule mul_reader acc = parse
@@ -16,10 +18,7 @@ and search_do buf = parse
     | eof { Buffer.contents buf }
     | _ { search_do buf lexbuf }
 
-{module S =
-struct
-  let name = Name.mk "s03"
-
+{
   let read_input () =
     let b = Buffer.create 16 in
     Input.fold_chars (fun () -> Buffer.add_char b) ();
@@ -38,6 +37,5 @@ struct
   let solve_part1 () = solve false
   let solve_part2 () = solve true
 
-end
-let () = Solution.register_mod ~variant:"ocamllex" (module S)
+
 }

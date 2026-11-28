@@ -1,4 +1,5 @@
 open Utils
+include Solution.Default
 
 type cell = { mutable left : cell; mutable right : cell; mutable value : int }
 
@@ -8,17 +9,17 @@ let chain cl =
     | [] -> assert false
     | [ last ] -> last
     | c1 :: (c2 :: _ as cll) ->
-        c1.right <- c2;
-        c2.left <- c1;
-        loop cll
+      c1.right <- c2;
+      c2.left <- c1;
+      loop cll
   in
   match cl with
   | [] -> assert false
   | first :: _ ->
-      let last = loop cl in
-      first.left <- last;
-      last.right <- first;
-      cl
+    let last = loop cl in
+    first.left <- last;
+    last.right <- first;
+    cl
 
 let single value =
   let rec left = { left; right = left; value } in
@@ -81,18 +82,13 @@ let solve f =
   in
   Solution.printf "%d" res
 
-module Sol = struct
-  let name = Name.mk "s20"
 
-  let solve_part1 () =
-    solve (fun _ cells -> List.iter (fun cell -> move cell cell.value) cells)
+let solve_part1 () =
+  solve (fun _ cells -> List.iter (fun cell -> move cell cell.value) cells)
 
-  let solve_part2 () =
-    solve (fun len cells ->
-        List.iter (fun cell -> cell.value <- 811589153 * cell.value) cells;
-        for _ = 1 to 10 do
-          List.iter (fun cell -> move cell (cell.value mod (len - 1))) cells
-        done)
-end
-
-let () = Solution.register_mod (module Sol)
+let solve_part2 () =
+  solve (fun len cells ->
+      List.iter (fun cell -> cell.value <- 811589153 * cell.value) cells;
+      for _ = 1 to 10 do
+        List.iter (fun cell -> move cell (cell.value mod (len - 1))) cells
+      done)

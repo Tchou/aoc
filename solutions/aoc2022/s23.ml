@@ -1,4 +1,6 @@
 open Utils
+include Solution.Default
+
 open Syntax
 
 let directions =
@@ -17,10 +19,10 @@ let count_elves elves =
   let () =
     Hashtbl.iter
       (fun (x, y) _ ->
-        min_x := min x !min_x;
-        max_x := max x !max_x;
-        min_y := min y !min_y;
-        max_y := max y !max_y)
+         min_x := min x !min_x;
+         max_x := max x !max_x;
+         min_y := min y !min_y;
+         max_y := max y !max_y)
       elves
   in
   !min_x, !max_x, !min_y, !max_y
@@ -60,21 +62,21 @@ let simulate elves n =
     if round < n then begin
       Hashtbl.iter
         (fun (x, y) _ ->
-          match round_one round (x, y) with
-          | None -> ()
-          | Some (i, j) ->
-              decisions.%{x + i, y + j} <-
-                (x, y) :: (decisions.%?{x + i, y + j} or []))
+           match round_one round (x, y) with
+           | None -> ()
+           | Some (i, j) ->
+             decisions.%{x + i, y + j} <-
+               (x, y) :: (decisions.%?{x + i, y + j} or []))
         elves;
       let no_move = ref true in
       Hashtbl.iter
         (fun (xi, yj) lst ->
-          match lst with
-          | [ (x, y) ] ->
-              no_move := false;
-              elves %- (x, y);
-              elves.%{xi, yj} <- ()
-          | _ -> ())
+           match lst with
+           | [ (x, y) ] ->
+             no_move := false;
+             elves %- (x, y);
+             elves.%{xi, yj} <- ()
+           | _ -> ())
         decisions;
       Hashtbl.clear decisions;
       if !no_move then round else loop (round + 1)
@@ -88,29 +90,24 @@ let load_level () =
   let _ =
     Input.fold_lines
       (fun y line ->
-        for x = 0 to String.length line - 1 do
-          if line.[x] = '#' then elves.%{x, y} <- ()
-        done;
-        y + 1)
+         for x = 0 to String.length line - 1 do
+           if line.[x] = '#' then elves.%{x, y} <- ()
+         done;
+         y + 1)
       0
   in
   elves
 
-module Sol = struct
-  let name = Name.mk "s23"
 
-  let solve_part1 () =
-    let elves = load_level () in
-    let _ = simulate elves 10 in
-    let min_x, max_x, min_y, max_y = count_elves elves in
-    let size = (max_x - min_x + 1) * (max_y - min_y + 1) in
-    let empty = size - Hashtbl.length elves in
-    Solution.printf "%d" empty
+let solve_part1 () =
+  let elves = load_level () in
+  let _ = simulate elves 10 in
+  let min_x, max_x, min_y, max_y = count_elves elves in
+  let size = (max_x - min_x + 1) * (max_y - min_y + 1) in
+  let empty = size - Hashtbl.length elves in
+  Solution.printf "%d" empty
 
-  let solve_part2 () =
-    let elves = load_level () in
-    let n = simulate elves max_int in
-    Solution.printf "%d" (n + 1)
-end
-
-let () = Solution.register_mod (module Sol)
+let solve_part2 () =
+  let elves = load_level () in
+  let n = simulate elves max_int in
+  Solution.printf "%d" (n + 1)
