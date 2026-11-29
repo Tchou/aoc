@@ -22,7 +22,7 @@ let partner a b s =
 let sub1 s = String.sub s 1 (String.length s - 1)
 let code c = Char.code c - Char.code 'a'
 let read_input () =
-  Input2.read_line ()
+  Iter.In.line ()
   |> String.split_on_char ','
   |> List.map (fun s ->
       s,match s.[0] with

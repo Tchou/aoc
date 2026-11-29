@@ -3,7 +3,7 @@ open Utils
 include Solution.Default
 
 let solve_part1 () =
-  Input2.lines () 
+  Iter.In.lines () 
   |> Iter.fold (fun (count, prev) s ->
       let d = int_of_string s in
       (if d > prev then count+1 else count), d) (0, max_int)
@@ -11,9 +11,9 @@ let solve_part1 () =
   |> Solution.result "%d"
 
 let solve_part2 () =
-  let a0 = Input2.read_line () |> int_of_string in
-  let a1 = Input2.read_line () |> int_of_string in
-  let a2 = Input2.read_line () |> int_of_string in
+  let a0 = Iter.In.line () |> int_of_string in
+  let a1 = Iter.In.line () |> int_of_string in
+  let a2 = Iter.In.line () |> int_of_string in
   let window = [|a0; a1; a2|] in
   let sum = a0 + a1 + a2 in
   Input.fold_scan "%d" (fun (count, sum) d ->

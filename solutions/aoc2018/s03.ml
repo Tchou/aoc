@@ -61,7 +61,7 @@ end
 
 
 let read_input () =
-  Input2.scan "#%d @ %d,%d: %dx%d" 
+  Iter.In.scan "#%d @ %d,%d: %dx%d" 
     (fun id x y w h ->
        (id, Rect.make x y w h))
 

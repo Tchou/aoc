@@ -48,9 +48,10 @@ let read_instr = function
   | [ "jnz"; o1; o2] -> Jnz(read_op o1, read_op o2)
   | l -> fail "Parse_error: %s" (String.concat " " l)
 
-let read_input () =
-  Input2.fields ' '
-  |> Iter.map read_instr |> Iter.to_array
+let read_input () = 
+  Iter.(
+    In.fields ' '
+    |> map read_instr |> to_array)
 
 let solve reg_c =
   let prog = read_input () in

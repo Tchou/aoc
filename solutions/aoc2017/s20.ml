@@ -20,7 +20,7 @@ module V3 = struct
 end
 type p = { p : V3.t; v : V3.t ; a : V3.t }
 let read_input () =
-  Input2.scan "p=<%d,%d,%d>, v=<%d,%d,%d>, a=<%d,%d,%d>"
+  Iter.In.scan "p=<%d,%d,%d>, v=<%d,%d,%d>, a=<%d,%d,%d>"
     (fun px py pz vx vy vz ax ay az ->
        let open Z in
        { p = V3.{x= of_int px; y = of_int py; z = of_int pz};

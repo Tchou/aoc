@@ -31,7 +31,7 @@ struct
 end
 
 let read_input () =
-  let line = Input2.read_line () in
+  let line = Iter.In.line () in
   Re.read line
 
 let map_positions re =

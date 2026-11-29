@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  let byte = Input2.read_line () |> Bytes.of_string in
+  let byte = Iter.In.line () |> Bytes.of_string in
   for i = 0 to Bytes.length byte - 1 do
     Bytes.set_uint8 byte i (Bytes.get_uint8 byte i - Char.code '0');
   done;

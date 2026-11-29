@@ -5,7 +5,7 @@ let dir = function "left" -> true | _ -> false
 
 let istate c = Char.code c - Char.code 'A'
 let read_state () =
-  let open Input2 in
+  let open Iter.In in
   let open Scanf in
   let state = sscanf (read_line ()) "In state %c:" istate in
   let _ = read_line () in
@@ -19,7 +19,7 @@ let read_state () =
   (state,[|v0,d0,s0;v1,d1,s1|])
 
 let read_input () =
-  let open Input2 in
+  let open Iter.In in
   let open Scanf in
   let init = sscanf (read_line ()) "Begin in state %c." istate in
   let steps = sscanf (read_line ()) "Perform a diagnostic checksum after %d steps." Fun.id in

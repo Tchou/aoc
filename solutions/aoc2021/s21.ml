@@ -23,7 +23,7 @@ let rec play i dice players =
 
 
 let read_input () =
-  Input2.scan "Player %d starting position: %d" (fun _ b -> b)
+  Iter.In.scan "Player %d starting position: %d" (fun _ b -> b)
   |> Iter.map (fun pos -> { score = 0; pos })
   |> Iter.to_array
 

@@ -1,7 +1,5 @@
 open Utils
 include Solution.Default
-let read_input () = Input2.lines ()
-
 let is_vowel c =
   c = 'a' || c = 'e' || c = 'i' || c = 'o' || c = 'u'
 
@@ -53,7 +51,7 @@ let count_valid is_valid l =
   Iter.(l |> count_if is_valid)
 
 let solve f () =
-  let l = read_input () in
+  let l = Iter.In.lines () in
   let n = count_valid f l in
   Solution.result "%d" n
 

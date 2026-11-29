@@ -39,7 +39,7 @@ let simulate_until probe area =
   loop probe 0
 
 let read_input () =
-  Scanf.sscanf (Input2.read_line ()) "target area: x=%d..%d, y=%d..%d"
+  Scanf.sscanf (Iter.In.line ()) "target area: x=%d..%d, y=%d..%d"
     (fun x_min x_max y_min y_max -> {x_min;x_max;y_min;y_max})
 
 let debug_simu probe area y_max valid =

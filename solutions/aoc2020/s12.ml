@@ -86,7 +86,7 @@ module Move1 = Make (Dir1)
 module Move2 = Make (Dir2)
 
 let read_input () =
-  Input2.scan "%[EWNSFRL]%d" (fun s i -> (s.[0], i))
+  Iter.In.scan "%[EWNSFRL]%d" (fun s i -> (s.[0], i))
 
 let solve (module M: Move) =
   let open M in

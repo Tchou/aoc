@@ -1,6 +1,6 @@
 open Utils
 include Solution.Default
-let read_input () = Input2.read_line ()
+let read_input () = Iter.In.line ()
 
 let incr_byte b i carry = 
   let c = Bytes.unsafe_get b i in 

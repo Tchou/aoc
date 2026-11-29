@@ -4,7 +4,7 @@ open Syntax
 include Solution.Default
 
 let read_input () =
-  Input2.scan "%[a-z-]%d[%[^]]" (fun s id crc -> (s, id, crc))
+  Iter.In.scan "%[a-z-]%d[%[^]]" (fun s id crc -> (s, id, crc))
 
 let compute_crc s =
   let h = ~%[] in

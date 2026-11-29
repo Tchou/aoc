@@ -60,8 +60,8 @@ let find_solution pk1 pk2 limit =
   with Found n -> n
 
 let solve_part1 () =
-  let pk1 = Input2.read_line () |> int_of_string in
-  let pk2 = Input2.read_line () |> int_of_string in
+  let pk1 = Iter.In.line () |> int_of_string in
+  let pk2 = Iter.In.line () |> int_of_string in
   let n = find_solution pk1 pk2 100 in
   Solution.result "%d" n
 let solve_part2 () = ()

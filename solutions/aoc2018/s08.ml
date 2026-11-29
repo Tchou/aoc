@@ -4,7 +4,7 @@ type tree =
     Node of tree array * int array
 
 let read_input () =
-  Input2.read_line ()
+  Iter.In.line ()
   |> String.split_on_char ' '
   |> List.map int_of_string
 

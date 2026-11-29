@@ -1,13 +1,10 @@
 open Utils
 open Syntax
 
-let read_from_string s =
-  s
+let read () = Input2.line () 
   |> String.split_on_char ','
   |> List.map int_of_string
   |> Array.of_list
-
-let read () = Input2.read_line () |> read_from_string
 
 type state = { code : int array;
                mutable pc : int;

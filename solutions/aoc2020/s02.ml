@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let load_input () =
-  Input2.scan "%d-%d %c: %[^ ]" (fun min_c  max_c c s ->
+  Iter.In.scan "%d-%d %c: %[^ ]" (fun min_c  max_c c s ->
       (min_c, max_c, c, s)
     )
 

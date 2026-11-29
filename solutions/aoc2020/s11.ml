@@ -49,7 +49,7 @@ let count_occuppied grid =
 
 
 let load_input () =
-  Input2.lines () 
+  Iter.In.lines () 
   |> Iter.map Bytes.of_string
   |> Iter.to_array
 

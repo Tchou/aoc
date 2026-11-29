@@ -28,7 +28,7 @@ let compare_vect f m1 m2 =
   else minus_one.(f)
 
 let read_input () =
-  Input2.scan "<x=%d, y=%d, z=%d>" (fun x y z ->
+  Iter.In.scan "<x=%d, y=%d, z=%d>" (fun x y z ->
       [|x;y;z|])
   |> Iter.to_array
 

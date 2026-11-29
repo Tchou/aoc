@@ -34,7 +34,7 @@ let count_unesc_chars s =
 
 
 let read_input () =
-  Input2.lines () |> Iter.map String.trim
+  Iter.(In.lines () |> map String.trim)
 
 let sum_repr f l =
   l |> Iter.fold (fun acc s ->

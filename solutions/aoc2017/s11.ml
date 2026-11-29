@@ -25,7 +25,7 @@ let dist h1 h2 =
   (abs (d.q) + abs (d.r) + abs(d.s))/2
 
 let read_input () =
-  Input2.read_line () |> String.split_on_char ','
+  Iter.In.line () |> String.split_on_char ','
 
 let follow hex l = 
   let max_d = ref 0 in

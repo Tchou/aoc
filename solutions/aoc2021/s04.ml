@@ -18,11 +18,11 @@ let sum g =
       Array.fold_left (fun acc i -> if i > 0 then acc+i else acc) acc l) 0 g
 let solve stop =
   let numbers =
-    Input2.read_line ()
+    Iter.In.line ()
     |> String.split_on_char ','
     |> List.map int_of_string
   in
-  let _ = Input2.read_line () in
+  let _ = Iter.In.line () in
   let grids, _ =
     Input.fold_fields ' ' (fun (grids, tmp) ->
         function [] | [ "" ] ->

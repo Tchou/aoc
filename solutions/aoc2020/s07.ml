@@ -5,7 +5,7 @@ include Solution.Default
 
 let load_input () =
   let tree = ~%[] in
-  Input2.scan "%s %s bags contain%[ a-z0-9,]." 
+  Iter.In.scan "%s %s bags contain%[ a-z0-9,]." 
     (fun key1 key2 s ->
        let key = key1 ^ " " ^ key2 in
        let l =

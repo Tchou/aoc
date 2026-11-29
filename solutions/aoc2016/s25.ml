@@ -11,9 +11,10 @@ let read_instr =
   | l -> S23.read_instr l
 
 let read_input () =
-  Input2.fields ' '
-  |> Iter.map read_instr
-  |> Iter.to_array
+  Iter.(
+    In.fields ' '
+    |> map read_instr
+    |> to_array)
 
 let pp_instr fmt i =
   match i with

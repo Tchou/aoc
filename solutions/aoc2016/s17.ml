@@ -3,7 +3,7 @@ open Syntax
 
 include Solution.Default
 
-let read_input () = Input2.read_line ()
+let read_input () = Iter.In.line ()
 
 
 type config = Grid.position * String.t

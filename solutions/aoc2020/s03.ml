@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let load_input () =
-  Input2.lines ()
+  Iter.In.lines ()
   |> Iter.to_array
 
 let count_trees d r grid =

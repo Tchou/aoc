@@ -2,7 +2,7 @@ open Utils
 open Syntax
 include Solution.Default
 
-let read_input () = Input2.fields ' '
+let read_input () = Iter.In.fields ' '
 
 let count_valid tr l =
   Iter.(

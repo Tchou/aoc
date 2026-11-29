@@ -36,16 +36,6 @@ sig
 end
 module Syntax :
 sig
-  val (<<) : 'a -> 'a * 'a -> bool
-  val (<=<) : 'a -> 'a * 'a -> bool
-  val (<<=) : 'a -> 'a * 'a -> bool
-  val (<=<=) : 'a -> 'a * 'a -> bool
-  (** Interval comparison:
-      - [x << (a, b)] is [x < a && x < b]
-      - [x <=< (a, b)] is [x <= a && x < b]
-      - [x <<= (a, b)] is [x < a && x <= b]
-      - [x <=<= (a, b)] is [x <= a && x <= b]
-  *)
 
   val ( .$[] ) : Bytes.t -> int -> char
   (** [b.$[i]] is [Bytes.get b i]. *)
@@ -80,6 +70,7 @@ sig
   val ( let*|) : 'a option -> (unit -> 'a option) -> 'a option
   val ( let*&) : 'a option -> ('a -> 'b option) -> 'b option
   val ( let*%) : 'a option -> (unit -> 'a) -> 'a
+
 end
 
 (** Input related functions. *)
@@ -185,66 +176,6 @@ sig
   val list_lines : (string -> 'a option) -> 'a list
 
   val list_fields : char -> (string list -> 'a option) -> 'a list
-
-end
-
-(** Iterators on the global input *)
-module Input2 : sig
-  val read_line : unit -> string
-  (** [read_line ()] reads one line of text form the global input *)
-
-  val lines : unit -> string Iter.t
-  (** [lines ()] returns an iterator over the lines of the global input *)
-
-  val chars : unit -> char Iter.t
-  (** [chars ()] returns an iterator over the [char] sequence of the global input *)
-
-  val uchars : unit -> Uchar.t Iter.t
-  (** [uchars ()] returns an iterator over the [Uchar.t] sequence of the clobal input *)
-
-  val substrings : int -> string list Iter.t
-  (** [substring n] returns an iterator over the lines of the global input. Each line
-      is split into substrings of lenght at most [n].
-      @raise Invalid_argument if [n <= 0] *)
-
-  val scan : ( 'a,
-               Scanf.Scanning.in_channel,
-               'b,
-               'c -> 'd,
-               'a -> 'e,
-               'e )
-      format6 ->
-    'c ->
-    'd Iter.t
-  (** [scan fmt f] returns an iterator over the lines of the global input. Each
-      line is parsed according to the format [fmt]. The collected values are
-      passed to [f].
-  *)
-
-  val lscan : ( 'a, Scanf.Scanning.in_channel, 'b,
-                'a -> 'c,
-                'a -> 'd,
-                'd )
-      format6 ->
-    (('a, 'd) Format.Args.t -> 'd) ->
-    'c Iter.t
-  (** [lscan fmt f] returns an iterator over the lines of the global input. Each
-      line is parsed according to the format [fmt]. The collected values are
-      passed to [f] as single typed list (@see {Format.Args.t}).
-  *)
-
-  val lscan' : 
-    ( 'a,
-      Scanf.Scanning.in_channel,
-      'b,
-      'a -> 'c,
-      'a -> ([> `Line of ('a, 'd) Format.Args.t ] as 'd),
-      'd )
-      format6 ->
-    'c Iter.t
-  val fields : char -> string list Iter.t
-  (** [substring c] returns an iterator over the lines of the global input. Each line
-      is split into substrings using the [c] as a separator. *)
 
 end
 
@@ -484,3 +415,5 @@ sig
 end
 
 module Iter = Iter
+module Input2 = Iter.In
+module A = Iter.A

@@ -70,7 +70,7 @@ type scanner = { id : int;
                  beacons : PointSet.t }
 let load_input () =
   let scanners, id, _ =
-    Iter.snoc (Input2.lines ()) ""  (* Add last empty line *)
+    Iter.snoc (Iter.In.lines ()) ""  (* Add last empty line *)
     |> Iter.fold (fun (acc, id, beacons) line ->
         if line = "" then
           {id; beacons}::acc, (-1),PointSet.empty

@@ -10,7 +10,7 @@ let read_coord c =
     [ x; y ] -> int_of_string x, int_of_string y
   | _ -> assert false
 let read_input () =
-  Input2.fields ' ' 
+  Iter.In.fields ' ' 
   |> Iter.map (function 
         ["turn"; "on"; c1; "through"; c2 ] -> On, read_coord c1, read_coord c2
       | ["turn"; "off"; c1; "through"; c2 ] -> Off, read_coord c1, read_coord c2

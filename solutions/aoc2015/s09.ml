@@ -4,10 +4,12 @@ include Solution.Default
 
 let read_input () =
   let dist = ~%[] in
-  Input2.scan "%s to %s = %d" (fun s1 s2 d ->
-      dist.%{s1} <- (s2, d) :: (dist.%?{s1} or []);
-      dist.%{s2} <- (s1, d) :: (dist.%?{s2} or []))
-  |> Iter.force;
+  Iter.(In.lscan "%s to %s = %d"
+        |> iter
+          (fun A.[s1; s2; d] ->
+             dist.%{s1} <- (s2, d) :: (dist.%?{s1} or []);
+             dist.%{s2} <- (s1, d) :: (dist.%?{s2} or []))
+       );
   dist
 
 let enumerate_paths f graph =

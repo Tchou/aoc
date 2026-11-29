@@ -59,7 +59,7 @@ let is_blocked conf =
   conf.bottom <> dummy_pos
 
 let read_input () =
-  Input2.scan "%d, %d" (fun x y -> (x, y))
+  Iter.In.scan "%d, %d" (fun x y -> (x, y))
   |> Iter.to_list
 
 

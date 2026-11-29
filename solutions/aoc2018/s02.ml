@@ -10,7 +10,7 @@ let has2_3 s =
   in
   (c2 > 0, c3 > 0)
 
-let read_input () = Input2.lines ()
+let read_input () = Iter.In.lines ()
 
 let count l =
   let i2, i3 = Iter.fold (fun (acc2, acc3) s ->

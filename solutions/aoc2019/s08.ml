@@ -5,7 +5,7 @@ let _H = 6
 let _W = 25
 
 let read_input () =
-  let line = Input2.read_line () in
+  let line = Iter.In.line () in
   let num_layers = String.length line / (_W * _H) in
   let i = ref 0 in
   let layers = Array.make num_layers [| |] in

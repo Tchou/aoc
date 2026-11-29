@@ -1,7 +1,7 @@
 open Utils
 include Solution.Default
 let read_input () =
-  Input2.read_line () |> int_of_string
+  Iter.In.line () |> int_of_string
 
 let simulate part1 n =
   let recipes = Dynarray.create 1024 in

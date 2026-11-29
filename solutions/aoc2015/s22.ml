@@ -121,8 +121,8 @@ let find_best_strategy part2 boss_hp boss_damage =
 
 let read_input () =
   match
-    Input2.scan "%[^:]: %d" (fun _ i -> i)
-    |> Iter.to_list
+    Iter.(In.scan "%[^:]: %d" (fun _ i -> i)
+          |> to_list)
   with 
     [hp; d] -> (hp, d)
   | _ -> assert false

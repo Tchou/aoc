@@ -15,7 +15,7 @@ let rec simulate n pool new_pool =
 let solve n =
   let pool = Array.make 9 0 in
   let new_pool = Array.make 9 0 in
-  Input2.read_line ()
+  Iter.In.line ()
   |> String.split_on_char ','
   |> List.iter (fun s ->
       let i = int_of_string s in

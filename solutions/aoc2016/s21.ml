@@ -60,19 +60,20 @@ type op =
   | Reverse_position of int * int
   | Move_position of int * int
 
-let int = int_of_string
 let read_input () =
-  Input2.fields ' ' |> Iter.map (
-    function
-      [ "swap"; "position"; x; "with"; "position"; y ] -> Swap_position (int x, int y)
-    | [ "swap"; "letter"; x; "with"; "letter"; y ] -> Swap_letter (x.[0], y.[0])
-    | [ "rotate"; "left"; x; "steps"|"step" ] -> Rotate_left (int x)
-    | [ "rotate"; "right"; x; "steps"|  "step" ] -> Rotate_right (int x)
-    | [ "rotate"; "based"; "on"; "position"; "of"; "letter"; x ] -> Rotate_based x.[0]
-    | [ "reverse"; "positions"; x; "through"; y ] -> Reverse_position (int x, int y)
-    | [ "move"; "position"; x;"to"; "position"; y] -> Move_position (int x, int y)
-    | l -> failwith (String.concat " " ("Parse error:"::l))
-  )
+  Iter.(
+    let int = int_of_string in  
+    In.fields ' ' |> map (
+      function
+        [ "swap"; "position"; x; "with"; "position"; y ] -> Swap_position (int x, int y)
+      | [ "swap"; "letter"; x; "with"; "letter"; y ] -> Swap_letter (x.[0], y.[0])
+      | [ "rotate"; "left"; x; "steps"|"step" ] -> Rotate_left (int x)
+      | [ "rotate"; "right"; x; "steps"|  "step" ] -> Rotate_right (int x)
+      | [ "rotate"; "based"; "on"; "position"; "of"; "letter"; x ] -> Rotate_based x.[0]
+      | [ "reverse"; "positions"; x; "through"; y ] -> Reverse_position (int x, int y)
+      | [ "move"; "position"; x;"to"; "position"; y] -> Move_position (int x, int y)
+      | l -> failwith (String.concat " " ("Parse error:"::l))
+    ))
 
 let eval_op op b =
   match op with

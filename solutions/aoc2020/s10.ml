@@ -4,7 +4,7 @@ open Syntax
 include Solution.Default
 
 let load_input () =
-  Input2.lines () 
+  Iter.In.lines () 
   |> Iter.map int_of_string
   |> Iter.to_list
 

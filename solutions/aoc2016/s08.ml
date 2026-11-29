@@ -6,15 +6,26 @@ let display = Array.make_matrix 6 50 false
 
 type instr = Rect | Row | Col
 
-let read_input () =
-  Input2.lines () 
-  |> Iter.map (fun s ->
-      let open Scanf in
-      if String.starts_with ~prefix:"rect" s then sscanf s "rect %dx%d" (fun i j -> (Rect, (i, j)))
-      else if String.starts_with ~prefix:"rotate r" s then sscanf s "rotate row y=%d by %d" (fun i j -> (Row, (i, j)))
-      else sscanf s "rotate column x=%d by %d" (fun i j -> (Col, (i, j)))
-    )
+let split2 s =
+  match String.split_on_char ' ' s with
+    x :: y :: r -> (x, y, String.concat " " r)
+  | _ -> invalid_arg "split2"
 
+let read_input () =
+  let open Scanf in
+  let open String in
+  Iter.(In.lines () 
+        |> map (fun s ->
+            match split_first ~sep:" " s with
+            | Some ("rect", d) ->sscanf d "%dx%d" (fun i j -> Rect, (i,j))
+            | Some ("rotate", r) -> begin
+                match split_first ~sep:" " r with
+                  Some ("row", r) -> sscanf r "y=%d by %d" (fun i j -> Row ,(i, j))
+                | Some ("column", r) -> sscanf r "x=%d by %d" (fun i j -> Col ,(i, j))
+                | _ -> assert false
+              end
+            | _ -> assert false
+          ))
 let mk_rect w h =
   for j = 0 to h - 1 do
     for i = 0 to w - 1 do

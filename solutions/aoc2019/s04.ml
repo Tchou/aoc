@@ -1,7 +1,7 @@
 open Utils
 include Solution.Default
 let read_input () =
-  Input2.scan "%d-%d" (fun a b -> (a, b))
+  Iter.In.scan "%d-%d" (fun a b -> (a, b))
   |> Iter.first
 
 let valid_number1 n =

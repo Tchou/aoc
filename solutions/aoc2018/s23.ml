@@ -4,7 +4,7 @@ include Solution.Default
 type bot = { x : int; y : int; z : int; r : int }
 let read_input () =
   let l = 
-    Input2.scan "pos=<%d,%d,%d>, r=%d"
+    Iter.In.scan "pos=<%d,%d,%d>, r=%d"
       (fun x y z r -> {x;y;z;r})
     |> Iter.persist
   in
@@ -62,11 +62,14 @@ let search_space bots =
     if box.r = 0 then dist box origin else begin
       let r = (box.r + 1) / 3 in
       Iter.(
-        let-> i = range int ~start:~-1 2 in
-        let-> j = range int ~start:~-1 2 in
-        let-> k = range int ~start:~-1 2 in
-        PQ.add queue
-          { x = box.x + i * r; y = box.y + j * r; z = box.z + k * r; r});
+        range int ~start:~-1 2 |> Iter.iter
+          (fun i -> 
+             range int ~start:~-1 2 |> Iter.iter
+               (fun j ->
+                  range int ~start:~-1 2 |> Iter.iter
+                    (fun k -> 
+                       PQ.add queue
+                         { x = box.x + i * r; y = box.y + j * r; z = box.z + k * r; r}))));
       loop ()
     end
   in

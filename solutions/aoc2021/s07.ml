@@ -10,7 +10,7 @@ let fuel_cost array pos phi =
   !cost
 
 let solve phi =
-  let crabs = Input2.read_line ()
+  let crabs = Iter.In.line ()
     |> String.split_on_char ','
     |> List.map int_of_string
   in

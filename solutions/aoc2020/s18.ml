@@ -9,7 +9,7 @@ type op =
   | RP
 
 let read_input () =
-  Input2.lines ()
+  Iter.In.lines ()
   |> Iter.map (fun line ->
       let expr =
         line

@@ -4,7 +4,7 @@ include Solution.Default
 
 let read_input () =
   let table = ~%[] in
-  Input2.scan "%s (%d) %[->]%[a-z, ]" 
+  Iter.In.scan "%s (%d) %[->]%[a-z, ]" 
     (fun n w _ l ->
        table.%{n} <- (w, 
                       if l = "" then [] 

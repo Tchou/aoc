@@ -1,7 +1,7 @@
 open Utils
 include Solution.Default
 
-let read_input () = Input2.read_line ()
+let read_input () = Iter.In.line ()
 
 let (.![]) s i = Bytes.unsafe_get s i 
 (*

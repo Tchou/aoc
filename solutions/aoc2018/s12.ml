@@ -7,7 +7,7 @@ let read_input () =
   let min_i = ref max_int in
   let max_i = ref min_int in
   let last =
-    match String.split_on_char ' ' (Input2.read_line ()) with
+    match String.split_on_char ' ' (Iter.In.line ()) with
       _initial :: _state :: s::[] ->
       String.iteri (fun i c -> pot_line.%{i} <- c;
                      if c = '#' then begin
@@ -18,9 +18,9 @@ let read_input () =
       String.length s - 1
     | _ -> assert false
   in
-  ignore (Input2.read_line ());
+  ignore (Iter.In.line ());
   let rules = ~%[] in
-  Input2.lines () |> Iter.iter (fun l ->
+  Iter.In.lines () |> Iter.iter (fun l ->
       match String.split_on_char ' ' l with
         pattern :: _arrow :: res :: [] ->
         rules.%{Bytes.of_string pattern} <- res.[0]

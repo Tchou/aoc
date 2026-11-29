@@ -6,9 +6,9 @@ let load_input () =
   let dirs =
     String.map
       (function 'L' -> '\x00' | _ -> '\x01')
-      (Input2.read_line ())
+      (Iter.In.line ())
   in
-  let _ = Input2.read_line () (* empty*) in
+  let _ = Iter.In.line () (* empty*) in
   let map = ~%[] in
   Input.fold_scan
     "%[^ ] = (%[^,], %[^)])"

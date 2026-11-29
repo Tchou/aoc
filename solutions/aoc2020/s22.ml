@@ -41,11 +41,11 @@ struct
 end
 
 let read_player () =
-  let s = Input2.read_line () in
+  let s = Iter.In.line () in
   let pq = ref Pqueue.empty in
   Scanf.sscanf s "Player %[12]:"
     (fun _ ->
-       Input2.lines () |>
+       Iter.In.lines () |>
        Iter.iter (function  
              "" -> Iter.break ()
            | l -> pq := Pqueue.push (int_of_string l) !pq));

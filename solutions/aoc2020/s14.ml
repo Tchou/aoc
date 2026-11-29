@@ -32,7 +32,7 @@ let apply_mask (m1, mx) i =
   (m1 lor (i land mx)) land m36
 
 let read_input () =
-  Input2.lines ()
+  Iter.In.lines ()
   |> Iter.map (fun s -> Scanf.sscanf s "%s = %s" (fun i j -> i,j))
   |> Iter.fold
     (fun acc (l, r) ->

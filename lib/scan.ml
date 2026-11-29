@@ -1,6 +1,5 @@
 open CamlinternalFormatBasics
 open Format
-
 let bad c = invalid_arg ("scanf: bad conversion \"%" ^ c ^ "\"")
 
 (* See Format.make_printf (non exposed). The general idea is that
@@ -16,54 +15,57 @@ let bad c = invalid_arg ("scanf: bad conversion \"%" ^ c ^ "\"")
    The impossible cases are blocked by the scanf parser which rejects
    them. We use 'bad' but this should never occur.
 *)
-let rec collect : type a b c d e f.
+let rec cont : type x a b c d e f.
+  (a, b, c, d, e, f) fmt -> ((x -> a, f) Args.t -> f) -> x -> a =
+  fun r k x -> collect r (fun l -> k (x :: l))
+and collect : type a b c d e f.
   (a, b, c, d, e, f) fmt -> ((a, f) Args.t -> f) -> a =
   fun fmt k ->
   match fmt with
   | End_of_format -> k []
-  | Char r  -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Caml_char r -> (fun x -> collect r (fun l -> k (x :: l)))
+  | Char r  -> cont r k
+  | Caml_char r -> cont r k
 
-  | String (No_padding, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | String (Lit_padding _ , r) -> (fun x -> collect r (fun l -> k (x :: l)))
+  | String (No_padding, r) -> cont r k
+  | String (Lit_padding _ , r) -> cont r k
   | String _ -> bad "*"
 
-  | Caml_string (No_padding, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Caml_string (Lit_padding _ , r) -> (fun x -> collect r (fun l -> k (x :: l)))
+  | Caml_string (No_padding, r) -> cont r k
+  | Caml_string (Lit_padding _ , r) -> cont r k
   | Caml_string _ -> bad "*"
 
-  | Int (_, No_padding, No_precision, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Int (_, No_padding, Lit_precision _, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Int (_, Lit_padding _, No_precision, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Int (_, Lit_padding _, Lit_precision _, r) -> (fun x -> collect r (fun l -> k (x :: l)))
+  | Int (_, No_padding, No_precision, r) -> cont r k
+  | Int (_, No_padding, Lit_precision _, r) -> cont r k
+  | Int (_, Lit_padding _, No_precision, r) -> cont r k
+  | Int (_, Lit_padding _, Lit_precision _, r) -> cont r k
   | Int _ -> bad "*"
 
-  | Int32 (_, No_padding, No_precision, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Int32 (_, No_padding, Lit_precision _, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Int32 (_, Lit_padding _, No_precision, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Int32 (_, Lit_padding _, Lit_precision _, r) -> (fun x -> collect r (fun l -> k (x :: l)))
+  | Int32 (_, No_padding, No_precision, r) -> cont r k
+  | Int32 (_, No_padding, Lit_precision _, r) -> cont r k
+  | Int32 (_, Lit_padding _, No_precision, r) -> cont r k
+  | Int32 (_, Lit_padding _, Lit_precision _, r) -> cont r k
   | Int32 _ -> bad "*"
 
-  | Nativeint (_, No_padding, No_precision, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Nativeint (_, No_padding, Lit_precision _, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Nativeint (_, Lit_padding _, No_precision, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Nativeint (_, Lit_padding _, Lit_precision _, r) -> (fun x -> collect r (fun l -> k (x :: l)))
+  | Nativeint (_, No_padding, No_precision, r) -> cont r k
+  | Nativeint (_, No_padding, Lit_precision _, r) -> cont r k
+  | Nativeint (_, Lit_padding _, No_precision, r) -> cont r k
+  | Nativeint (_, Lit_padding _, Lit_precision _, r) -> cont r k
   | Nativeint _ -> bad "*"
 
-  | Int64 (_, No_padding, No_precision, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Int64 (_, No_padding, Lit_precision _, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Int64 (_, Lit_padding _, No_precision, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Int64 (_, Lit_padding _, Lit_precision _, r) -> (fun x -> collect r (fun l -> k (x :: l)))
+  | Int64 (_, No_padding, No_precision, r) -> cont r k
+  | Int64 (_, No_padding, Lit_precision _, r) -> cont r k
+  | Int64 (_, Lit_padding _, No_precision, r) -> cont r k
+  | Int64 (_, Lit_padding _, Lit_precision _, r) -> cont r k
   | Int64 _ -> bad "*"
 
-  | Float (_, No_padding, No_precision, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Float (_, No_padding, Lit_precision _, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Float (_, Lit_padding _, No_precision, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Float (_, Lit_padding _, Lit_precision _, r) -> (fun x -> collect r (fun l -> k (x :: l)))
+  | Float (_, No_padding, No_precision, r) -> cont r k
+  | Float (_, No_padding, Lit_precision _, r) -> cont r k
+  | Float (_, Lit_padding _, No_precision, r) -> cont r k
+  | Float (_, Lit_padding _, Lit_precision _, r) -> cont r k
   | Float _ -> bad "*"
 
-  | Bool (No_padding, r) -> (fun x -> collect r (fun l -> k (x :: l)))
-  | Bool (Lit_padding _, r) -> (fun x -> collect r (fun l -> k (x :: l)))
+  | Bool (No_padding, r) -> cont r k
+  | Bool (Lit_padding _, r) -> cont r k
   | Bool _ -> bad "*"
 
   | Flush r -> collect r k
@@ -72,7 +74,7 @@ let rec collect : type a b c d e f.
 
   | Char_literal (_, r) -> collect r k
 
-  | Format_arg (_, _, r) -> (fun x -> collect r (fun l -> k (x :: l)))
+  | Format_arg (_, _, r) -> cont r k
 
   | Format_subst _ -> bad "("
 
@@ -83,15 +85,15 @@ let rec collect : type a b c d e f.
   | Formatting_lit (_, r) -> collect r k
 
   | Formatting_gen ((Open_tag (Format (f1, _)) | Open_box (Format (f1, _))), r) ->
-    collect f1 (fun l1 -> collect r (fun l2 -> k Args.(l1 @ l2)))
+    collect (concat_fmt f1 r) k
 
-  | Reader r -> (fun x -> collect r (fun l -> k (x :: l)))
+  | Reader r -> cont r k
 
-  | Scan_char_set (_, _, r) -> (fun x -> collect r (fun l -> k (x :: l)))
+  | Scan_char_set (_, _, r) -> cont r k
 
-  | Scan_get_counter (_, r) -> (fun x -> collect r (fun l -> k (x :: l)))
+  | Scan_get_counter (_, r) -> cont r k
 
-  | Scan_next_char r -> (fun x -> collect r (fun l -> k (x :: l)))
+  | Scan_next_char r -> cont r k
 
   | Custom _ -> bad "?"
 
@@ -117,6 +119,5 @@ let rec collect : type a b c d e f.
       | Ignored_scan_next_char -> collect r k)
 
 let ls s fmt k =
-  let open CamlinternalFormatBasics in
   let Format(f, _) = fmt in
   Scanf.sscanf s fmt (collect f k)

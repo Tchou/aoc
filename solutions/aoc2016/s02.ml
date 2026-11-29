@@ -24,7 +24,7 @@ let get_digit keypad pos s =
        move keypad pos (map_dir c)
     ) pos s
 
-let read_input () = Input2.lines ()
+let read_input () = Iter.In.lines ()
 
 let compute_code start keypad lines =
   let b = Buffer.create 16 in

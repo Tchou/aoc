@@ -21,7 +21,7 @@ include Solution.Default
 
 let read_input () =
   let map = ~%[] in
-  Input2.scan "%[^)])%[^)]" (fun parent child ->
+  Iter.In.scan "%[^)])%[^)]" (fun parent child ->
       map.%{parent} <- child :: (map.%?{parent} or [])
     ) |> Iter.force;
   map

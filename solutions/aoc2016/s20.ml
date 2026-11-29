@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input2.scan "%d-%d" (fun x y -> assert (x <= y); x, y)
+  Iter.In.scan "%d-%d" (fun x y -> assert (x <= y); x, y)
 
 let add (x, y) l =
   let rec loop (x, y) l =

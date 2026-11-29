@@ -1,12 +1,12 @@
 open Utils
 include Solution.Default
 let read_input () =
-  Input2.lines ()
-  |> Iter.map (fun l ->
-      String.split_on_char '\t' l
-      |> List.filter_map 
-        (function "" -> None | s -> Some (int_of_string s))
-    ) 
+  Iter.(In.lines ()
+        |> map (fun l ->
+            String.split_on_char '\t' l
+            |> List.filter_map 
+              (function "" -> None | s -> Some (int_of_string s))
+          )) 
 
 let sum_diff_in_max l =
   Iter.(l

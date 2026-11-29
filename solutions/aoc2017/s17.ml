@@ -12,7 +12,7 @@ let gen_buffer step last =
   Dll.peek (Dll.next b)
 
 let solve_part1 () =
-  let s = Input2.read_line () |> int_of_string in
+  let s = Iter.In.line () |> int_of_string in
   let n = gen_buffer s 2017 in
   Solution.result "%d" n
 
@@ -30,6 +30,6 @@ let after_zero step last =
   !v
 
 let solve_part2 () =
-  let s = Input2.read_line () |> int_of_string in
+  let s = Iter.In.line () |> int_of_string in
   let n = after_zero s 50_000_000 in
   Solution.result "%d" n

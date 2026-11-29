@@ -69,7 +69,7 @@ let parse_others l : instr =
   failwith (Format.sprintf "Syntax error: %s" (String.concat " " l))
 
 let read_input ?(others=parse_others) () =
-  Input2.fields ' ' |> Iter.map (function 
+  Iter.In.fields ' ' |> Iter.map (function 
       | [ "snd"; a] -> Snd (arg a)
       | [ "set"; a1; a2 ] -> Set (arg a1, arg a2)
       | [ "add"; a1; a2 ] -> Add (arg a1, arg a2)

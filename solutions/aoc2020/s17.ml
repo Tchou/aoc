@@ -6,7 +6,7 @@ let read_input ?(part2=false) () =
   let y = ref 0 in
   let map = ~%[] in
   let len = if part2 then 4 else 3 in
-  Input2.lines () 
+  Iter.In.lines () 
   |> Iter.iter (fun line ->
       String.iteri (fun x c ->
           if c = '#' then

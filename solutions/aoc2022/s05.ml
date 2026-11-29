@@ -13,7 +13,7 @@ let load_level () =
     if la = 0 then a := Array.make (l / 4) [] else assert (la = l / 4)
   in
   let rec loop () =
-    match Input2.read_line () with
+    match Iter.In.line () with
     | "" -> Array.map List.rev !a
     | s when String.mem '[' s ->
       ensure s;

@@ -10,7 +10,7 @@ let read_input () =
   let y_max = ref min_int in
   let y_min = ref max_int in
 
-  Input2.scan "%[xy]=%d, %[xy]=%d..%d" (
+  Iter.In.scan "%[xy]=%d, %[xy]=%d..%d" (
     fun c n1 _ n2 n3 ->
       let mk = if c = "x" then (fun a b -> a, b)
         else (fun a b -> b, a)

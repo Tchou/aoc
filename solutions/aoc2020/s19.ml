@@ -8,7 +8,7 @@ include Solution.Default
 let read_input () =
   let rules = ~%[] in
   let () = 
-    Input2.lines () 
+    Iter.In.lines () 
     |> Iter.iter (fun line ->
         if line = "" then Iter.break () else
           Scanf.sscanf line "%d: %[ab\"0-9 |]" (fun n line ->
@@ -24,7 +24,7 @@ let read_input () =
               rules.%{n} <- rule)
       ) 
   in
-  let words = Input2.lines () in
+  let words = Iter.In.lines () in
   rules, words |> Iter.persist
 
 let pp_rules fmt rules =

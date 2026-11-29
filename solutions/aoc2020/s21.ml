@@ -3,7 +3,7 @@ open Syntax
 include Solution.Default
 
 let read_input () =
-  Input2.scan "%[^(](contains %[^)])"
+  Iter.In.scan "%[^(](contains %[^)])"
     (fun ing_s all_s ->
        let ingredients =
          ing_s

@@ -2,12 +2,12 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input2.scan 
-    "%[^:]: capacity %d, durability %d, flavor %d, texture %d, calories %d"
-    (fun n c d f t cal ->
-       n, [|c;d;f;t;cal|]
-    ) |> Iter.to_list
-
+  Iter.(
+    In.lscan 
+      "%[^:]: capacity %d, durability %d, flavor %d, texture %d, calories %d"
+    |> map (fun A.[n; c; d; f; t; cal] ->
+        n, [|c;d;f;t;cal|]) 
+    |> to_list)
 let add_prop n prop total_prop =
   let total_prop = Array.copy total_prop in
   for i = 0 to 4 do

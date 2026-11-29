@@ -80,7 +80,7 @@ let sym g =
 
 let read_input () =
   let h = ~%[] in
-  Input2.scan "%[.#/] => %[.#/]" (fun s d ->
+  Iter.In.scan "%[.#/] => %[.#/]" (fun s d ->
       let gs = parse_grid s in
       let gd = parse_grid d in
       List.iter (fun g -> h.%{g} <- gd) (sym gs)

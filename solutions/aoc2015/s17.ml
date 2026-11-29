@@ -3,7 +3,7 @@ open Syntax
 include Solution.Default
 
 let read_input () =
-  Input2.scan "%d" Fun.id |> Iter.to_list
+  Iter.(In.scan "%d" Fun.id |> to_list)
 
 let enumerate capacity containers =
   let count = ~%[] in 

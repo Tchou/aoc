@@ -1,8 +1,5 @@
 open Utils
 include Solution.Default
-let read_input () =
-  Input2.read_line ()
-
 let is_valid4 (d : Digest.MD5.t) = 
   d.[0] = '\x00' && d.[1] = '\x00'
 let is_valid5 (d : Digest.MD5.t) =
@@ -32,7 +29,7 @@ let enumerate is_valid key =
   loop 0 10 1
 
 let solve is_valid () =
-  let key = read_input () in
+  let key = Iter.In.line () in
   let n = enumerate is_valid key in
   Solution.result "%d" n
 

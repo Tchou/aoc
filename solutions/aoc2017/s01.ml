@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input2.read_line ()
+  Iter.In.line ()
 
 let digit c = Char.code c - Char.code '0'
 

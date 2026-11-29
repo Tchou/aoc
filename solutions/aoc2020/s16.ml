@@ -6,7 +6,7 @@ type interval = { name : string;
                   range2 : (int*int) }
 let read_input () =
   let intervals =
-    Input2.lines () |>
+    Iter.In.lines () |>
     Iter.map (fun line -> 
         if line = "" then Iter.break () else
           Scanf.sscanf line "%[^:]: %d-%d or %d-%d"
@@ -15,14 +15,14 @@ let read_input () =
     |> Iter.to_list
   in
   let my_ticket =
-    Input2.read_line () |> ignore;
-    Input2.read_line ()
+    Iter.In.line () |> ignore;
+    Iter.In.line ()
     |> String.split_on_char ','
     |> List.map int_of_string
   in
   let other_tickets =
-    Input2.read_line () |> ignore;
-    Input2.read_line () |> ignore;
+    Iter.In.line () |> ignore;
+    Iter.In.line () |> ignore;
     Input.list_fields ',' (List.map int_of_string)
   in
   intervals, my_ticket, other_tickets

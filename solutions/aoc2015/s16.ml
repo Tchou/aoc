@@ -9,7 +9,7 @@ let read_props s =
         [ n; v] -> String.(trim n, trim v |> int_of_string)
       | _ -> assert false)
 let read_input () =
-  Input2.scan "Sue %d:%[^\n]"
+  Iter.In.scan "Sue %d:%[^\n]"
     (fun n p -> n, read_props p)
 
 

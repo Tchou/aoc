@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input2.scan "%d: %d" (fun a b -> (a,b))
+  Iter.In.scan "%d: %d" (fun a b -> (a,b))
 
   (*
     S is at the top a times (len -1)*2k  

@@ -3,8 +3,10 @@ open Syntax
 include Solution.Default
 
 let read_input () =
-  Input2.scan "%s can fly %d km/s for %d seconds, but then must rest for %d seconds."
-    (fun n s t1 t2 -> (n,s,t1,t2))
+  Iter.(
+    In.lscan "%s can fly %d km/s for %d seconds, but then must rest for %d seconds."
+    |> map (fun A.[n; s; t1; t2 ]-> (n,s,t1,t2))
+  )
 
 
 let compute_dist duration (_name, speed, t_run, t_rest) =

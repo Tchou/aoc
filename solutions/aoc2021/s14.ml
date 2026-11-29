@@ -30,7 +30,7 @@ open Syntax
 include Solution.Default
 
 let read_template () =
-  let s = Input2.read_line ()  in
+  let s = Iter.In.line ()  in
   let template = ~%[] in
   for i = 1 to String.length s - 1 do
     let key = s.[i-1], s.[i] in
@@ -76,7 +76,7 @@ let score template c_fst c_lst =
 
 let solve n =
   let template, c0, cn = read_template () in
-  let _ = Input2.read_line () in (* empty *)
+  let _ = Iter.In.line () in (* empty *)
   let map = ~%[] in
   Input.fold_scan "%c%c -> %c" (fun () c1 c2 r ->
       map.%{c1,c2} <- r

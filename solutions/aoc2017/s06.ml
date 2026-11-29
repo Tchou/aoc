@@ -2,7 +2,7 @@ open Utils
 open Syntax
 include Solution.Default
 let read_input () =
-  Input2.read_line ()
+  Iter.In.line ()
   |> String.split_on_char '\t'
   |> List.map int_of_string
   |> Array.of_list

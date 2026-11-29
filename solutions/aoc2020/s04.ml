@@ -4,7 +4,7 @@ open Syntax
 include Solution.Default
 
 let load_input valid =
-  Input2.lines () |> Iter.fold (fun (accn, acch) s ->
+  Iter.In.lines () |> Iter.fold (fun (accn, acch) s ->
       if s = "" then begin
         let nh = Hashtbl.create 16 in
         if valid acch then

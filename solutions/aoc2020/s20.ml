@@ -103,13 +103,13 @@ let all_versions tile =
   loop (TileSet.singleton tile)
 
 let read_tile () =
-  let l = Input2.read_line () in
+  let l = Iter.In.line () in
   Scanf.sscanf l "Tile %d:"
     (fun id ->
        let i = ref 0 in
        let borders = [|0;0;0;0|]in
        let grid = Array.make 10 (Bytes.empty) in
-       Input2.lines () |> Iter.iter (fun line ->
+       Iter.In.lines () |> Iter.iter (fun line ->
            if line = "" then Iter.break ()
            else
              let () = grid.(!i) <- Bytes.of_string line in

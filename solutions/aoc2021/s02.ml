@@ -4,7 +4,7 @@ include Solution.Default
 
 let solve_part1 () =
   let x, y =
-    Input2.scan "%s %d"  (fun s d -> (s,d))
+    Iter.In.scan "%s %d"  (fun s d -> (s,d))
     |> Iter.fold (fun (hpos, depth) (s, d) ->
         match s with
           "forward" -> (hpos + d, depth)

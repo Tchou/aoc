@@ -71,9 +71,9 @@ let parse_group id kind s =
        {id;kind; units; hp; attack; attack_type; initiative; weakness; immunity})
 
 let read_group () =
-  let name = Input2.read_line () |> String.split_on_char ':' |> List.hd in
+  let name = Iter.In.line () |> String.split_on_char ':' |> List.hd in
   let group = Iter.(
-      Input2.lines ()
+      Iter.In.lines ()
       |> enum
       |> map (fun (id, s) ->
           if s = "" then break ()

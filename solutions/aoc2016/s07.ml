@@ -10,7 +10,7 @@ let split_line s =
   List.partition (fun _ -> let p = !pos in incr pos; p mod 2 = 0) l
 
 let read_input () = 
-  Input2.lines () |> Iter.map split_line
+  Iter.(In.lines () |> map split_line)
 
 let is_abba s i = s.[i] = s.[i+3] &&
                   s.[i+1] = s.[i+2] &&

@@ -3,7 +3,6 @@ open Syntax
 
 include Solution.Default
 
-let read_input () = Input2.read_line ()
 
 let count_houses  ?(pred=(fun _ -> true)) t dirs =
   let i = ref 0 in
@@ -27,11 +26,11 @@ let count_houses  ?(pred=(fun _ -> true)) t dirs =
   Hashtbl.length t
 
 let solve_part1 () =
-  let dirs = read_input () in
+  let dirs = Iter.In.line () in
   let n = count_houses ~%[(0,0), 1] dirs in
   Solution.result "%d" n
 let solve_part2 () = 
-  let dirs = read_input () in
+  let dirs = Iter.In.line () in
   let t = ~%[(0,0), 1] in
   let _ = count_houses t ~pred:(fun i -> i mod 2 = 0) dirs in
   let n = count_houses t ~pred:(fun i -> i mod 2 = 1) dirs in

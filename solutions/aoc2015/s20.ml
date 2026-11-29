@@ -18,7 +18,7 @@ let sum_divisors part1 n =
   in
   loop 1 0 
 
-let read_input () = Input2.read_line () |> int_of_string
+let read_input () = Iter.In.line () |> int_of_string
 let solve factor part2 () = 
   let target = read_input () / factor in
   Iter.(range int ~start:1 target

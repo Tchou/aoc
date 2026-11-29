@@ -193,7 +193,7 @@ val range :
 val iter : ('a -> unit) -> 'a t -> unit
 (** [iter f it] apply [f] to every element of [it], traversing it. *)
 
-val iteri : (int * 'a -> unit) -> 'a t -> unit
+val iteri : (int -> 'a -> unit) -> 'a t -> unit
 (** Like [iter] but with the position. *)
 
 val first : 'a t -> 'a
@@ -285,14 +285,6 @@ val find_map : ('a -> 'b option) -> 'a t -> 'b option
     [f] returns [Some e].
 *)
 
-val (let->) : 'a t -> ('a -> unit) -> unit
-(** Le binding to write for-loop style expressions.
-    Iter.(
-    let-> x = it in
-        ... use x ...
-    )
-*)
-
 val persist : 'a t -> 'a t
 (** If the argument is persistent, this function is the identity.
     Otherwise, it creates a persistent version of the iterator, backed
@@ -315,3 +307,60 @@ val cycle : 'a t -> 'a t
 
 val empty : 'a t
 (** The persistent empty iterator. *)
+(* A submodule to typed list arguments of lscan below *)
+module A : sig 
+  type _ t = 
+    [] : unit t
+  | (::) : 'a *  'b t -> ('a -> 'b) t
+end
+(** Iterators on the global input *)
+module In : sig
+  val line : unit -> string
+  (** [line ()] reads one line of text form the global input *)
+
+  val lines : unit -> string t
+  (** [lines ()] returns an iterator over the lines of the global input *)
+
+  val chars : unit -> char t
+  (** [chars ()] returns an iterator over the [char] sequence of the global input *)
+
+  val uchars : unit -> Uchar.t t
+  (** [uchars ()] returns an iterator over the [Uchar.t] sequence of the clobal input *)
+
+  val substrings : int -> string list t
+  (** [substring n] returns an iterator over the lines of the global input. Each line
+      is split into substrings of lenght at most [n].
+      @raise Invalid_argument if [n <= 0] *)
+
+  val scan : ( 'a,
+               Scanf.Scanning.in_channel,
+               'b,
+               'c -> 'd,
+               'a -> 'e,
+               'e )
+      format6 ->
+    'c ->
+    'd t
+  (** [scan fmt f] returns an iterator over the lines of the global input. Each
+      line is parsed according to the format [fmt]. The collected values are
+      passed to [f].
+  *)
+
+  val lscan : ( 'a,
+                Scanf.Scanning.in_channel,
+                'b,
+                'a -> unit,
+                'a -> unit,
+                unit )
+      format6 ->
+    'a A.t t
+  (** [lscan fmt f] returns an iterator over the lines of the global input. Each
+              line is parsed according to the format [fmt]. The collected values are
+              passed to [f] as single typed list (@see {Format.Args.t}).
+  *)
+
+  val fields : char -> string list t
+  (** [substring c] returns an iterator over the lines of the global input. Each line
+      is split into substrings using the [c] as a separator. *)
+
+end

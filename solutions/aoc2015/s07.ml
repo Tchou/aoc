@@ -19,23 +19,24 @@ let read_op s =
 
 let read_input () =
   let graph = ~%[] in
-  Input2.fields ' ' 
-  |> Iter.iter (fun l ->
-      let dst, expr =
-        match l with
-        | [op; "->"; dst] -> dst, Cst (read_op op)
-        | [op1; s; op2; "->"; dst ] -> 
-          let binop = match s with 
-              "AND" -> And
-            | "OR" -> Or
-            | "LSHIFT" -> Lshift
-            | "RSHIFT" -> Rshift
-            | _ -> assert false in
-          dst, Binop(read_op op1, binop, read_op op2)
-        | [ "NOT"; op; "->"; dst] -> dst, Unop(Not, read_op op)
-        | _ -> assert false
-      in
-      graph.%{dst} <- expr);
+  Iter.(
+    In.fields ' ' |>
+    iter (fun l ->
+        let dst, expr =
+          match l with
+          | [op; "->"; dst] -> dst, Cst (read_op op)
+          | [op1; s; op2; "->"; dst ] -> 
+            let binop = match s with 
+                "AND" -> And
+              | "OR" -> Or
+              | "LSHIFT" -> Lshift
+              | "RSHIFT" -> Rshift
+              | _ -> assert false in
+            dst, Binop(read_op op1, binop, read_op op2)
+          | [ "NOT"; op; "->"; dst] -> dst, Unop(Not, read_op op)
+          | _ -> assert false
+        in
+        graph.%{dst} <- expr));
   graph
 
 let eval_op env op = 

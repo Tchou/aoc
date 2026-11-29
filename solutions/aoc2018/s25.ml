@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input2.scan " %d,%d,%d,%d" (fun x y z t -> [[x; y ; z; t]])
+  Iter.In.scan " %d,%d,%d,%d" (fun x y z t -> [[x; y ; z; t]])
   |> Iter.to_list
 
 let dist p1 p2 =

@@ -3,7 +3,7 @@ open Syntax
 include Solution.Default
 
 let read_input () =
-  Input2.scan "%d" Fun.id
+  Iter.In.scan "%d" Fun.id
 
 let solve_part1 () =
   let l = read_input () in

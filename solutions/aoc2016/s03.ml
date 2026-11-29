@@ -8,8 +8,8 @@ let sort3 x y z =
   x, y, z
 
 let read_input () =
-  Input2.scan " %d %d %d" (fun x y z -> (x, y, z))
-  |> Iter.to_list
+  Iter.(In.scan " %d %d %d" (fun x y z -> (x, y, z))
+        |> to_list)
 
 
 let is_triangle (x,y,z) = 

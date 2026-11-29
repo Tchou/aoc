@@ -4,12 +4,12 @@ include Solution.Default
 
 let read_input () =
   let cost = ~%[] in
-  Input2.scan 
-    "%s would %s %d happiness units by sitting next to %[^.]."
-    (fun  from sign n to_ ->
-       let n = if sign = "lose" then -n else n in
-       cost.%{from} <- (to_,n) :: (cost.%?{from} or []);
-    ) |> Iter.force;
+  Iter.(
+    In.lscan "%s would %s %d happiness units by sitting next to %[^.]."
+    |> iter (fun  A.[from; sign; n; to_] ->
+        let n = if sign = "lose" then -n else n in
+        cost.%{from} <- (to_,n) :: (cost.%?{from} or []);
+      )) ;
   cost
 
 let enumerate cost =

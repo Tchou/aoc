@@ -3,8 +3,8 @@ include Solution.Default
 open Syntax
 module G = Grid.IntGrid
 let read_input () =
-  let depth = Scanf.sscanf (Input2.read_line ()) "depth: %d" Fun.id in
-  let (tx, ty) = Scanf.sscanf (Input2.read_line ()) "target: %d, %d"
+  let depth = Scanf.sscanf (Iter.In.line ()) "depth: %d" Fun.id in
+  let (tx, ty) = Scanf.sscanf (Iter.In.line ()) "target: %d, %d"
       (fun x y -> x, y)
   in
   depth, (tx, ty)

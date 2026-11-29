@@ -5,7 +5,7 @@ include Solution.Default
 
 
 let read_lines () =
-  Input2.scan "[%s %d:%d] %[0-9A-Za-z# ]"
+  Iter.In.scan "[%s %d:%d] %[0-9A-Za-z# ]"
     (fun date h m txt -> (date, (h,m), txt))
   |> Iter.to_list
 

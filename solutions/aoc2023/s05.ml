@@ -14,11 +14,11 @@ let rec map lst n =
 
 let load_input map =
   let seeds =
-    match String.split_on_char ' ' (Input2.read_line ()) with
+    match String.split_on_char ' ' (Iter.In.line ()) with
       [] -> []
     | _ :: l -> List.map int_of_string l
   in
-  let _ = Input2.read_line () in (* empty line *)
+  let _ = Iter.In.line () in (* empty line *)
   let maps,accl =
     Input.fold_lines (fun (accf, accl) ->  function
           "" -> ((map (List.rev accl))::accf), []

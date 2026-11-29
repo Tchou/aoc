@@ -4,7 +4,7 @@ open Syntax
 include Solution.Default
 
 let read_input () =
-  Input2.lines () |> Iter.fold (fun acc s ->
+  Iter.In.lines () |> Iter.fold (fun acc s ->
       match acc, s with
         _, "" -> ([]::acc)
       | l::acc', _ ->(s::l)::acc'

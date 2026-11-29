@@ -7,7 +7,7 @@ let comps = [ "==", (=); "!=", (<>);  "<", (<);
               ">", (>); ">=", (>=); "<=", (<=)]
 let ops = [ "dec", (-); "inc", (+) ]
 let read_input () =
-  Input2.scan "%[a-z] %[incde] %d if %[a-z] %[<>!=] %d"
+  Iter.In.scan "%[a-z] %[incde] %d if %[a-z] %[<>!=] %d"
     (fun r1 op n r2 cmp c ->
        (r1, List.assoc op ops, n, r2, List.assoc cmp comps, c))
 

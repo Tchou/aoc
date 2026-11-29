@@ -20,7 +20,7 @@ let incr_bytes b plen ridx =
   in
   loop !ridx
 
-let read_input () = Input2.read_line () 
+let read_input () = Iter.In.line () 
 
 let is_valid md =
   String.unsafe_get md 0 = '\x00' &&

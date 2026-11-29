@@ -2,12 +2,12 @@ open Utils
 include Solution.Default
 
 let read_numbers () =
-  Input2.read_line ()
+  Iter.In.line ()
   |> String.split_on_char ' '
   |> List.filter_map int_of_string_opt
 
 let read_numbers2 () =
-  Input2.read_line ()
+  Iter.In.line ()
   |> String.split_on_char ' '
   |> List.filter_map int_of_string_opt
   |> List.map string_of_int

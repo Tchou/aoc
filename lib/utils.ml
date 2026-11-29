@@ -104,6 +104,7 @@ struct
       Some v -> v
     | None -> y ()
 end
+
 module type Num = sig
   type t
   val to_string : t -> string
@@ -313,71 +314,6 @@ struct
 
 end
 
-let iter_input read f =
-  let ic = Solution.input () in
-  let rec loop () =
-    match read ic with
-      s -> f s; loop ()
-    | exception End_of_file -> ()
-  in 
-  loop ()
-let iter_uchar f =
-  let ic = Solution.input () in
-  let buff = Bytes.create 4 in
-  let rec loop () =
-    let c0 = input_char ic in
-    let n = Uchar.utf_8_decode_length_of_byte c0 in
-    if n = 0 then failwith (Printf.sprintf "Invalid unicode byte: 0x%x" (Char.code c0))
-    else if n = 1 then f (Uchar.of_char c0)
-    else begin
-      Bytes.set buff 0 c0; 
-      if n >= 2 then Bytes.set buff 1 (input_char ic);
-      if n >= 3 then Bytes.set buff 2 (input_char ic);
-      if n >= 4 then Bytes.set buff 3 (input_char ic);
-      f (Bytes.get_utf_8_uchar buff 0 |> Uchar.utf_decode_uchar);
-    end;
-    loop ()
-  in 
-  try loop () with End_of_file -> ()
-
-module Input2 = struct
-  open Iter
-
-  let read_line () = 
-    Solution.input () |> input_line
-
-  let lines () = fun_ (iter_input input_line)
-  let chars () = fun_ (iter_input input_char) 
-  let uchars () = fun_ iter_uchar
-
-  let split_string n s =
-    let len = String.length s in
-    let[@tail_mod_cons] rec loop i =
-      if i >= len then [] 
-      else
-        let i' = min len (i + n) in
-        let slen = i' - i in
-        let ss = String.sub s i slen in
-        ss :: loop i'
-    in loop 0 
-
-  let substrings n =
-    if n <= 0 then invalid_arg "Input.substrings";
-    lines () |> map (split_string n)
-
-  let scan fmt f = 
-    lines () |> map (fun s -> Scanf.sscanf s fmt f)
-
-  let lscan fmt f =
-    lines () |> map (fun s -> Scan.ls s fmt f)
-
-  let lscan' fmt = 
-    lscan fmt (fun x -> `Line x)
-
-  let fields c = 
-    lines () |> map (String.split_on_char c)
-
-end
 
 module Ansi = Ansi
 
@@ -876,3 +812,5 @@ struct
 end
 
 module Iter = Iter
+module Input2 = Iter.In
+module A = Iter.A

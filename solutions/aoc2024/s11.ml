@@ -4,7 +4,7 @@ include Solution.Default
 open Syntax
 
 let read_input () =
-  Input2.read_line () |> String.split_on_char ' ' |> List.map int_of_string
+  Iter.In.line () |> String.split_on_char ' ' |> List.map int_of_string
 
 let rec num_digits n =
   if n < 10 then 1

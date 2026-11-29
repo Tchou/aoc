@@ -27,7 +27,7 @@ let apply m (a, b) x = Z.((a * x + b) mod m)
 
 
 let read_input () =
-  Input2.fields ' '
+  Iter.In.fields ' '
   |> Iter.map (fun  f ->
       match f with
       | [ "deal"; "into"; "new"; "stack" ] -> Z.(minus_one, minus_one)

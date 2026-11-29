@@ -16,9 +16,10 @@ let iterate_until target_row target_col =
   loop_until 1 20151125
 
 let read_input () =
-  let l = Input2.read_line () in
-  Scanf.sscanf l "%[a-zA-Z ,.]%d%[a-zA-Z ,.]%d."
-    (fun _ a _ b -> a, b)
+  Iter.(
+    In.lscan "%[a-zA-Z ,.]%d%[a-zA-Z ,.]%d."
+    |> map (fun A.[_;a;_;b] -> (a, b))
+    |> first)
 let solve_part1 () =
   let row, col = read_input () in
   let n = iterate_until row col in

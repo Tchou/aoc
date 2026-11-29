@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input2.scan "%d" Fun.id
+  Iter.In.scan "%d" Fun.id
   |> Iter.to_array
 
 let execute part2 tab =

@@ -5,7 +5,7 @@ let atom s =
   Scanf.sscanf s "%d %s" (fun d s -> (d, s))
 let read_input () =
   let map = ~%[] in
-  Input2.scan "%[0-9A-Z, ]=> %[0-9A-Z, ]" (fun s1 s2 ->
+  Iter.In.scan "%[0-9A-Z, ]=> %[0-9A-Z, ]" (fun s1 s2 ->
       let l = String.split_on_char ',' s1 in
       let (quantity, name) = atom (String.trim s2) in
       let formula = List.map (fun s ->

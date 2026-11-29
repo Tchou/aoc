@@ -1,7 +1,6 @@
 open Utils
 include Solution.Default
 
-let read_input () = Input2.read_line ()
 let count s = 
   Iter.(string s
         |> fold (fun acc c -> if c = '('  then acc+1 else acc-1) 0)
@@ -15,12 +14,12 @@ let find_basement_step s =
           ))
   |> fst |> succ
 let solve_part1 () =
-  let s = read_input () in
+  let s = Iter.In.line () in
   let n = count s in 
   Solution.result "%d" n
 
 let solve_part2 () =
-  let s = read_input () in
+  let s = Iter.In.line () in
   let n = find_basement_step s in 
   Solution.result "%d" n
 

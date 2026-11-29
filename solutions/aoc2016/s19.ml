@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 (* Instance of the Josephus problem *)
 
-let read_input () = Input2.read_line () |> int_of_string
+let read_input () = Iter.In.line () |> int_of_string
 
 let log2 n = 
   n |> float

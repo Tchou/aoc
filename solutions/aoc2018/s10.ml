@@ -4,7 +4,7 @@ include Solution.Default
 
 type point = { p : Grid.position; v : Grid.position }
 let read_input () =
-  Input2.scan "position=< %d, %d> velocity=< %d, %d>"
+  Iter.In.scan "position=< %d, %d> velocity=< %d, %d>"
     (fun x y vx vy -> {p=x, y; v=vx,vy})
   |> Iter.to_list
 
