@@ -5,12 +5,12 @@ let solve_part1 () =
   let s = Input2.read_line () in
   let acc = Array.make (String.length s) 0 in
   String.iteri (fun i c -> acc.(i) <- if c = '0' then -1 else 1) s;
-  Input.fold_lines (fun () s ->
+  Input2.lines () |> Iter.iter (fun s ->
       for i = 0 to String.length s - 1 do
         let k = if s.[i] = '0' then -1 else 1 in
         acc.(i) <- acc.(i) + k;
       done
-    ) ();
+    );
   let gamma = ref 0 in
   let epsilon = ref 0 in
   let pow = ref 1 in

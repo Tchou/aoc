@@ -368,6 +368,12 @@ module Input2 = struct
   let scan fmt f = 
     lines () |> map (fun s -> Scanf.sscanf s fmt f)
 
+  let lscan fmt f =
+    lines () |> map (fun s -> Scan.ls s fmt f)
+
+  let lscan' fmt = 
+    lscan fmt (fun x -> `Line x)
+
   let fields c = 
     lines () |> map (String.split_on_char c)
 

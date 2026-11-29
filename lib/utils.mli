@@ -221,6 +221,27 @@ module Input2 : sig
       passed to [f].
   *)
 
+  val lscan : ( 'a, Scanf.Scanning.in_channel, 'b,
+                'a -> 'c,
+                'a -> 'd,
+                'd )
+      format6 ->
+    (('a, 'd) Format.Args.t -> 'd) ->
+    'c Iter.t
+  (** [lscan fmt f] returns an iterator over the lines of the global input. Each
+      line is parsed according to the format [fmt]. The collected values are
+      passed to [f] as single typed list (@see {Format.Args.t}).
+  *)
+
+  val lscan' : 
+    ( 'a,
+      Scanf.Scanning.in_channel,
+      'b,
+      'a -> 'c,
+      'a -> ([> `Line of ('a, 'd) Format.Args.t ] as 'd),
+      'd )
+      format6 ->
+    'c Iter.t
   val fields : char -> string list Iter.t
   (** [substring c] returns an iterator over the lines of the global input. Each line
       is split into substrings using the [c] as a separator. *)

@@ -3,7 +3,9 @@ open Utils
 include Solution.Default
 
 let solve_part1 () =
-  Input.fold_scan "%d" (fun (count, prev) d ->
+  Input2.lines () 
+  |> Iter.fold (fun (count, prev) s ->
+      let d = int_of_string s in
       (if d > prev then count+1 else count), d) (0, max_int)
   |> fst
   |> Solution.result "%d"
