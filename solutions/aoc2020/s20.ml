@@ -43,7 +43,7 @@ let compute_borders grid dir =
   let c = if dir <= 1 then 0 else 9 in
   let acc = ref 0 in
   for i = 0 to 9 do
-    let x = int_of_bool ((get grid dir c i)= '#') in
+    let x = int_of_bool ((get grid dir c i) = '#') in
     acc := (!acc lsl 1) lor x
   done;
   !acc
@@ -109,12 +109,12 @@ let read_tile () =
        let i = ref 0 in
        let borders = [|0;0;0;0|]in
        let grid = Array.make 10 (Bytes.empty) in
-       InputUntil.fold_lines (fun acc line ->
-           if line = "" then (false, ())
+       Input2.lines () |> Iter.iter (fun line ->
+           if line = "" then Iter.break ()
            else
              let () = grid.(!i) <- Bytes.of_string line in
-             (true, incr i)
-         ) ();
+             incr i
+         );
        update_borders {id;grid;borders}
     )
 

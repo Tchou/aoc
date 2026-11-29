@@ -4,7 +4,9 @@ open Syntax
 include Solution.Default
 
 let load_input () =
-  Input.list_scan "%d" Fun.id
+  Input2.lines () 
+  |> Iter.map int_of_string
+  |> Iter.to_list
 
 let count_diff l =
   let l = 0::List.sort compare l in

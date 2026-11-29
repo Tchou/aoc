@@ -6,7 +6,8 @@ let read_input ?(part2=false) () =
   let y = ref 0 in
   let map = ~%[] in
   let len = if part2 then 4 else 3 in
-  Input.fold_lines (fun _ line ->
+  Input2.lines () 
+  |> Iter.iter (fun line ->
       String.iteri (fun x c ->
           if c = '#' then
             let cube = Array.make len 0 in
@@ -15,7 +16,7 @@ let read_input ?(part2=false) () =
             map.%{cube} <- ()
         ) line;
       incr y
-    ) ();
+    );
   map
 
 let iter_neighbours f cube =

@@ -7,23 +7,25 @@ let int_of_string s =
 include Solution.Default
 let read_input () =
   let rules = ~%[] in
-  let () = InputUntil.fold_lines (fun acc line ->
-      if line = "" then (false, ()) else
-        Scanf.sscanf line "%d: %[ab\"0-9 |]" (fun n line ->
-            let rule = String.split_on_char '|' line in
-            let rule = rule |> List.map (fun s ->
-                s |> String.trim |> String.split_on_char ' ')
-            in
-            let rule =
-              match rule with
-                [ [("\"a\"" | "\"b\"") as s] ] -> `letter s.[1]
-              | _ -> `rule (rule |> List.map (fun l -> List.map int_of_string l))
-            in
-            (true, rules.%{n} <- rule))
-    ) ()
+  let () = 
+    Input2.lines () 
+    |> Iter.iter (fun line ->
+        if line = "" then Iter.break () else
+          Scanf.sscanf line "%d: %[ab\"0-9 |]" (fun n line ->
+              let rule = String.split_on_char '|' line in
+              let rule = rule |> List.map (fun s ->
+                  s |> String.trim |> String.split_on_char ' ')
+              in
+              let rule =
+                match rule with
+                  [ [("\"a\"" | "\"b\"") as s] ] -> `letter s.[1]
+                | _ -> `rule (rule |> List.map (fun l -> List.map int_of_string l))
+              in
+              rules.%{n} <- rule)
+      ) 
   in
-  let words = Input.list_lines Fun.id in
-  rules, words
+  let words = Input2.lines () in
+  rules, words |> Iter.persist
 
 let pp_rules fmt rules =
   Hashtbl.iter (fun n r ->
@@ -162,7 +164,6 @@ let solve part2 =
   let open Iter in
   let max_len =
     words
-    |> list
     |> map String.length
     |> max_
   in
@@ -173,7 +174,6 @@ let solve part2 =
   in
   let n =
     words
-    |> list
     |> map (match_rule rules sizes)
     |> map int_of_bool
     |> sum int

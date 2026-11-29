@@ -32,12 +32,15 @@ let apply_mask (m1, mx) i =
   (m1 lor (i land mx)) land m36
 
 let read_input () =
-  Input.fold_scan "%s = %s" (fun acc l r ->
-      match l, acc with
-        "mask", _ -> { mask = parse_mask r; smask = r; instrs = [] }::acc
-      | m, { mask; smask ;instrs} :: acc ->
-        Scanf.sscanf m "mem[%d]" (fun addr -> {mask; smask;instrs = (addr, int_of_string r)::instrs}::acc)
-      | _ -> acc
+  Input2.lines ()
+  |> Iter.map (fun s -> Scanf.sscanf s "%s = %s" (fun i j -> i,j))
+  |> Iter.fold
+    (fun acc (l, r) ->
+       match l, acc with
+         "mask", _ -> { mask = parse_mask r; smask = r; instrs = [] }::acc
+       | m, { mask; smask ;instrs} :: acc ->
+         Scanf.sscanf m "mem[%d]" (fun addr -> {mask; smask;instrs = (addr, int_of_string r)::instrs}::acc)
+       | _ -> acc
     ) []
   |> List.map (fun i -> { i with instrs = List.rev i.instrs })
   |> List.rev

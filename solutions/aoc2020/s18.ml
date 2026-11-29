@@ -9,7 +9,8 @@ type op =
   | RP
 
 let read_input () =
-  Input.list_lines (fun line ->
+  Input2.lines ()
+  |> Iter.map (fun line ->
       let expr =
         line
         |> String.fold_left (fun acc c ->
@@ -78,7 +79,6 @@ let solve prio =
   let n = 
     let open Iter in
     exprs
-    |> list
     |> map (eval prio)
     |> sum int
   in

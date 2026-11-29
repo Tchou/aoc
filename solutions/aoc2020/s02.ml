@@ -2,9 +2,9 @@ open Utils
 include Solution.Default
 
 let load_input () =
-  Input.fold_scan "%d-%d %c: %[^ ]" (fun acc min_c  max_c c s ->
-      (min_c, max_c, c, s)::acc
-    )[]
+  Input2.scan "%d-%d %c: %[^ ]" (fun min_c  max_c c s ->
+      (min_c, max_c, c, s)
+    )
 
 let count c s =
   let rec loop i len acc =
@@ -25,7 +25,7 @@ let valid2 (min_c, max_c, c, s) =
 
 let solve valid =
   let entries = load_input () in
-  List.fold_left (fun acc t -> acc + if valid t then 1 else 0)
+  Iter.fold (fun acc t -> acc + if valid t then 1 else 0)
     0 entries
   |> Solution.result "%d"
 

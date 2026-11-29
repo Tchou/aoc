@@ -2,10 +2,8 @@ open Utils
 include Solution.Default
 
 let load_input () =
-  Input.fold_scan "%s %d" (fun acc op n ->
-      (op, n)::acc
-    ) []
-  |> List.rev |> Array.of_list
+  Input2.scan "%s %d" (fun op n ->(op, n))
+  |> Iter.to_array
 
 let rec eval visited i acc code =
   if i = Array.length code then acc, [] else

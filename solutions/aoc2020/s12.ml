@@ -86,14 +86,13 @@ module Move1 = Make (Dir1)
 module Move2 = Make (Dir2)
 
 let read_input () =
-  Input.fold_scan "%[EWNSFRL]%d" (fun acc s i -> (s.[0], i)::acc) []
-  |> List.rev
+  Input2.scan "%[EWNSFRL]%d" (fun s i -> (s.[0], i))
 
 let solve (module M: Move) =
   let open M in
   let moves = read_input () in
   let s =
-    List.fold_left (fun state (c, i) ->
+    Iter.fold (fun state (c, i) ->
         match c with
         'F' -> forward i state
         | 'N' -> north i state

@@ -3,9 +3,9 @@ open Syntax
 include Solution.Default
 
 let load_input () =
-  Input.fold_scan "%d" (fun acc i -> i::acc) []
-  |> List.rev |> Array.of_list
-
+  Input2.lines () 
+  |> Iter.map int_of_string
+  |> Iter.to_array
 let rec find_in_range tab i j f =
   if i >= j then None
   else

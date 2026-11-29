@@ -42,12 +42,14 @@ end
 
 let read_player () =
   let s = Input2.read_line () in
+  let pq = ref Pqueue.empty in
   Scanf.sscanf s "Player %[12]:"
     (fun _ ->
-       InputUntil.fold_lines (fun acc l ->
-           if l = "" then (false, acc)
-           else (true, Pqueue.push (int_of_string l) acc)) Pqueue.empty
-    )
+       Input2.lines () |>
+       Iter.iter (function  
+             "" -> Iter.break ()
+           | l -> pq := Pqueue.push (int_of_string l) !pq));
+  !pq
 
 
 let read_input () =

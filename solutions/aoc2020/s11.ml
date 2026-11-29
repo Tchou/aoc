@@ -49,8 +49,9 @@ let count_occuppied grid =
 
 
 let load_input () =
-  Input.fold_lines (fun acc s -> (Bytes.of_string s) :: acc) []
-  |> List.rev |> Array.of_list
+  Input2.lines () 
+  |> Iter.map Bytes.of_string
+  |> Iter.to_array
 
 let update count_occuppied_adjacent num_adjacents grid dest =
   let untouched = ref 0 in

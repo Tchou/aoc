@@ -3,8 +3,8 @@ open Syntax
 include Solution.Default
 
 let read_input () =
-  Input.fold_scan "%[^(](contains %[^)])"
-    (fun acc ing_s all_s ->
+  Input2.scan "%[^(](contains %[^)])"
+    (fun ing_s all_s ->
        let ingredients =
          ing_s
          |> String.trim
@@ -16,8 +16,9 @@ let read_input () =
          |> String.split_on_char ','
          |> List.map String.trim
        in
-       (ingredients, allergens)::acc
-    ) []
+       (ingredients, allergens)
+    )
+  |> Iter.to_list
 module StringSet = Set.Make(String)
 
 let count_non_allergen food_list =

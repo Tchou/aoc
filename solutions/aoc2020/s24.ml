@@ -47,19 +47,13 @@ let read_dirs s =
   loop (String.length s) 0 []
 
 let read_input () =
-  Input.list_lines read_dirs
+  Input2.lines () |> Iter.map read_dirs
 
 let flip_tiles dirs =
   let floor = ~%[] in
-  let rec loop l =
-    match l with
-      [] -> ()
-    | moves :: ll ->
+  Iter.iter (fun moves -> 
       let dest = List.fold_left HCES.move (0,0,0) moves in
-      floor.%{dest} <- not (floor.%?{dest} or false);
-      loop ll
-  in
-  loop dirs;
+      floor.%{dest} <- not (floor.%?{dest} or false)) dirs;
   floor
 
 let evolve floor =

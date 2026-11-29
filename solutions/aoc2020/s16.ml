@@ -6,12 +6,13 @@ type interval = { name : string;
                   range2 : (int*int) }
 let read_input () =
   let intervals =
-    InputUntil.fold_lines (fun acc line ->
-        if line = "" then (false, acc) else
+    Input2.lines () |>
+    Iter.map (fun line -> 
+        if line = "" then Iter.break () else
           Scanf.sscanf line "%[^:]: %d-%d or %d-%d"
             (fun name i1 i2 i3 i4 ->
-               (true, {name; range1=(i1, i2); range2=(i3, i4)}:: acc)))
-      []
+               {name; range1=(i1, i2); range2=(i3, i4)}))
+    |> Iter.to_list
   in
   let my_ticket =
     Input2.read_line () |> ignore;

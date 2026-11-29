@@ -6,15 +6,15 @@ let parse_binary =
       let b = match c with 'R'|'B' -> 1 | _ -> 0 in
       (acc lsl 1) lor b) 0
 let load_input f =
-  Input.fold_lines (fun acc s ->(f s)::acc) []
-
+  Input2.lines () |> Iter.map f
 let solve_part1 () =
   Iter.(load_input parse_binary
-        |> list |> max_)
+        |> max_)
   |> Solution.result "%d"
 let solve_part2 () =
   let arr = Array.make 1024 false in
-  Input.fold_lines (fun () s -> arr.(parse_binary s) <- true) ();
+  Input2.lines () 
+  |> Iter.iter (fun s -> arr.(parse_binary s) <- true);
   Iter.(
     range int ~start:1 (Array.length arr - 2)
     |> find (fun i ->

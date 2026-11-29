@@ -4,10 +4,8 @@ open Syntax
 include Solution.Default
 
 let load_input () =
-  Input.fold_lines (fun acc s ->
-      let i = int_of_string s in
-      i ::acc
-    ) []
+  Input2.lines ()
+  |> Iter.map int_of_string |> Iter.to_list
 
 let find2020 l =
   let cache = ~%[] in
@@ -16,7 +14,7 @@ let find2020 l =
       [] -> assert false
     | i :: ll ->
       let j = 2020 - i in
-      if cache %? i then i * j
+      if cache %? j then i * j
       else if cache %? i then i * j
       else (cache.%{i}<- (); cache.%{j}<-(); loop ll)
   in

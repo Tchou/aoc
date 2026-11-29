@@ -2,8 +2,8 @@ open Utils
 include Solution.Default
 
 let load_input () =
-  Input.fold_lines (fun acc s -> s::acc) []
-  |> List.rev |> Array.of_list
+  Input2.lines ()
+  |> Iter.to_array
 
 let count_trees d r grid =
   let height = Array.length grid in
