@@ -68,7 +68,7 @@ let solve_part2 () =
      We can compute directly:
   *)
   let byte = expand input in
-  let byte_out = fft phase2 offset 100 byte byte in
+  let _byte_out = fft phase2 offset 100 byte byte in
   let outb = Bytes.sub byte offset 8 in
   let s = output_byte outb |> Bytes.to_string in
   Solution.result "%s" s

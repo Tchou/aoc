@@ -222,7 +222,7 @@ let solve_part1 () =
 let binary_search grid creatures =
   let orig_grid = G.copy grid in
   let copy_creatures l = List.map (fun c -> { c with hp = c.hp }) l in
-  let orig_creatures = copy_creatures creatures in
+  let _orig_creatures = copy_creatures creatures in
 
   let rec loop low hi score =
     if low < hi - 1 then

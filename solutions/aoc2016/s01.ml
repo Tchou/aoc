@@ -3,7 +3,7 @@ open Syntax
 include Solution.Default
 
 
-let forward ((i,j) as dir) pos n =
+let forward (i,j) pos n =
   Grid.(pos +! (i*n, j*n))
 
 let read_input () =

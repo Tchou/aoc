@@ -42,7 +42,6 @@ let distribute_for num_split target numbers =
 
 let split_in_k k numbers =
   let total = sum numbers in
-  let total_length = List.length numbers in
   let target = if total mod k <> 0 then fail "Impossible repartition" else total / k in
   let splits = distribute_for k target numbers in
   let _,_,res,_ = Iter.(

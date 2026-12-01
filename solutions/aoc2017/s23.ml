@@ -156,7 +156,7 @@ let simulate_prog () =
 
 
 let solve_part2 () =
-  let instrs = read_input () in
+  let _instrs = read_input () in
   let n = simulate_prog () in
   Solution.result "%d" n
 

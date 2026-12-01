@@ -28,9 +28,9 @@ let load_rules () =
   let table = ~%[] in
   Iter.(In.lscan ~stop:String.is_empty "%[^{]{%[^}]}"
         |> iter  (fun A.[name; r] ->
-                   let l = String.split_on_char ',' r in
-                   let rules = List.map parse_rule l in
-                   table.%{name} <- rules));
+            let l = String.split_on_char ',' r in
+            let rules = List.map parse_rule l in
+            table.%{name} <- rules));
   table
 
 let load_parts () =
@@ -128,7 +128,6 @@ let pp_path fmt l =
 let solve_part2 () =
   let rule_table = load_rules () in
   let _parts = load_parts () in
-  let i = ref 0 in
   eval_constr rule_table
   |> List.map merge_intervals
   |> Iter.list 

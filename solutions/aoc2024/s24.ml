@@ -99,7 +99,6 @@ let sym_eval wires gates =
   eval sym_eval_op wires gates
 
 let sym_wires wires =
-  let sym_wires = ~%[] in
   StrMap.fold (fun r _ acc -> StrMap.add r Expr.(wire r) acc) wires StrMap.empty
 
 (* bit zN is well-formed if:

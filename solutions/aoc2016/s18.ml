@@ -35,11 +35,9 @@ let gen_rows n s =
   let len = String.length s in
   let s = ("." ^ s ^ ".") |> String.map (function '^' -> '\x01' | _ -> '\x00') in
   let b = Bytes.of_string s in
-  let visited = Hashtbl.create 16 in
   let b_aux = Bytes.copy b in
   let rec loop n b b_aux count =
     if n = 0 then count else
-      let s = Bytes.to_string b in
       let count = count + next_line len b b_aux in
       loop (n-1) b_aux b count
   in

@@ -50,7 +50,7 @@ let is_symmetric len w l =
   let count = ref 0 in
   Array.fill memo 0 (101*103) false;
   try
-    List.iter (fun {p=(x,y) as p;_} ->
+    List.iter (fun {p=(x,y);_} ->
         let y101 = y * 101 in
         if Array.unsafe_get memo ((w-x-1) +  y101) then
           if !count >= len then raise Exit

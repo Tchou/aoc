@@ -31,7 +31,7 @@ let score part2 grid start exit =
       let module GB = Grid.BytesGrid in
       let h, w = G.(height grid, width grid) in
       let visited = GB.init h (fun _ -> Bytes.make w '\x00') in
-      Some (fun ((v, _) as u) ->
+      Some (fun (v, _) ->
           if visited.GB.!!(v) == '\x00' then begin
             visited.GB.!(v) <- '\x01';
             incr all_positions;

@@ -39,8 +39,8 @@ let find_shortcuts cheat_len limit g start exit =
   let rec loop i l =
     match l with
       [] -> ()
-    | ((x, y) as p) :: ll ->
-      List.iteri (fun j ((x', y') as p') ->
+    | (x, y) :: ll ->
+      List.iteri (fun j (x', y') ->
           let j = i + j + 1 in
           let md = abs (x' - x) + abs (y' - y) in
           if md > 1 && md <= cheat_len &&

@@ -163,7 +163,6 @@ let vmove grid ((x, y) as p) d =
   | _ -> assert false
 
 let move2 grid p d =
-  let v = fst d = 0 in
   if fst d = 0 then vmove grid p d
   else move1 grid p d
 

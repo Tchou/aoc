@@ -227,7 +227,7 @@ let solve_part2 () =
       Queue.push 10 state.stdin;
     ) commands
   in
-  let res = Intcode.eval state in
+  let _res = Intcode.eval state in
   let n =  state.stdout |> Queue.to_seq |> List.of_seq |> List.rev |> List.hd in
   Solution.result "%d" n
 

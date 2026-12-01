@@ -51,7 +51,7 @@ let min_orbital_transfers map =
     else
       let children = map.%?{node} or [] in
       match
-        List.fold_left (fun ((acs, acy) as acc) child ->
+        List.fold_left (fun (acs, acy) child ->
             let os, oy = loop (n+1) child in
             merge acs os, merge acy oy) (None, None) children
       with

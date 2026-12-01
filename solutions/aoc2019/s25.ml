@@ -76,7 +76,7 @@ let nethack code =
           |> iter (fun litems ->
               let orders = (List.map (fun s -> "take " ^ s) litems) @ ["north"]   in
               auto_play orders (Intcode.copy_state state) (fun state ->
-                  let s = Format.asprintf "%a" display (Intcode.copy_state state) in ()
+                  let _s = Format.asprintf "%a" display (Intcode.copy_state state) in ()
                 )
             ))
   in

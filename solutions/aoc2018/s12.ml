@@ -6,7 +6,7 @@ let read_input () =
   let pot_line = ~%[] in
   let min_i = ref max_int in
   let max_i = ref min_int in
-  let last =
+  let _last =
     match String.split_on_char ' ' (Iter.In.line ()) with
       _initial :: _state :: s::[] ->
       String.iteri (fun i c -> pot_line.%{i} <- c;

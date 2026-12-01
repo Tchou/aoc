@@ -35,7 +35,6 @@ struct
     let el = v.effects in
     let v = 
       List.fold_left (fun acc_v (e,n) ->
-          let v = acc_v in
           match e with
             Shield -> if n = 1 
             then { acc_v 

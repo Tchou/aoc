@@ -122,7 +122,7 @@ let print_matrix matrix =
 
 let gauss_jordan matrix =
   let rows = Array.length matrix in
-  let cols = Array.length matrix.(0) in
+  let _cols = Array.length matrix.(0) in
 
   for k = 0 to rows - 1 do
     (* Find pivot for column k *)
