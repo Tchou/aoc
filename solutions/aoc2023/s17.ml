@@ -88,7 +88,7 @@ sig
 end
 
 let load_input () =
-  Input.fold_lines (Fun.flip List.cons) []
+  Iter.In.lines () |> Iter.fold (Fun.flip List.cons) []
   |> List.rev |> Array.of_list
 
 let tile_color = function

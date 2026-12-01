@@ -9,8 +9,6 @@ module Chamber = struct
     mutable top : int; (*top-most occupied row*)
   }
 
-  let () = Printexc.record_backtrace true
-
   type rock = int * int * Bytes.t
 
   let make () =
@@ -200,9 +198,9 @@ end
 
 let load_level () =
   let gbuff = Buffer.create 16 in
-  Input.fold_chars
-    (fun () c -> if c = '<' || c = '>' then Buffer.add_char gbuff c)
-    ();
+  Iter.(In.chars ()
+        |> filter (fun c -> c = '<' || c = '>')
+        |> iter (Buffer.add_char gbuff ));
   let gas = Buffer.contents gbuff in
   gas
 

@@ -307,19 +307,26 @@ val cycle : 'a t -> 'a t
 
 val empty : 'a t
 (** The persistent empty iterator. *)
-(* A submodule to typed list arguments of lscan below *)
+
+(** A submodule to typed list arguments of lscan below *)
 module A : sig 
   type _ t = 
     [] : unit t
   | (::) : 'a *  'b t -> ('a -> 'b) t
 end
+
 (** Iterators on the global input *)
 module In : sig
   val line : unit -> string
-  (** [line ()] reads one line of text form the global input *)
+  (** [line ()] reads one line of text from the global input *)
 
-  val lines : unit -> string t
-  (** [lines ()] returns an iterator over the lines of the global input *)
+  val char : unit -> char
+  (** [char ()] reads one character from the global input *)
+
+  val lines : ?stop:(string->bool) -> unit -> string t
+  (** [lines ()] returns an iterator over the lines of the global input.
+      If [stop] is given, reading stops at the first line for which
+      [stop] returns [true]. *)
 
   val chars : unit -> char t
   (** [chars ()] returns an iterator over the [char] sequence of the global input *)
@@ -327,17 +334,19 @@ module In : sig
   val uchars : unit -> Uchar.t t
   (** [uchars ()] returns an iterator over the [Uchar.t] sequence of the clobal input *)
 
-  val substrings : int -> string list t
+  val substrings : ?stop:(string->bool) -> int -> string list t
   (** [substring n] returns an iterator over the lines of the global input. Each line
       is split into substrings of lenght at most [n].
+      If [stop] is given, reading stops at the first line for which
+      [stop] returns [true].
       @raise Invalid_argument if [n <= 0] *)
 
-  val scan : ( 'a,
-               Scanf.Scanning.in_channel,
-               'b,
-               'c -> 'd,
-               'a -> 'e,
-               'e )
+  val scan : ?stop:(string->bool) -> ( 'a,
+                                       Scanf.Scanning.in_channel,
+                                       'b,
+                                       'c -> 'd,
+                                       'a -> 'e,
+                                       'e )
       format6 ->
     'c ->
     'd t
@@ -346,12 +355,12 @@ module In : sig
       passed to [f].
   *)
 
-  val lscan : ( 'a,
-                Scanf.Scanning.in_channel,
-                'b,
-                'a -> unit,
-                'a -> unit,
-                unit )
+  val lscan : ?stop:(string->bool) -> ( 'a,
+                                        Scanf.Scanning.in_channel,
+                                        'b,
+                                        'a -> unit,
+                                        'a -> unit,
+                                        unit )
       format6 ->
     'a A.t t
   (** [lscan fmt f] returns an iterator over the lines of the global input. Each
@@ -359,7 +368,7 @@ module In : sig
               passed to [f] as single typed list (@see {Format.Args.t}).
   *)
 
-  val fields : char -> string list t
+  val fields : ?stop:(string->bool) -> char -> string list t
   (** [substring c] returns an iterator over the lines of the global input. Each line
       is split into substrings using the [c] as a separator. *)
 

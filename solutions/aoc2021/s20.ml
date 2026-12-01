@@ -115,9 +115,7 @@ let count_lit_pixels img =
 let load_input () =
   let bitmap = Iter.In.line () in
   let _ = Iter.In.line () in
-  let lines = Input.fold_lines (fun acc l -> l::acc) []
-    |> List.rev
-  in
+  let lines = Iter.(In.lines () |> to_list) in
   image_from_strings bitmap lines
 
 

@@ -22,9 +22,9 @@ let quadrant w h {p=x,y; _ } =
     j * 2 + i
 
 let read_input () =
-  Input.fold_scan "p=%d,%d v=%d,%d"
-    (fun acc x y vx vy -> { p = x,y; v =vx, vy}::acc) []
-  |> List.rev
+  Iter.(In.scan "p=%d,%d v=%d,%d"
+          (fun x y vx vy -> { p = x,y; v =vx, vy}) 
+        |> to_list)
 
 let simulate w h n = List.map (move w h n)
 let count w h l =

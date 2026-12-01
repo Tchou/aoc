@@ -14,8 +14,7 @@ let rec split_last l =
   | x::ll -> let ll, y = split_last ll in x::ll, y
 
 let read_input () =
-  Input.list_lines Fun.id 
-  |> split_last
+  Iter.(In.lines () |> to_list |> split_last)
 
 
 let prepare1 num_lines =

@@ -165,25 +165,24 @@ let all_simple_paths n (g : Graph.t) dist root =
 let load_level () =
   let rates = ref [] in
   let edges = ref [] in
-  Input.fold_fields ' '
-    (fun () -> function
-       | "Valve" :: src :: "has" :: "flow" :: rate
-         :: ("tunnels" | "tunnel")
-         :: ("lead" | "leads")
-         :: "to"
-         :: ("valves" | "valve")
-         :: valves ->
-         let rate = Scanf.sscanf rate "rate=%d;" (fun x -> x) in
-         if rate <> 0 then rates := (src, rate) :: !rates;
-         valves
-         |> List.iter (fun s ->
-             match String.split_on_char ',' (String.trim s) with
-             | dst :: _ -> begin
-                 edges := (src, (dst, 1)) :: (dst, (src, 1)) :: !edges
-               end
-             | _ -> assert false)
-       | _ -> ())
-    ();
+  Iter.(In.fields ' '
+        |> iter (function
+            | "Valve" :: src :: "has" :: "flow" :: rate
+              :: ("tunnels" | "tunnel")
+              :: ("lead" | "leads")
+              :: "to"
+              :: ("valves" | "valve")
+              :: valves ->
+              let rate = Scanf.sscanf rate "rate=%d;" (fun x -> x) in
+              if rate <> 0 then rates := (src, rate) :: !rates;
+              valves
+              |> List.iter (fun s ->
+                  match String.split_on_char ',' (String.trim s) with
+                  | dst :: _ -> begin
+                      edges := (src, (dst, 1)) :: (dst, (src, 1)) :: !edges
+                    end
+                  | _ -> assert false)
+            | _ -> ()));
   let rates = List.sort compare !rates in
   let () = assert (List.length rates < 32) in
   let edges = List.sort_uniq compare !edges in
@@ -212,29 +211,29 @@ let prepare () =
   let () = Hashtbl.iter (fun (i, j) d -> dist_array.(i).(j) <- d) dist in
   g, dist_array
 
-  let solve_part1 () =
-    let g, dist_array = prepare () in
-    let _, n = all_simple_paths 30 g dist_array g.name_to_id.%{"AA"} in
-    Solution.result "%d" n
+let solve_part1 () =
+  let g, dist_array = prepare () in
+  let _, n = all_simple_paths 30 g dist_array g.name_to_id.%{"AA"} in
+  Solution.result "%d" n
 
-  let solve_part2 () =
-    let g, dist_array = prepare () in
-    let max_for_valves, _ =
-      all_simple_paths 26 g dist_array g.name_to_id.%{"AA"}
-    in
-    let max_cost = ref 0 in
-    let entries = max_for_valves |> Hashtbl.to_seq |> Array.of_seq in
-    let () =
-      let all_bits = g.valve_mask lor 1 in
-      for i = 0 to Array.length entries - 1 do
-        let config1, n1 = entries.(i) in
-        let vset1 = unpack_vset config1 in
-        for j = i + 1 to Array.length entries - 1 do
-          let config2, n2 = entries.(j) in
-          let vset2 = unpack_vset config2 in
-          if lnot vset1 lor lnot vset2 land all_bits = all_bits then
-            max_cost := max !max_cost (n1 + n2)
-        done
+let solve_part2 () =
+  let g, dist_array = prepare () in
+  let max_for_valves, _ =
+    all_simple_paths 26 g dist_array g.name_to_id.%{"AA"}
+  in
+  let max_cost = ref 0 in
+  let entries = max_for_valves |> Hashtbl.to_seq |> Array.of_seq in
+  let () =
+    let all_bits = g.valve_mask lor 1 in
+    for i = 0 to Array.length entries - 1 do
+      let config1, n1 = entries.(i) in
+      let vset1 = unpack_vset config1 in
+      for j = i + 1 to Array.length entries - 1 do
+        let config2, n2 = entries.(j) in
+        let vset2 = unpack_vset config2 in
+        if lnot vset1 lor lnot vset2 land all_bits = all_bits then
+          max_cost := max !max_cost (n1 + n2)
       done
-    in
-    Solution.result "%d" !max_cost
+    done
+  in
+  Solution.result "%d" !max_cost

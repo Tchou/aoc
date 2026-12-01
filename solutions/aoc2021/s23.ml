@@ -146,8 +146,7 @@ end
 
 let load_input part1 =
   let grid =
-    Input.fold_lines (fun acc s -> (Bytes.of_string s)::acc) []
-    |> List.rev
+    Iter.(In.lines () |> map Bytes.of_string |> to_list)
   in
   let grid = if part1 then grid else
       match grid with

@@ -47,10 +47,8 @@ let mk_card joker s =
   (classify (mult l),l),s
 
 let load_input joker =
-  let cards = Input.fold_scan "%s %d" (fun acc s bid ->
-      ((mk_card joker s),bid)::acc) []
-  in
-  Array.of_list cards
+  Iter.(In.scan "%s %d" (fun s bid ->
+      ((mk_card joker s),bid)) |> to_array)
 
 let solve joker =
   let cards = load_input joker in

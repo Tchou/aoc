@@ -2,11 +2,11 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  let intervals = InputUntil.list_lines 
-      (function "" -> None
-              | s -> Scanf.sscanf s "%d-%d" (fun a b -> Some (Interval.make_inc a b)))
+  let intervals =
+    Iter.(In.scan ~stop:String.is_empty "%d-%d"
+            (fun a b -> Interval.make_inc a b)|> to_list)
   in
-  let ids = Input.list_scan "%d" Fun.id in
+  let ids = Iter.(In.scan "%d" Fun.id |> to_list) in
   intervals|>Interval.Set.of_list, ids
 
 let count_ids intervals ids =

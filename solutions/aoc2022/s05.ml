@@ -72,16 +72,16 @@ let debug a s =
 let solve ?(animate = false) do_n_move =
   let a = load_level () in
   let () = if animate then debug a "" in
-  a
-  |> Input.fold_fields ' ' (fun a -> function
-      | [ "move"; sn; "from"; si; "to"; sj ] as order ->
-        let n = int_of_string sn in
-        let i = int_of_string si in
-        let j = int_of_string sj in
-        do_n_move a (i - 1) (j - 1) n;
-        if animate then debug a (String.concat " " order);
-        a
-      | _ -> a)
+  Iter.(In.fields  ' '
+        |> fold  (fun a -> function
+            | [ "move"; sn; "from"; si; "to"; sj ] as order ->
+              let n = int_of_string sn in
+              let i = int_of_string si in
+              let j = int_of_string sj in
+              do_n_move a (i - 1) (j - 1) n;
+              if animate then debug a (String.concat " " order);
+              a
+            | _ -> a) a)
   |> Array.map (function c :: _ -> String.make 1 c | _ -> "")
   |> Array.to_list |> String.concat "" |> Solution.result "%s"
 

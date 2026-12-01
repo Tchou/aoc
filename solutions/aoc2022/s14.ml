@@ -123,9 +123,9 @@ let load_level () =
       parse_line l
     | _ -> ()
   in
-  Input.fold_fields ' '
-    (fun () l -> l |> List.filter (fun s -> s <> "->") |> parse_line)
-    ();
+  Iter.(In.fields ' '
+    |> iter (fun l -> l |> List.filter (fun s -> s <> "->") |> parse_line))
+  ;
   Grid.build !max_r !max_c !lines
 
 let count_sand ?(fall = false) ?(animate = false) g start =

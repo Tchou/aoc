@@ -109,12 +109,11 @@ let read_tile () =
        let i = ref 0 in
        let borders = [|0;0;0;0|]in
        let grid = Array.make 10 (Bytes.empty) in
-       Iter.In.lines () |> Iter.iter (fun line ->
-           if line = "" then Iter.break ()
-           else
-             let () = grid.(!i) <- Bytes.of_string line in
-             incr i
-         );
+       Iter.(In.lines ~stop:String.is_empty () 
+             |> iter (fun line ->
+                 grid.(!i) <- Bytes.of_string line;
+                 incr i
+               ));
        update_borders {id;grid;borders}
     )
 

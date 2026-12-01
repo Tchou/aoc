@@ -111,6 +111,7 @@ let int_of_dir d =
   in
   loop 0 dirs
 
+
 type face = {
   id : int;
   adjacent : int array;
@@ -292,38 +293,39 @@ let isqrt i = int_of_float (sqrt (float i))
 
 let load_level () =
   let accg, acco =
-    Input.fold_lines
-      (fun (accg, acco) line ->
-         if line = "" then accg, acco
-         else
-           let i = index_of line '.' in
-           if i >= String.length line then
-             (* order line *)
-             ( accg,
-               let buff = Buffer.create 16 in
-               let () =
-                 line
-                 |> String.iter (function
-                     | ('L' | 'R') as c ->
-                       Buffer.add_char buff ';';
-                       Buffer.add_char buff c;
-                       Buffer.add_char buff ';'
-                     | c -> Buffer.add_char buff c)
-               in
-               Buffer.contents buff |> String.split_on_char ';'
-               |> List.filter_map (function
-                   | "" -> None
-                   | "L" -> Some Move.Left
-                   | "R" -> Some Move.Right
-                   | i -> Some (Move.Forward (int_of_string i))) )
-           else
-             (* grid *)
-             let start = min (index_of line '.') (index_of line '#') in
-             let line = String.trim line in
-             ( { start; length = String.length line; row = Bytes.of_string line }
-               :: accg,
-               acco ))
-      ([], [])
+    Iter.(In.lines () 
+          |> fold
+            (fun (accg, acco) line ->
+               if line = "" then accg, acco
+               else
+                 let i = index_of line '.' in
+                 if i >= String.length line then
+                   (* order line *)
+                   ( accg,
+                     let buff = Buffer.create 16 in
+                     let () =
+                       line
+                       |> String.iter (function
+                           | ('L' | 'R') as c ->
+                             Buffer.add_char buff ';';
+                             Buffer.add_char buff c;
+                             Buffer.add_char buff ';'
+                           | c -> Buffer.add_char buff c)
+                     in
+                     Buffer.contents buff |> String.split_on_char ';'
+                     |> List.filter_map (function
+                         | "" -> None
+                         | "L" -> Some Move.Left
+                         | "R" -> Some Move.Right
+                         | i -> Some (Move.Forward (int_of_string i))) )
+                 else
+                   (* grid *)
+                   let start = min (index_of line '.') (index_of line '#') in
+                   let line = String.trim line in
+                   ( { start; length = String.length line; row = Bytes.of_string line }
+                     :: accg,
+                     acco ))
+            ([], []))
   in
   let rows = accg |> List.rev |> Array.of_list in
   let num_rows = Array.fold_left (fun acc row -> acc + row.length) 0 rows in

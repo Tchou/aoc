@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input.list_scan "%d" Fun.id
+  Iter.(In.scan "%d" Fun.id |> to_list)
 
 let mask = 16777216 - 1 (* 1 lsl 24 - 1 *)
 let step64 n =

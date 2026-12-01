@@ -18,7 +18,7 @@ let validate s =
   loop 0 []
 
 let solve_part1 () =
-  Input.fold_lines (fun acc s ->
+  Iter.(In.lines() |>fold (fun acc s ->
       match fst (validate s) with
         None -> acc
       | Some ')' -> 3 + acc
@@ -26,10 +26,10 @@ let solve_part1 () =
       | Some '}' -> 1197 + acc
       | Some '>' -> 25137 + acc
       | _ -> acc) 0
-  |> Solution.result "%d"
+     |> Solution.result "%d")
 let solve_part2 () =
   let scores =
-    Input.fold_lines (fun acc s ->
+    Iter.(In.lines () |> fold (fun acc s ->
         match validate s with
         | Some _, _ -> acc
         | None, l ->
@@ -40,7 +40,7 @@ let solve_part2 () =
                        | '{' -> 5*acc+3
                        | _ -> 5*acc+4) 0 l
           in (score::acc)
-      ) []
+      ) [])
   in
   let scores = Array.of_list scores in
   let () = Array.sort compare scores in

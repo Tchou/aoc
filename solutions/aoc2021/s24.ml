@@ -99,16 +99,13 @@ let cst_code c =
     Some i -> Expr.num i
   | None -> Expr.var (var_code c)
 let load_input () =
-  Input.fold_fields ' ' (fun acc l ->
-      let i =
-        match l with
-          [ "inp"; s ] -> Input (var_code s)
-        | [ op; dst; src] ->
-          Binop (var_code dst, op_code op, cst_code src)
-        | _ -> assert false
-      in i::acc
-    ) []
-  |> List.rev
+  Iter.(In.fields ' ' 
+        |> map (function
+              [ "inp"; s ] -> Input (var_code s)
+            | [ op; dst; src] ->
+              Binop (var_code dst, op_code op, cst_code src)
+            | _ -> assert false)
+        |> to_list)
 
 let num n = Expr.num n, (n,n)
 let num0 = num 0

@@ -20,11 +20,12 @@ include Solution.Default
   *)
 
 let read_input () =
-  let map = ~%[] in
-  Iter.In.scan "%[^)])%[^)]" (fun parent child ->
-      map.%{parent} <- child :: (map.%?{parent} or [])
-    ) |> Iter.force;
-  map
+  let tbl = ~%[] in
+  Iter.(In.lscan "%[^)])%[^)]" 
+        |> iter (fun A.[parent; child] ->
+            tbl.%{parent} <- child :: (tbl.%?{parent} or [])
+          ));
+  tbl
 
 let count_orbits map =
   let rec loop n node =

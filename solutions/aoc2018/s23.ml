@@ -3,10 +3,11 @@ include Solution.Default
 
 type bot = { x : int; y : int; z : int; r : int }
 let read_input () =
+  let open Iter in
   let l = 
-    Iter.In.scan "pos=<%d,%d,%d>, r=%d"
+    In.scan "pos=<%d,%d,%d>, r=%d"
       (fun x y z r -> {x;y;z;r})
-    |> Iter.persist
+    |> persist
   in
   l, Iter.(l |> max_ ~compare:(fun b1 b2 -> Int.compare b1.r b2.r))
 

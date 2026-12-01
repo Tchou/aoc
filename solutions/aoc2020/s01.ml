@@ -4,8 +4,7 @@ open Syntax
 include Solution.Default
 
 let load_input () =
-  Iter.In.lines ()
-  |> Iter.map int_of_string |> Iter.to_list
+  Iter.(In.scan "%d" Fun.id |> to_list)
 
 let find2020 l =
   let cache = ~%[] in

@@ -35,9 +35,10 @@ let dir_int dir =
   | _ -> assert false
 
 let load_input () =
-  Input.fold_scan "%c %d (#%x)" 
-    (fun acc dir len rgb ->
-       ((dir_char dir, len), (dir_int (rgb mod 16), rgb / 16))::acc) []
+  Iter.(In.lscan "%c %d (#%x)" 
+        |> map (fun A.[dir; len; rgb] ->
+            ((dir_char dir, len), (dir_int (rgb mod 16), rgb / 16)))
+        |> to_list)
 
 let advance (x, y) (i, j) len =
   assert (i = 0 || j = 0);

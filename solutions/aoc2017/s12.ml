@@ -3,12 +3,12 @@ open Syntax
 include Solution.Default
 let read_input () =
   let graph = ~%[] in
-  Iter.In.scan "%d <-> %[0-9, ]"
-    (fun v s ->
-       let l = String.split_on_char ',' s in
-       let l = List.map (fun s -> int_of_string (String.trim s)) l in
-       List.iter (fun w -> graph.%{v} <- w::(graph.%?{v} or [])) l
-    ) |> Iter.force;
+  Iter.(In.lscan "%d <-> %[0-9, ]"
+        |> iter (fun A.[v; s] ->
+            let l = String.split_on_char ',' s in
+            let l = List.map (fun s -> int_of_string (String.trim s)) l in
+            List.iter (fun w -> graph.%{v} <- w::(graph.%?{v} or [])) l
+          ));
   graph
 
 let visit graph v =

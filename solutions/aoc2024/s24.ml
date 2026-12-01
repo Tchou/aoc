@@ -19,14 +19,11 @@ module StrMap = Map.Make(String)
 let read_input () =
   let wires = ref StrMap.empty in
   let gates = ref StrMap.empty in
-  InputUntil.fold_lines (fun acc l ->
-      if l = "" then false, ()
-      else
-        Scanf.sscanf l "%[^:]: %d" (fun s i -> true, (wires := StrMap.add s  i !wires))
-    ) ();
-  Input.fold_scan "%[a-z0-9] %[A-Z] %[a-z0-9] -> %[a-z0-9]"
-    (fun acc r1 g r2 r ->
-       gates := StrMap.add r (r1, parse_gate g, r2) !gates) ();
+  Iter.(In.lscan ~stop:String.is_empty "%[^:]: %d" 
+        |> iter  (fun A.[s; i] -> wires := StrMap.add s  i !wires));
+  Iter.(In.lscan "%[a-z0-9] %[A-Z] %[a-z0-9] -> %[a-z0-9]"
+        |> iter (fun A.[r1; g; r2; r] ->
+            gates := StrMap.add r (r1, parse_gate g, r2) !gates));
   !wires, !gates
 
 let eval_op o v1 v2 _ =

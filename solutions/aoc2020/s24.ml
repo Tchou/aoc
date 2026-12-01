@@ -47,7 +47,7 @@ let read_dirs s =
   loop (String.length s) 0 []
 
 let read_input () =
-  Iter.In.lines () |> Iter.map read_dirs
+  Iter.(In.lines () |> map read_dirs)
 
 let flip_tiles dirs =
   let floor = ~%[] in

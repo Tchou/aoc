@@ -2,9 +2,9 @@ open Utils
 include Solution.Default
 
 let load_level () =
-  Input.fold_scan "Sensor at x=%d, y=%d: closest beacon is at x=%d, y=%d"
-    (fun acc xs ys xb yb -> ((xs, ys), (xb, yb)) :: acc)
-    []
+  Iter.(In.scan "Sensor at x=%d, y=%d: closest beacon is at x=%d, y=%d"
+          (fun xs ys xb yb -> ((xs, ys), (xb, yb)) )
+        |> to_list)
 
 let mdist (a, b) (c, d) = abs (a - c) + abs (b - d)
 

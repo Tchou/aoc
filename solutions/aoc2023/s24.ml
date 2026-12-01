@@ -3,11 +3,10 @@ include Solution.Default
 
 type t = { x : float; y : float; z : float }
 let load_input () =
-  Input.fold_scan "%f, %f, %f @ %f, %f, %f"
-    (fun acc x1 y1 z1 x2 y2 z2 ->
-       ({x=x1;y=y1;z=z1}, {x=x2;y=y2;z=z2})::acc)
-    []
-  |> List.rev |> Array.of_list
+  Iter.(In.scan "%f, %f, %f @ %f, %f, %f"
+          (fun x1 y1 z1 x2 y2 z2 ->
+             ({x=x1;y=y1;z=z1}, {x=x2;y=y2;z=z2}))
+        |> to_array)
 
 (* parametric equations :
       x = x0 + vx0*t

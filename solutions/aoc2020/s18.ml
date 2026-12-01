@@ -9,21 +9,17 @@ type op =
   | RP
 
 let read_input () =
-  Iter.In.lines ()
-  |> Iter.map (fun line ->
-      let expr =
-        line
-        |> String.fold_left (fun acc c ->
-            match c with
-            '0'..'9' -> (Int (Char.code c - Char.code '0'))::acc
-            | '(' -> LP :: acc
-            | ')' -> RP :: acc
-            | '+' -> Add :: acc
-            | '*' -> Mul :: acc
-            | _ -> acc
-          ) []
-      in
-      (List.rev expr))
+  Iter.(In.lines ()
+        |> map (fun line ->
+            line |> String.explode
+            |> List.filter_map (function
+                '0'..'9' as c -> Some (Int (Char.code c - Char.code '0'))
+                | '(' -> Some LP 
+                | ')' -> Some RP
+                | '+' -> Some Add
+                | '*' -> Some Mul
+                | _ -> None (* space *)
+              )))
 
 let prio1 _ = 10
 let prio2 = function

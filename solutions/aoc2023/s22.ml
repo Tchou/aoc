@@ -36,12 +36,13 @@ let sort_decreasing =
 
 module BrickSet = Set.Make(struct type t = brick let compare = compare end)
 let load_input () =
-  Input.fold_scan "%d,%d,%d~%d,%d,%d%[^ ]"
-    (fun acc x1 y1 z1 x2 y2 z2 _ ->
-       let x = Interval.{inf=x1; sup=x2+1} in
-       let y = Interval.{inf=y1; sup=y2+1} in
-       let z = Interval.{inf=z1; sup=z2+1} in
-       {x; y; z}::acc) []
+  Iter.(In.scan "%d,%d,%d~%d,%d,%d%[^ ]"
+          (fun x1 y1 z1 x2 y2 z2 _ ->
+             let x = Interval.{inf=x1; sup=x2+1} in
+             let y = Interval.{inf=y1; sup=y2+1} in
+             let z = Interval.{inf=z1; sup=z2+1} in
+             {x; y; z})
+        |> to_list)
 
 
   (*

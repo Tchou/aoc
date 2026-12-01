@@ -54,11 +54,7 @@ let path_finder n graph =
   let finish_map = P.dijkstra graph src [dst] in
   finish_map.%{dst}
 
-let read_input () =
-  Input.fold_lines (fun acc s -> s :: acc) []
-  |> List.rev
-  |> Array.of_list
-
+let read_input () = Iter.(In.lines() |> to_array)
 
 let display n graph path =
   let module G = Graph (struct let size = n end) in

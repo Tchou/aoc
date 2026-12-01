@@ -74,14 +74,14 @@ let dir_of_string = function
 
 let solve n () =
   let config = make_config n in
-  Input.fold_fields ' '
-    (fun () -> function
-       | [ sdir; sn ] ->
-         let d = dir_of_string sdir in
-         let n = int_of_string sn in
-         move_n sdir config d n
-       | _ -> ())
-    ();
+  Iter.(In.fields ' '
+        |> iter 
+          (function
+            | [ sdir; sn ] ->
+              let d = dir_of_string sdir in
+              let n = int_of_string sn in
+              move_n sdir config d n
+            | _ -> ()));
   let r = Hashtbl.length config.grid in
   Solution.result "%d" r
 

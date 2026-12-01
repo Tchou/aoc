@@ -5,10 +5,7 @@ open Syntax
 include Solution.Default
 
 let load_grid () =
-  Input.fold_lines (fun acc l ->
-      l::acc) []
-  |> List.rev
-  |> Array.of_list
+  Iter.(In.lines () |> to_array)
 
 let adjacent nr nc r c =
   let l = [(1,0); (-1,0); (0,1); (0, -1)]in

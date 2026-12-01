@@ -20,13 +20,13 @@ module V3 = struct
 end
 type p = { p : V3.t; v : V3.t ; a : V3.t }
 let read_input () =
-  Iter.In.scan "p=<%d,%d,%d>, v=<%d,%d,%d>, a=<%d,%d,%d>"
-    (fun px py pz vx vy vz ax ay az ->
-       let open Z in
-       { p = V3.{x= of_int px; y = of_int py; z = of_int pz};
-         v = V3.{x= of_int vx; y = of_int vy; z = of_int vz};
-         a = V3.{x= of_int ax; y = of_int ay; z = of_int az}}
-    ) |> Iter.enum
+  Iter.(In.scan "p=<%d,%d,%d>, v=<%d,%d,%d>, a=<%d,%d,%d>"
+          (fun px py pz vx vy vz ax ay az ->
+             let open Z in
+             { p = V3.{x= of_int px; y = of_int py; z = of_int pz};
+               v = V3.{x= of_int vx; y = of_int vy; z = of_int vz};
+               a = V3.{x= of_int ax; y = of_int ay; z = of_int az}}
+          ) |> enum)
 
   (*
     If we compute the position as a function of the time:

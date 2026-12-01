@@ -1,9 +1,9 @@
 open Utils
 include Solution.Default
 let read_input () =
-  Input.fold_scan "%d %d" (fun (acc1, acc2) i1 i2 ->
+  Iter.(In.lscan "%d %d" |> fold (fun (acc1, acc2) A.[i1; i2] ->
       (i1::acc1, i2::acc2)
-    ) ([], [])
+    ) ([], []))
 
 let mk_sol f =
   let l1, l2 = read_input () in

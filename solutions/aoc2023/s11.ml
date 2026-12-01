@@ -18,7 +18,7 @@ let load_input factor =
   let galaxies = ref [] in
   let num_cols = ref (-1) in
   let num_rows =
-    Input.fold_lines (fun row line ->
+    Iter.In.lines () |> Iter.fold (fun row line ->
         if !num_cols < 0 then
           num_cols := String.length line;
         String.iteri (fun col c ->

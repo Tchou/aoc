@@ -15,7 +15,7 @@ type monkey = {
    where operations on n are done modulo di.
    As a special case, when the reducer is not 1, the list is only
    (max_int, n), meaning exact computation.
-   This could be made even more general in cases wher for all di,
+   This could be made even more general in cases where for all di,
    the multiplicative inverse with the reducer (3 in the problem) is
    defined.
    I don't bother since the problem does not require it.

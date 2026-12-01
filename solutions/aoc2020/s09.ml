@@ -3,9 +3,8 @@ open Syntax
 include Solution.Default
 
 let load_input () =
-  Iter.In.lines () 
-  |> Iter.map int_of_string
-  |> Iter.to_array
+  Iter.(In.scan "%d" Fun.id
+        |> to_array)
 let rec find_in_range tab i j f =
   if i >= j then None
   else

@@ -20,19 +20,20 @@ let load_input () =
     end
   in
   let _ =
-    Input.fold_lines (fun lnum line ->
-        reset_refs ();
-        for i = 0 to String.length line - 1 do
-          match line.[i] with
-          | '0'..'9' as c ->
-            if !number_pos < 0 then number_pos := i;
-            Buffer.add_char  buff c;
-          | '.' -> add_number lnum
-          | c -> add_number lnum;
-            symbols.%{lnum, i} <- c
-        done;
-        add_number lnum;
-        lnum + 1) 0
+    Iter.(In.lines () |> enum
+          |> iter (fun (lnum,line) ->
+              reset_refs ();
+              for i = 0 to String.length line - 1 do
+                match line.[i] with
+                | '0'..'9' as c ->
+                  if !number_pos < 0 then number_pos := i;
+                  Buffer.add_char  buff c;
+                | '.' -> add_number lnum
+                | c -> add_number lnum;
+                  symbols.%{lnum, i} <- c
+              done;
+              add_number lnum;
+            ) )
   in
   !lacc, symbols
 

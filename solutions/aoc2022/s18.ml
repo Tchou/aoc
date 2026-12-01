@@ -6,14 +6,15 @@ open Syntax
 type status = Visited | Trapped | Reachable
 
 let load_cubes () =
-  Input.fold_fields ','
-    (fun table -> function
-       | [ sx; sy; sz ] ->
-         table.%{int_of_string sx, int_of_string sy, int_of_string sz} <- false;
-         table
-       | _ -> table)
-    ~%[]
-
+  let table = ~%[] in
+  Iter.(In.fields ','
+        |> iter (function
+            | [ sx; sy; sz ] ->
+              table.%{int_of_string sx, 
+                      int_of_string sy, 
+                      int_of_string sz} <- false
+            | _ -> ()));
+  table
 let directions = [| -1, 0, 0; 1, 0, 0; 0, -1, 0; 0, 1, 0; 0, 0, -1; 0, 0, 1 |]
 let add3 (a, b, c) (x, y, z) = a + x, b + y, c + z
 

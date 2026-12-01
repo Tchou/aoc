@@ -3,22 +3,23 @@ open Syntax
 include Solution.Default
 
 let read_input () =
-  Iter.In.scan "%[^(](contains %[^)])"
-    (fun ing_s all_s ->
-       let ingredients =
-         ing_s
-         |> String.trim
-         |> String.split_on_char ' '
-       in
-       let allergens =
-         all_s
-         |> String.trim
-         |> String.split_on_char ','
-         |> List.map String.trim
-       in
-       (ingredients, allergens)
-    )
-  |> Iter.to_list
+  Iter.(In.scan "%[^(](contains %[^)])"
+          (fun ing_s all_s ->
+             let ingredients =
+               ing_s
+               |> String.trim
+               |> String.split_on_char ' '
+             in
+             let allergens =
+               all_s
+               |> String.trim
+               |> String.split_on_char ','
+               |> List.map String.trim
+             in
+             (ingredients, allergens)
+          )
+        |> to_list)
+
 module StringSet = Set.Make(String)
 
 let count_non_allergen food_list =

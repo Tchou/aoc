@@ -7,8 +7,7 @@ let read_repl s =
 let read_input () =
   let open Iter in
   let repls =
-    In.lines () 
-    |> map (fun s -> if s = "" then break () else s) 
+    In.lines ~stop:String.is_empty () 
     |> to_list
   in
   let mol = In.line () in

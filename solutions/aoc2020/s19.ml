@@ -8,10 +8,8 @@ include Solution.Default
 let read_input () =
   let rules = ~%[] in
   let () = 
-    Iter.In.lines () 
-    |> Iter.iter (fun line ->
-        if line = "" then Iter.break () else
-          Scanf.sscanf line "%d: %[ab\"0-9 |]" (fun n line ->
+    Iter.(In.lscan ~stop:String.is_empty "%d: %[ab\"0-9 |]"
+          |> iter (fun A.[n; line] ->
               let rule = String.split_on_char '|' line in
               let rule = rule |> List.map (fun s ->
                   s |> String.trim |> String.split_on_char ' ')
@@ -22,7 +20,7 @@ let read_input () =
                 | _ -> `rule (rule |> List.map (fun l -> List.map int_of_string l))
               in
               rules.%{n} <- rule)
-      ) 
+         ) 
   in
   let words = Iter.In.lines () in
   rules, words |> Iter.persist

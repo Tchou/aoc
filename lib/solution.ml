@@ -1,19 +1,10 @@
-open Effect
-open Effect.Deep
-
 exception Error of string
 
-type _ Effect.t += 
-    GetInput : in_channel Effect.t
-  | GetMode : string Effect.t
-let input () =
-  try perform GetInput with
-    Unhandled GetInput -> stdin
+let global_input = ref stdin
+let global_mode = ref "default"
+let input () = !global_input
 
-let get_mode () = 
-  try perform GetMode with
-    Unhandled GetMode -> 
-    raise @@ Error "Solution.mode called outside of Solution.exec"
+let get_mode () = !global_mode
 
 let table = Hashtbl.create 16
 let add (n : string list) (solve : unit -> unit) = Hashtbl.replace table n solve
@@ -26,8 +17,13 @@ module type S = sig
   val solve_part1 : unit -> unit
   val solve_part2 : unit -> unit
 end
+
+let buffer = Buffer.create 16
+let bfmt = Format.formatter_of_buffer buffer
+let result x = Format.fprintf bfmt x
+
 let not_implemented i =
-  Ansi.(printf "%a%aSOLUTION %d IS NOT IMPLEMENTED%a"
+  Ansi.(result "%a%aSOLUTION %d IS NOT IMPLEMENTED%a"
           bbg red bfg white i clear color
        )
 module Default : S = struct
@@ -60,9 +56,6 @@ let color_time t =
   if t < 1000. then yellow else red
 
 
-let buffer = Buffer.create 16
-let bfmt = Format.formatter_of_buffer buffer
-let result x = Format.fprintf bfmt x
 
 let mode, set_mode = 
   let m = ref "default" in
@@ -82,7 +75,8 @@ let exec l =
     let () = Format.pp_print_flush bfmt () in
     let () = Buffer.clear buffer in
     let t0 = Unix.gettimeofday () in
-    let () = try f () with effect GetMode, k -> continue k variant in
+    let () = global_mode := variant in
+    let () = Fun.protect ~finally:(fun () -> global_mode := "default") f in
     let t1 = Unix.gettimeofday () in
     let t = 1000. *. (t1 -. t0) in
     let col = color_time t in
@@ -118,11 +112,12 @@ let exec_dir prefix dir =
           for i = 1 to 2 do
             let ic = open_in input in
             try 
+              global_input := ic;
               exec (sol @ [string_of_int i]);
               close_in ic;
+              global_input := stdin;
             with 
-            effect GetInput, k -> continue k ic
-            | e  -> close_in ic; 
+            | e  -> global_input := stdin; close_in ic; 
               let bt = Printexc.get_raw_backtrace () in
               Printexc.raise_with_backtrace e bt
           done;

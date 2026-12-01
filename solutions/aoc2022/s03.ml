@@ -27,19 +27,20 @@ let priority c =
   if c >= 'a' then n - Char.code 'a' + 1 else n - Char.code 'A' + 27
 
 let solve_part1 () =
-  Iter.In.lines ()
-  |> Iter.fold
-    (fun total s ->
-       let l = String.length s / 2 in
-       total + priority (find_unique String.[ sub s 0 l; sub s l l ]))
-    0
+  Iter.(In.lines ()
+        |> fold
+          (fun total s ->
+             let l = String.length s / 2 in
+             total + priority (find_unique String.[ sub s 0 l; sub s l l ]))
+          0)
   |>  Solution.result "%d" 
 let solve_part2 () =
   let rec loop total =
     match
-      let l1 = Iter.In.line () in
-      let l2 = Iter.In.line () in
-      let l3 = Iter.In.line () in
+      let open Iter in
+      let l1 = In.line () in
+      let l2 = In.line () in
+      let l3 = In.line () in
       [ l1; l2; l3 ]
     with
     | l -> loop (total + priority (find_unique l))

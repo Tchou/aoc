@@ -87,15 +87,13 @@ let simulate elves n =
 
 let load_level () =
   let elves = ~%[] in
-  let _ =
-    Input.fold_lines
-      (fun y line ->
-         for x = 0 to String.length line - 1 do
-           if line.[x] = '#' then elves.%{x, y} <- ()
-         done;
-         y + 1)
-      0
-  in
+  Iter.(In.lines () 
+        |> enum
+        |> iter (fun (y, line) ->
+            for x = 0 to String.length line - 1 do
+              if line.[x] = '#' then elves.%{x, y} <- ()
+            done)
+       );
   elves
 
 

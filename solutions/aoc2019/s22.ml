@@ -27,15 +27,16 @@ let apply m (a, b) x = Z.((a * x + b) mod m)
 
 
 let read_input () =
-  Iter.In.fields ' '
-  |> Iter.map (fun  f ->
-      match f with
-      | [ "deal"; "into"; "new"; "stack" ] -> Z.(minus_one, minus_one)
-      | [ "cut"; n ] -> Z.(one, -of_string n)
-      | [ "deal"; "with"; "increment"; n ] -> Z.(of_string n, zero)
-      |  _ -> assert false
-    ) 
-  |> Iter.to_list
+  Iter.(
+    In.fields ' '
+    |> map (fun  f ->
+        match f with
+        | [ "deal"; "into"; "new"; "stack" ] -> Z.(minus_one, minus_one)
+        | [ "cut"; n ] -> Z.(one, -of_string n)
+        | [ "deal"; "with"; "increment"; n ] -> Z.(of_string n, zero)
+        |  _ -> assert false
+      ) 
+    |> to_list)
 
 let power_comp m f k =
   let rec loop f g k =

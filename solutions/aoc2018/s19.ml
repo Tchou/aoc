@@ -9,14 +9,13 @@ let ops_by_name = List.map
 let read_input () =
   let reg_line = Iter.In.line () in
   let ip_reg = Scanf.sscanf reg_line "#ip %d" Fun.id in
-  let prog =
-    Iter.In.lines () |> Iter.fold (fun acc line ->
-        Scanf.sscanf line "%s %d %d %d"
-          (fun name a b c ->
-             ((List.assoc name ops_by_name) a b c)::acc)
-      ) []
+  let prog = Iter.( 
+      In.lscan "%s %d %d %d"
+      |> map (fun A.[name; a; b; c] ->
+          (List.assoc name ops_by_name) a b c)
+      |> to_array)
   in
-  ip_reg, List.rev prog |> Array.of_list
+  ip_reg, prog
 
 let eval init0 ip_reg prog =
   let regs = Array.make 6 0 in

@@ -5,25 +5,25 @@ type interval = { name : string;
                   range1 : (int*int);
                   range2 : (int*int) }
 let read_input () =
+  let open Iter in
   let intervals =
-    Iter.In.lines () |>
-    Iter.map (fun line -> 
-        if line = "" then Iter.break () else
-          Scanf.sscanf line "%[^:]: %d-%d or %d-%d"
-            (fun name i1 i2 i3 i4 ->
-               {name; range1=(i1, i2); range2=(i3, i4)}))
-    |> Iter.to_list
+    In.scan ~stop:String.is_empty 
+      "%[^:]: %d-%d or %d-%d"
+      (fun name i1 i2 i3 i4 ->
+         {name; range1=(i1, i2); range2=(i3, i4)})
+    |> to_list
   in
   let my_ticket =
-    Iter.In.line () |> ignore;
-    Iter.In.line ()
+    In.line () |> ignore;
+    In.line ()
     |> String.split_on_char ','
     |> List.map int_of_string
   in
   let other_tickets =
-    Iter.In.line () |> ignore;
-    Iter.In.line () |> ignore;
-    Input.list_fields ',' (List.map int_of_string)
+    In.line () |> ignore;
+    In.line () |> ignore;
+    In.fields ',' |> map (List.map int_of_string)
+    |> to_list
   in
   intervals, my_ticket, other_tickets
 

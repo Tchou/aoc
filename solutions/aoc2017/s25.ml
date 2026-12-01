@@ -7,24 +7,24 @@ let istate c = Char.code c - Char.code 'A'
 let read_state () =
   let open Iter.In in
   let open Scanf in
-  let state = sscanf (read_line ()) "In state %c:" istate in
-  let _ = read_line () in
-  let v0 = sscanf (read_line()) " - Write the value %d." Fun.id in
-  let d0 = sscanf (read_line()) " - Move one slot to the %[^.]." dir in
-  let s0 = sscanf (read_line()) " - Continue with state %c." istate in
-  let _ = read_line () in
-  let v1 = sscanf (read_line()) " - Write the value %d." Fun.id in
-  let d1 = sscanf (read_line()) " - Move one slot to the %[^.]." dir in
-  let s1 = sscanf (read_line()) " - Continue with state %c." istate in
+  let state = sscanf (line ()) "In state %c:" istate in
+  let _ = line () in
+  let v0 = sscanf (line()) " - Write the value %d." Fun.id in
+  let d0 = sscanf (line()) " - Move one slot to the %[^.]." dir in
+  let s0 = sscanf (line()) " - Continue with state %c." istate in
+  let _ = line () in
+  let v1 = sscanf (line()) " - Write the value %d." Fun.id in
+  let d1 = sscanf (line()) " - Move one slot to the %[^.]." dir in
+  let s1 = sscanf (line()) " - Continue with state %c." istate in
   (state,[|v0,d0,s0;v1,d1,s1|])
 
 let read_input () =
   let open Iter.In in
   let open Scanf in
-  let init = sscanf (read_line ()) "Begin in state %c." istate in
-  let steps = sscanf (read_line ()) "Perform a diagnostic checksum after %d steps." Fun.id in
+  let init = sscanf (line ()) "Begin in state %c." istate in
+  let steps = sscanf (line ()) "Perform a diagnostic checksum after %d steps." Fun.id in
   let rec loop acc =
-    match read_line () with
+    match line () with
       _ -> loop (read_state()::acc)
     | exception End_of_file -> List.rev acc
   in

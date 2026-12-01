@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input.fold_lines
+  Iter.In.lines () |> Iter.fold
     (fun acc s ->
        if String.length s < 3 || (s.[1] <> 'x' && s.[2] <> 'x') then acc else
          Scanf.sscanf s "%dx%d:%[ ]%[0-9 ]" (fun w h _ s -> 

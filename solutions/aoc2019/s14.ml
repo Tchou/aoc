@@ -4,17 +4,17 @@ include Solution.Default
 let atom s =
   Scanf.sscanf s "%d %s" (fun d s -> (d, s))
 let read_input () =
-  let map = ~%[] in
-  Iter.In.scan "%[0-9A-Z, ]=> %[0-9A-Z, ]" (fun s1 s2 ->
-      let l = String.split_on_char ',' s1 in
-      let (quantity, name) = atom (String.trim s2) in
-      let formula = List.map (fun s ->
-          atom (String.trim s)
-        ) l
-      in
-      map.%{name} <- (quantity, formula))
-  |> Iter.force;
-  map
+  let tbl = ~%[] in
+  Iter.(In.lscan "%[0-9A-Z, ]=> %[0-9A-Z, ]" 
+        |> iter (fun A.[s1; s2] ->
+            let l = String.split_on_char ',' s1 in
+            let (quantity, name) = atom (String.trim s2) in
+            let formula = List.map (fun s ->
+                atom (String.trim s)
+              ) l
+            in
+            tbl.%{name} <- (quantity, formula)));
+  tbl
 
 let pp fmt l =
   let l = List.map (fun (a,b) -> string_of_int a ^ " " ^ b) l in

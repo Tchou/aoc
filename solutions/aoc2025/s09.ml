@@ -2,8 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input.list_scan "%d,%d" (fun x y -> x,y)
-  |> Array.of_list
+  Iter.(In.scan "%d,%d" (fun x y -> x,y) |> to_array)
 
 let dist a b = 1 + abs (a - b)
 

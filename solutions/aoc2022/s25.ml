@@ -33,8 +33,7 @@ let snafu_of_int n =
   in
   match loop n [] with [] -> "0" | l -> String.concat "" l
 
-let load_numbers () = Input.fold_lines (fun acc l -> l :: acc) [] |> List.rev
-
+let load_numbers () = Iter.(In.lines () |> to_list)
 let solve_part1 () =
   let l = load_numbers () in
   let sum = List.fold_left (fun acc i -> acc + int_of_snafu i) 0 l in

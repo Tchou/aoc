@@ -34,7 +34,7 @@ let solve part1 {a = xa, ya; b = xb, yb; prize = xp, yp } =
 let dummy = let z = 0,0 in
   { a = z; b = z; prize = z }
 let read_input () =
-  Input.fold_lines (fun acc line ->
+  Iter.In.lines () |> Iter.fold (fun acc line ->
       match line, acc with
         "", _ -> dummy :: acc
       |_, eq :: acc -> begin

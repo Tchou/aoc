@@ -14,8 +14,8 @@ let rec iter_n f n l =
 let read_input size =
   let positions = ref [] in
   let grid = G.init size (fun _ -> Bytes.make size '.') in
-  Input.fold_scan "%d,%d" (fun () x y ->
-      positions := (x, y)::!positions) ();
+  Iter.(In.lscan "%d,%d" |> iter (fun A.[x; y] ->
+      positions := (x, y)::!positions));
   grid, !positions |> List.rev
 
 module Gra =

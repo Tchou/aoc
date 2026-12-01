@@ -69,17 +69,17 @@ let parse_others l : instr =
   failwith (Format.sprintf "Syntax error: %s" (String.concat " " l))
 
 let read_input ?(others=parse_others) () =
-  Iter.In.fields ' ' |> Iter.map (function 
-      | [ "snd"; a] -> Snd (arg a)
-      | [ "set"; a1; a2 ] -> Set (arg a1, arg a2)
-      | [ "add"; a1; a2 ] -> Add (arg a1, arg a2)
-      | [ "mul"; a1; a2 ] -> Mul (arg a1, arg a2)
-      | [ "mod"; a1; a2 ] -> Mod (arg a1, arg a2)
-      | [ "rcv"; a ] -> Rcv (arg a)
-      | [ "jgz"; a1; a2 ] -> Jgz (arg a1, arg a2)
-      | l -> others l
-    )
-  |> Iter.to_array
+  Iter.(In.fields ' ' 
+        |> map (function 
+            | [ "snd"; a] -> Snd (arg a)
+            | [ "set"; a1; a2 ] -> Set (arg a1, arg a2)
+            | [ "add"; a1; a2 ] -> Add (arg a1, arg a2)
+            | [ "mul"; a1; a2 ] -> Mul (arg a1, arg a2)
+            | [ "mod"; a1; a2 ] -> Mod (arg a1, arg a2)
+            | [ "rcv"; a ] -> Rcv (arg a)
+            | [ "jgz"; a1; a2 ] -> Jgz (arg a1, arg a2)
+            | l -> others l)
+        |> to_array)
 
 let eval_single code = 
   let state = { pc = 0; reg = Array.make 256 0; stdin = Queue.create ();

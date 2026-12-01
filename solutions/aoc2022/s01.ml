@@ -12,13 +12,13 @@ let replace_min a v =
 let solve len =
   let arr_max = Array.make len 0 in
   let _ =
-    Input.fold_lines
-      (fun current_sum -> function
-         | "" ->
-           replace_min arr_max current_sum;
-           0
-         | i -> current_sum + int_of_string i)
-      0
+    Iter.(In.lines () |> fold 
+            (fun current_sum -> function
+               | "" ->
+                 replace_min arr_max current_sum;
+                 0
+               | i -> current_sum + int_of_string i)
+            0)
   in
   let n = Array.fold_left ( + ) 0 arr_max in
   Solution.result "%d" n

@@ -11,10 +11,9 @@ let hash_string s =
 
 
 let solve_part1 () =
-  let acc = Input.fold_fields ',' (
+  let acc = Iter.(In.fields ',' |> fold (
       List.fold_left (fun acc s -> acc + hash_string s)
-
-    ) 0 in
+    ) 0) in
   Solution.result "%d" acc
 
 let[@tail_mod_cons] rec remove lab box =
@@ -68,8 +67,7 @@ let score boxes =
 let solve_part2 () =
   let boxes = Array.make 256 [] in
   let () =
-    Input.fold_fields ',' (fun () l ->
-        List.iter (fun i -> run boxes i) l) ()
+    Iter.(In.fields ',' |> iter (List.iter (fun i -> run boxes i)))
   in
   score boxes
   |> Solution.result "%d"

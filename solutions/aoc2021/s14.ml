@@ -77,11 +77,12 @@ let score template c_fst c_lst =
 let solve n =
   let template, c0, cn = read_template () in
   let _ = Iter.In.line () in (* empty *)
-  let map = ~%[] in
-  Input.fold_scan "%c%c -> %c" (fun () c1 c2 r ->
-      map.%{c1,c2} <- r
-    ) ();
-  let template = repeat map template n in
+  let tbl = ~%[] in
+  Iter.(In.lscan "%c%c -> %c" 
+        |> iter (fun A.[c1; c2; r] ->
+            tbl.%{c1,c2} <- r
+          ));
+  let template = repeat tbl template n in
   let n = score template c0 cn in
   Solution.result "%d" n
 

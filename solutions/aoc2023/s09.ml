@@ -23,16 +23,14 @@ let complete numbers =
   !res
 
 let solve dir =
-  Input.fold_fields ' '
-    (fun acc fields ->
-       Seq.cons (fields
-                 |> List.map int_of_string
-                 |> dir
-                 |> complete) acc
-    ) Seq.empty
-  |> Iter.seq
-  |> Iter.(sum int)
-  |> Solution.result "%d"
+  Iter.(In.fields ' '
+        |> map (fun fields ->
+            (fields
+             |> List.map int_of_string
+             |> dir
+             |> complete)) 
+        |> Iter.(sum int)
+        |> Solution.result "%d")
 let solve_part1 () = solve Fun.id
 
 let solve_part2 () = solve List.rev

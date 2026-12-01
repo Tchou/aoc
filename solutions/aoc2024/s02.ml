@@ -2,8 +2,8 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input.list_fields ' ' (List.map int_of_string)
-
+  Iter.(In.fields ' ' |> map (List.map int_of_string)
+        |> to_list)
 let same_sign s1 s2 =
   (s1 < 0 && s2 < 0) || (s1 > 0 && s2 > 0)
 

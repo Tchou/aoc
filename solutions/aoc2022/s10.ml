@@ -3,18 +3,18 @@ include Solution.Default
 
 let solve compute print_result () =
   let _ =
-    Input.fold_fields ' '
-      (fun (current_cycle, current_value) -> function
-         | [ "noop" ] ->
-           compute current_cycle current_value;
-           (current_cycle + 1, current_value)
-         | [ "addx"; sv ] ->
-           compute current_cycle current_value;
-           compute (current_cycle + 1) current_value;
-           let v = int_of_string sv in
-           (current_cycle + 2, current_value + v)
-         | _ -> assert false)
-      (1, 1)
+    Iter.(In.fields  ' '
+          |> fold (fun (current_cycle, current_value) -> function
+              | [ "noop" ] ->
+                compute current_cycle current_value;
+                (current_cycle + 1, current_value)
+              | [ "addx"; sv ] ->
+                compute current_cycle current_value;
+                compute (current_cycle + 1) current_value;
+                let v = int_of_string sv in
+                (current_cycle + 2, current_value + v)
+              | _ -> assert false)
+            (1, 1))
   in
   print_result ()
 let compute1, get_result1 =

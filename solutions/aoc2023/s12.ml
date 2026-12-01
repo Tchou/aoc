@@ -41,12 +41,12 @@ let count_arrangements puzzle dys_list =
   eat_dots puzzle dys_list 0 0
 
 let load_input fp fd =
-  Input.fold_scan "%[.#?] %[0-9,]"
-    (fun acc s1 s2 ->
-       let puzzle = fp (String.explode s1) in
-       let dys_list = fd (numbers s2) in
-       acc + count_arrangements puzzle dys_list
-    ) 0
+  Iter.(In.lscan "%[.#?] %[0-9,]"
+        |> fold (fun acc A.[s1; s2] ->
+            let puzzle = fp (String.explode s1) in
+            let dys_list = fd (numbers s2) in
+            acc + count_arrangements puzzle dys_list
+          ) 0)
   |> Solution.result "%d"
 
 let five s l =

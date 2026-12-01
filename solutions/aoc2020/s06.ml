@@ -4,13 +4,12 @@ open Syntax
 include Solution.Default
 
 let read_input () =
-  Iter.In.lines () |> Iter.fold (fun acc s ->
+  Iter.(In.lines () |> fold (fun acc s ->
       match acc, s with
         _, "" -> ([]::acc)
       | l::acc', _ ->(s::l)::acc'
       | _ -> assert false
-    ) [[]]
-
+    ) [[]])
 let tab = Bytes.make (Char.code 'z' - Char.code 'a' + 1) '\x00'
 let count_answers l =
   Bytes.fill tab 0 (Bytes.length tab) '\x00';

@@ -5,10 +5,10 @@ let numbers s =
   String.split_on_char ' ' s
   |> List.filter_map int_of_string_opt
 
-let load_input f =
-  Input.fold_scan "Card %d:%[^|]|%[ 0-9]"
-    (fun acc id l1 l2 ->
-       f acc id (numbers l1) (numbers l2))
+let load_input f acc =
+  Iter.(In.lscan "Card %d:%[^|]|%[ 0-9]"
+        |> fold (fun acc A.[id; l1; l2] ->
+            f acc id (numbers l1) (numbers l2)) acc)
 
 module IntSet = Set.Make(Int)
 

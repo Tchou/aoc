@@ -86,14 +86,13 @@ let all_scenic_scores tab =
 
 let solve f () =
   let res =
-    Input.fold_lines
-      (fun acc s ->
-         (s |> String.to_seq |> Array.of_seq
-          |> Array.map (fun x -> Char.code x - Char.code '0'))
-         :: acc)
-      []
+    Iter.(In.lines () 
+          |> map (fun s ->
+              s |> String.explode 
+              |> List.map (fun x -> Char.(code x - code '0'))
+              |> Array.of_list)
+          |> to_array)
   in
-  let res = Array.of_list (List.rev res) in
   Solution.result "%d" (f res)
 
 let solve_part1 = solve all_count

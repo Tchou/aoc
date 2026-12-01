@@ -45,8 +45,7 @@ let read_line l =
   { target; length; len_mask; buttons; joltages}
 
 let read_input () =
-  Input.list_fields ' ' read_line
-
+  Iter.(In.fields ' ' |> map read_line |> to_list)
 let apply_button lights mask button =
   (lights lxor button) land mask
 

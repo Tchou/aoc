@@ -72,7 +72,7 @@ let score2 arr =
 
 let load_input () =
   let _, lines =
-    Input.fold_lines (fun (rows, lst) line ->
+    Iter.In.lines () |> Iter.fold (fun (rows, lst) line ->
         if line = "" then
           [], (Array.of_list(List.rev rows)::lst)
         else

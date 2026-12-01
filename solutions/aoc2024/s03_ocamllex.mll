@@ -19,7 +19,7 @@ and search_do buf = parse
 {
   let read_input () =
     let b = Buffer.create 16 in
-    Input.fold_chars (fun () -> Buffer.add_char b) ();
+    Iter.(In.chars () |> iter (Buffer.add_char b));
     Buffer.contents b
 
   let solve part2 =

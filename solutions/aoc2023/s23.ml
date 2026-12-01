@@ -3,7 +3,7 @@ open Syntax
 include Solution.Default
 
 let load_input () =
-  let lines = Input.fold_lines (fun acc s -> s::acc) [] in
+  let lines = Iter.In.lines () |> Iter.fold (fun acc s -> s::acc) [] in
   let grid = List.rev lines |> Array.of_list in
   let start = (0, String.index grid.(0) '.') in
   let dest= let l = Array.length grid in

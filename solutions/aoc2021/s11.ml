@@ -4,13 +4,11 @@ open Syntax
 include Solution.Default
 
 let load_grid () =
-  Input.fold_lines (fun acc s ->
-      let line = Array.init (String.length s)
-          (fun i -> Char.code s.[i] - Char.code '0')
-      in line ::acc
-    ) []
-  |> List.rev
-  |> Array.of_list
+  Iter.(In.lines () |> map (fun s ->
+      Array.init (String.length s)
+        (fun i -> Char.code s.[i] - Char.code '0')
+    ) 
+     |> to_array)
 
 let iter_update grid f =
   for i = 0 to  9 do

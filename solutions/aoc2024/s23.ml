@@ -5,11 +5,12 @@ module StrSet = Set.Make(String)
 
 let read_input () =
   let graph = ~%[] in
-  Input.fold_scan "%[^-]-%[^-]" (fun graph v1 v2 ->
-      graph.%{v1} <- StrSet.(add v2 (graph.%?{v1} or empty));
-      graph.%{v2} <- StrSet.(add v1 (graph.%?{v2} or empty));
-      graph
-    ) graph
+  Iter.(In.lscan "%[^-]-%[^-]" 
+        |> iter (fun A.[v1; v2] ->
+            graph.%{v1} <- StrSet.(add v2 (graph.%?{v1} or empty));
+            graph.%{v2} <- StrSet.(add v1 (graph.%?{v2} or empty))
+          ));
+  graph
 
 let order v1 v2 v3 =
   let open String in

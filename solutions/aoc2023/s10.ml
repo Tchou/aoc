@@ -46,13 +46,13 @@ module Maze = struct
   let load () =
     let start = ref (-1, -1) in
     let maze,_ =
-      Input.fold_lines (fun (acc,row) line ->
+      Iter.(In.lines () |> fold  (fun (acc,row) line ->
           let () =
             match String.index_opt line 'S' with
               None -> ()
             | Some col -> start := (row, col)
           in
-          ((line)::acc, row + 1)) ([], 0)
+          ((line)::acc, row + 1)) ([], 0))
     in
     !start, (Array.of_list (List.rev maze))
 

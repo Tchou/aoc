@@ -5,7 +5,7 @@ include Solution.Default
 (* Why bother with regular expressions ? :D *)
 let read_input () =
   let b = Buffer.create 16 in
-  Input.fold_chars (fun () -> Buffer.add_char b) ();
+  Iter.(In.chars () |> iter (Buffer.add_char b));
   Buffer.to_bytes b
 
 let read_muls txt =

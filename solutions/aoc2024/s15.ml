@@ -18,7 +18,7 @@ let read_input () =
   let grid = G.read_until (function "" -> true | _ -> false) in
   let start = G.find (function '@' -> true | _ -> false) grid in
   let moves =
-    Input.fold_lines (fun acc s ->
+    Iter.In.lines () |> Iter.fold (fun acc s ->
         String.fold_left (fun a c -> (List.assoc c sym_dirs)::a) acc s
       ) []
     |> List.rev

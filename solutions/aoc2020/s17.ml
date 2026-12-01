@@ -4,20 +4,20 @@ include Solution.Default
 
 let read_input ?(part2=false) () =
   let y = ref 0 in
-  let map = ~%[] in
+  let tbl = ~%[] in
   let len = if part2 then 4 else 3 in
-  Iter.In.lines () 
-  |> Iter.iter (fun line ->
-      String.iteri (fun x c ->
-          if c = '#' then
-            let cube = Array.make len 0 in
-            cube.(0) <- x;
-            cube.(1) <- !y;
-            map.%{cube} <- ()
-        ) line;
-      incr y
-    );
-  map
+  Iter.(In.lines () 
+        |> iter (fun line ->
+            String.iteri (fun x c ->
+                if c = '#' then
+                  let cube = Array.make len 0 in
+                  cube.(0) <- x;
+                  cube.(1) <- !y;
+                  tbl.%{cube} <- ()
+              ) line;
+            incr y
+          ));
+  tbl
 
 let iter_neighbours f cube =
   let dcube = Array.copy cube in

@@ -37,15 +37,14 @@ let dfs revisit graph =
   loop StrSet.empty visit_small "start"; !counter
 
 let solve revisit =
-  let graph =
-    Input.fold_scan "%[^-]-%s"
-      (fun acc src dst ->
-         acc.%{src} <- dst::(acc.%?{src} or []);
-         acc.%{dst} <- src::(acc.%?{dst} or []);
-         acc
-      ) ~%[]
-  in
-  let n = dfs revisit graph in
+  let g = ~%[] in
+  Iter.(In.lscan "%[^-]-%s"
+        |> iter (fun A.[src; dst] ->
+            g.%{src} <- dst::(g.%?{src} or []);
+            g.%{dst} <- src::(g.%?{dst} or []);
+
+          ) );
+  let n = dfs revisit g in
   Solution.result "%d" n
 
 let solve_part1 () = solve false

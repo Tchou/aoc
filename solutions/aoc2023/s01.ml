@@ -32,12 +32,12 @@ let words_or_digits_from  =
 
 let solve debug read_digit  =
   let res =
-    Input.fold_lines (fun acc line ->
+    Iter.(In.lines () |> fold (fun acc line ->
         let len = String.length line in
         let d1 = read_digit line 1 0 len in
         let d2 = read_digit line (-1) (len-1) (-1) in
         if debug then Printf.printf "%s %d%d\n" line d1 d2;
-        d1 * 10 + d2 + acc) 0
+        d1 * 10 + d2 + acc) 0)
   in
   Solution.result "%d" res
 

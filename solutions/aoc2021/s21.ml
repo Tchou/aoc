@@ -23,9 +23,9 @@ let rec play i dice players =
 
 
 let read_input () =
-  Iter.In.scan "Player %d starting position: %d" (fun _ b -> b)
-  |> Iter.map (fun pos -> { score = 0; pos })
-  |> Iter.to_array
+  Iter.(In.scan "Player %d starting position: %d" 
+          (fun _ pos -> { score = 0; pos })
+        |> to_array)
 
 let solve_part1 () =
   let players = read_input () in

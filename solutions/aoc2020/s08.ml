@@ -2,8 +2,8 @@ open Utils
 include Solution.Default
 
 let load_input () =
-  Iter.In.scan "%s %d" (fun op n ->(op, n))
-  |> Iter.to_array
+  Iter.(In.scan "%s %d" (fun op n ->(op, n))
+        |> to_array)
 
 let rec eval visited i acc code =
   if i = Array.length code then acc, [] else

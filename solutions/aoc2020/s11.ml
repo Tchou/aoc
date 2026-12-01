@@ -49,9 +49,9 @@ let count_occuppied grid =
 
 
 let load_input () =
-  Iter.In.lines () 
-  |> Iter.map Bytes.of_string
-  |> Iter.to_array
+  Iter.(In.lines () 
+        |> map Bytes.of_string
+        |> to_array)
 
 let update count_occuppied_adjacent num_adjacents grid dest =
   let untouched = ref 0 in

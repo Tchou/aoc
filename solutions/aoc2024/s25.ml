@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input.fold_lines (fun acc line ->
+  Iter.In.lines () |> Iter.fold (fun acc line ->
       match line, acc with
         ".....",(l,true) -> (Array.make 5 1, '.')::l,false
       | "#####",(l,true) -> (Array.make 5 1, '#')::l,false

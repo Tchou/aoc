@@ -216,7 +216,7 @@ let enumerate lmap symbols =
   loop 0 lmap (Rope.of_list symbols)
 
 let read_input () =
-  Input.fold_lines (fun acc s -> s :: acc) []
+  Iter.In.lines () |> Iter.fold (fun acc s -> s :: acc) []
   |> List.rev
 
 let score ?animate verbose lmap l =

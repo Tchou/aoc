@@ -91,18 +91,18 @@ let rec parse_num s i =
 let parse_num s = fst (parse_num s 0)
 let solve_part1 () =
   let n1 = parse_num (Iter.In.line ()) in
-  Input.fold_lines (fun acc line ->
+  Iter.(In.lines () |> fold (fun acc line ->
       let n = parse_num line in
       let nacc = add acc n in
-      nacc) n1
+      nacc) n1)
   |> magnitude
   |> Solution.result "%d"
 
 let solve_part2 () =
   let numbers =
-    Input.fold_lines (fun acc line ->
-        (parse_num line)::acc) []
-    |> Array.of_list
+    Iter.(In.lines ()
+          |> map parse_num
+          |> to_array)
   in
   let max_m = ref 0 in
   for i = 0 to Array.length numbers - 1 do

@@ -2,9 +2,9 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input.list_scan "%d: %[0-9 ]" (fun n s ->
+  Iter.(In.scan "%d: %[0-9 ]" (fun n s ->
       (n, s |> String.split_on_char ' ' |> List.map int_of_string)
-    )
+    ) |> to_list)
 
 let pow10 n acc = (* faster than log + float/int conversions for small numbers*)
   let rec loop n acc =

@@ -2,9 +2,10 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Input.list_scan "%[RL]%d"
-    (fun s n -> 
-       (if s = "L" then -n else n))
+  Iter.(In.scan "%[RL]%d"
+          (fun s n -> 
+             (if s = "L" then -n else n))
+        |> to_list)
 
 
 (*

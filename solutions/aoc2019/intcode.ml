@@ -1,7 +1,7 @@
 open Utils
 open Syntax
 
-let read () = Input2.line () 
+let read () = Iter.In.line () 
   |> String.split_on_char ','
   |> List.map int_of_string
   |> Array.of_list

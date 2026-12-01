@@ -5,7 +5,7 @@ let solve n () =
   let rec loop count i =
     if count == n then i
     else
-      match Input.read_char () with
+      match Iter.In.char () with
       | 'a' .. 'z' as c ->
         let c_idx = Char.code c - Char.code 'a' in
         let last_c = cache.(c_idx) in

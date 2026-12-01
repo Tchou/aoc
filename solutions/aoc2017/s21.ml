@@ -80,11 +80,12 @@ let sym g =
 
 let read_input () =
   let h = ~%[] in
-  Iter.In.scan "%[.#/] => %[.#/]" (fun s d ->
-      let gs = parse_grid s in
-      let gd = parse_grid d in
-      List.iter (fun g -> h.%{g} <- gd) (sym gs)
-    ) |> Iter.force;
+  Iter.(In.lscan "%[.#/] => %[.#/]"
+        |> iter (fun A.[s; d] ->
+            let gs = parse_grid s in
+            let gd = parse_grid d in
+            List.iter (fun g -> h.%{g} <- gd) (sym gs)
+          ));
   h
 let init = {
   size = 3;

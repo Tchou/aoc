@@ -12,18 +12,18 @@ let rec iter_pair start step stop f =
     iter_pair (a+c, b+d) step stop f
 
 let solve select_step =
-  let table =
-    Input.fold_scan "%d,%d -> %d,%d"
-      (fun acc x1 y1 x2 y2 ->
-         match select_step x1 y1 x2 y2 with
-           None -> acc
-         | Some step ->
-           iter_pair (x1, y1) step (x2, y2) (fun p ->
-               acc.%{p} <- 1 + (acc.%?{p} or 0));acc
-      ) ~%[]
-  in
-  let num = Hashtbl.fold (fun _ n acc -> if n > 1 then acc+1 else acc) table 0 in
-  Solution.result "%d" num
+  let tbl = ~%[] in
+  Iter.(In.lscan "%d,%d -> %d,%d"
+        |> iter (fun A.[x1; y1; x2; y2] ->
+            match select_step x1 y1 x2 y2 with
+              None -> ()
+            | Some step ->
+              iter_pair (x1, y1) step (x2, y2) (fun p ->
+                  tbl.%{p} <- 1 + (tbl.%?{p} or 0))
+          );
+        tbl |> values |> count_if ((<) 1)
+        |> Solution.result "%d"
+       ) 
 
 let select1 x1 y1 x2 y2 =
   if x1 = x2 then

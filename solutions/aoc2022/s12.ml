@@ -33,18 +33,18 @@ end = struct
     let start = ref (0, 0) in
     let finish = ref (0, 0) in
     let _, gl =
-      Input.fold_lines
-        (fun (row, accl) l ->
-           ( row + 1,
-             Array.init (String.length l) (fun col ->
-                 let v = row, col in
-                 let c = l.[col] in
-                 if c = 'S' then start := v else if c = 'E' then finish := v;
-                 let c = max 0 (Char.code c - Char.code 'a') in
-                 if c = 0 then lowest_points := v :: !lowest_points;
-                 c)
-             :: accl ))
-        (0, [])
+      Iter.(In.lines () 
+            |> fold (fun (row, accl) l ->
+                (row + 1,
+                 Array.init (String.length l) (fun col ->
+                     let v = row, col in
+                     let c = l.[col] in
+                     if c = 'S' then start := v else if c = 'E' then finish := v;
+                     let c = max 0 (Char.code c - Char.code 'a') in
+                     if c = 0 then lowest_points := v :: !lowest_points;
+                     c)
+                 :: accl ))
+              (0, []))
     in
     !lowest_points, !start, !finish, gl |> List.rev |> Array.of_list
 end

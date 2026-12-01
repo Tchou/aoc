@@ -3,8 +3,11 @@ include Solution.Default
 
 let digit d = Char.(code d - code '0')
 let read_input () =
-  Input.list_lines (String.explode_array)
-  |> List.map (Array.map digit)
+  Iter.(In.lines () 
+        |> map (fun l -> l 
+                 |> String.explode_array 
+                 |> Array.map digit)
+        |> to_list)
 
 let max_between tab i j =
   let max_d = ref 0 in

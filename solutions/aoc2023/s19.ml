@@ -37,9 +37,9 @@ let load_rules () =
   table
 
 let load_parts () =
-  Input.fold_scan "{x=%d,m=%d,a=%d,s=%d}"
-    (fun acc x m a s -> [|x;m;a;s|]::acc) []
-  |> List.rev
+  Iter.(In.lscan "{x=%d,m=%d,a=%d,s=%d}"
+        |> map (fun A.[x; m; a; s] -> [|x;m;a;s|])
+        |> to_list)
 
 let eval table parts =
   let rec eval_cond p cond =

@@ -4,10 +4,10 @@ include Solution.Default
 
 let read_input () =
   let g = ~%[] in
-  Input.fold_scan "%[^:]: %[a-z ]"
-    (fun () src line ->
-       String.split_on_char ' ' line
-       |> List.iter (fun dst -> g.%{src} <- dst :: (g.%?{src} or []))) ();
+  Iter.(In.lscan "%[^:]: %[a-z ]"
+        |> iter (fun  A.[src; line] ->
+            String.split_on_char ' ' line
+            |> List.iter (fun dst -> g.%{src} <- dst :: (g.%?{src} or []))));
   g
 
 let rec count_path g src dst path =

@@ -45,10 +45,9 @@ let read_player () =
   let pq = ref Pqueue.empty in
   Scanf.sscanf s "Player %[12]:"
     (fun _ ->
-       Iter.In.lines () |>
-       Iter.iter (function  
-             "" -> Iter.break ()
-           | l -> pq := Pqueue.push (int_of_string l) !pq));
+       Iter.(In.lscan ~stop:String.is_empty "%d" |>
+             iter (fun A.[l] ->
+                 pq := Pqueue.push l !pq)));
   !pq
 
 

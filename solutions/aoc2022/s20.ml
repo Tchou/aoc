@@ -62,8 +62,7 @@ let pp fmt cell =
   loop cell
 
 let load_cells () =
-  Input.fold_lines (fun acc s -> single (int_of_string s) :: acc) []
-  |> List.rev |> chain
+  Iter.(In.scan "%d" single |> to_list |> chain)
 
 let find_at_pos cell len n =
   let n = n mod len in

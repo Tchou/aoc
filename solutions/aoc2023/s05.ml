@@ -7,12 +7,12 @@ let rec map lst n =
     [] -> n
   | (d, s, l)::_ when n >= s && n < s + l ->
     if debug () then Format.printf "Seed %d goes to %d because of %d %d %d\n%!"
-      n ( (n-s) + d) d s l;
+        n ( (n-s) + d) d s l;
     n + (d - s)
   | _ :: ll -> 
     map ll n
 
-let load_input map =
+let load_input map_ =
   let seeds =
     match String.split_on_char ' ' (Iter.In.line ()) with
       [] -> []
@@ -20,14 +20,14 @@ let load_input map =
   in
   let _ = Iter.In.line () in (* empty line *)
   let maps,accl =
-    Input.fold_lines (fun (accf, accl) ->  function
-          "" -> ((map (List.rev accl))::accf), []
+    Iter.(In.lines () |> fold (fun (accf, accl) ->  function
+          "" -> ((map_ (List.rev accl))::accf), []
         | s when s.[0] < '0' || s.[0] > '9' -> (accf, accl)
         | s ->
           Scanf.sscanf s "%d %d %d" (fun a b c -> accf, (a,b,c)::accl)
-      ) ([],[])
+      ) ([],[]))
   in
-  seeds,List.rev ((map (List.rev accl))::maps)
+  seeds,List.rev ((map_ (List.rev accl))::maps)
 
 let solve_part1 () =
   let seeds, maps = load_input map in

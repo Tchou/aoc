@@ -19,7 +19,7 @@ include Solution.Default
 let load_input () =
   let start = ref (-1, -1) in
   let row = ref 0 in
-  let lines = Input.fold_lines (fun acc s ->
+  let lines = Iter.In.lines () |> Iter.fold (fun acc s ->
       begin match String.index_opt s 'S' with
           Some col -> start := (!row, col)
         | None -> ()

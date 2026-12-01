@@ -17,11 +17,11 @@ let decide1 old_score op_move my_move = old_score + score_move op_move my_move
 
 let solve decide =
   let n =
-    Input.fold_fields ' '
-      (fun total -> function
-         | [ op; my ] -> decide total (of_letter op) (of_letter my)
-         | _ -> total)
-      0
+    Iter.(In.fields ' ' |> fold
+            (fun total -> function
+               | [ op; my ] -> decide total (of_letter op) (of_letter my)
+               | _ -> total)
+            0)
   in
   Solution.result "%d" n
 

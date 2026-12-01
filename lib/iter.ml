@@ -387,11 +387,12 @@ let cycle it =
         if !seen then loop ()
       in
       loop ())
-let iter_input read f =
+let iter_input ?(stop : ('a -> bool) option) read f =
+  let do_stop = match stop with None -> (Fun.const false) | Some f -> f in 
   let ic = Solution.input () in
   let rec loop () =
     match read ic with
-      s -> f s; loop ()
+      s -> if do_stop s then () else (f s; loop ())
     | exception End_of_file -> ()
   in 
   loop ()
@@ -429,8 +430,9 @@ module In = struct
 
   let line () = 
     Solution.input () |> input_line
-
-  let lines () = fun_ (iter_input input_line)
+  let char () = Solution.input () |> input_char
+  
+  let lines ?stop () = fun_ (iter_input ?stop input_line)
   let chars () = fun_ (iter_input input_char) 
   let uchars () = fun_ iter_uchar
 
@@ -445,30 +447,23 @@ module In = struct
         ss :: loop i'
     in loop 0 
 
-  let substrings n =
-    if n <= 0 then invalid_arg "Input.substrings";
-    lines () |> map (split_string n)
+  let substrings ?stop n =
+    if n <= 0 then invalid_arg "In.substrings";
+    lines ?stop () |> map (split_string n)
 
-  let scan fmt f = 
-    lines () |> map (fun s -> Scanf.sscanf s fmt f)
+  let scan ?stop fmt f = 
+    lines ?stop () |> map (fun s -> Scanf.sscanf s fmt f)
 
 
-  let lscan fmt =
-    lines () |> map (fun s ->
-        let r = ref None in
-        Scan.ls s fmt (fun x -> r := Some x);
-        Option.get !r |> A.of_args
-      )
-
-  let lscan fmt =
-    lines () |> map (fun s ->
+  let lscan ?stop fmt =
+    lines ?stop () |> map (fun s ->
         let r = ref None in
         Scan.ls s fmt (fun x -> r := Some x);
         Option.get !r |> A.of_args
       )
 
 
-  let fields c = 
-    lines () |> map (String.split_on_char c)
+  let fields ?stop c = 
+    lines ?stop () |> map (String.split_on_char c)
 
 end

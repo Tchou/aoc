@@ -3,7 +3,7 @@ open Syntax
 
 include Solution.Default
 let load_input () =
-  Input.fold_lines
+  Iter.In.lines () |> Iter.fold
     (fun acc l -> (Bytes.of_string l) :: acc) []
   |> List.rev |> Array.of_list
 

@@ -99,25 +99,25 @@ let load_level () =
   let width = ref (-1) in
   let grid = ~%[] in
   let height =
-    Input.fold_lines
-      (fun row line ->
-         if row < 0 then start := String.index line '.', -1;
-         let hash = ref 0 in
-         if !width < 0 then width := String.length line - 2;
-         String.iteri
-           (fun col c ->
-              let col = col - 1 in
-              match c with
-              | '<' -> grid.%{row, col} <- [ 0, -1 ]
-              | '>' -> grid.%{row, col} <- [ 0, 1 ]
-              | 'v' -> grid.%{row, col} <- [ 1, 0 ]
-              | '^' -> grid.%{row, col} <- [ -1, 0 ]
-              | '#' -> incr hash
-              | _ -> ())
-           line;
-         if !hash > 2 then exit := row, String.index line '.' - 1;
-         row + 1)
-      (-1)
+    Iter.(In.lines () |>
+          fold (fun row line ->
+              if row < 0 then start := String.index line '.', -1;
+              let hash = ref 0 in
+              if !width < 0 then width := String.length line - 2;
+              String.iteri
+                (fun col c ->
+                   let col = col - 1 in
+                   match c with
+                   | '<' -> grid.%{row, col} <- [ 0, -1 ]
+                   | '>' -> grid.%{row, col} <- [ 0, 1 ]
+                   | 'v' -> grid.%{row, col} <- [ 1, 0 ]
+                   | '^' -> grid.%{row, col} <- [ -1, 0 ]
+                   | '#' -> incr hash
+                   | _ -> ())
+                line;
+              if !hash > 2 then exit := row, String.index line '.' - 1;
+              row + 1)
+            (-1))
   in
   !start, !exit, !width, height - 1, grid
 

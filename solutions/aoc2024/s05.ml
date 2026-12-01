@@ -3,12 +3,10 @@ open Syntax
 include Solution.Default
 let read_input () =
   let order = ~%[] in
-  InputUntil.fold_lines (fun () l ->
-      if l = "" then (false, ())
-      else
-        Scanf.sscanf l "%d|%d" (fun a b ->true, order.%{a,b}<-())) ();
+  Iter.(In.lscan ~stop:String.is_empty "%d|%d"
+        |> iter (fun A.[a; b] ->order.%{a,b}<-()));
   let updates =
-    Input.list_fields ',' (List.map int_of_string)
+    Iter.(In.fields ',' |> map (List.map int_of_string) |> to_list)
   in
   order, updates
 

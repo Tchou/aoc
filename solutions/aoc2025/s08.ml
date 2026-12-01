@@ -11,7 +11,7 @@ module V3 = struct
   let mk x y z = { x; y; z}
 end
 let read_input () =
-  Input.list_scan "%d,%d,%d" V3.mk
+  Iter.(In.scan "%d,%d,%d" V3.mk |> to_list)
 
 module UF = (* poor mans' union find *)
 struct

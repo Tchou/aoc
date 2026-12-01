@@ -4,9 +4,9 @@ include Solution.Default
 
 let read_input () =
   let n = ref 0 in
-  let l = Iter.In.scan "%d/%d" (fun a b -> 
+  let l = Iter.(In.scan "%d/%d" (fun a b -> 
       n := max !n (max a b);
-      (a,b)) |> Iter.to_list
+      (a,b)) |> to_list)
   in
   !n, l
 

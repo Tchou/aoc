@@ -24,7 +24,7 @@ let solve stop =
   in
   let _ = Iter.In.line () in
   let grids, _ =
-    Input.fold_fields ' ' (fun (grids, tmp) ->
+    Iter.(In.fields ' '|>fold (fun (grids, tmp) ->
         function [] | [ "" ] ->
           (Array.of_list (List.rev tmp)) :: grids, []
                | l ->
@@ -34,7 +34,7 @@ let solve stop =
                              | i -> Some (int_of_string i))
                  in
                  (grids, (Array.of_list line) :: tmp))
-      ([], [])
+        ([], []))
   in
   let res = ref 0 in
   let grids = ref grids in

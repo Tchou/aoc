@@ -4,8 +4,7 @@ open Syntax
 include Solution.Default
 
 let load_input () =
-  Input.fold_lines (fun acc s -> Bytes.of_string s :: acc) []
-  |> List.rev |> Array.of_list
+  Iter.(In.lines () |> map Bytes.of_string |> to_array)
 
 let simulate grid =
   let moved = ref false in

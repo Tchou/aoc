@@ -14,7 +14,7 @@ let read_input () =
             ) ls;
   let  _ = Iter.In.line () in
 
-  map, Input.list_lines Fun.id
+  map, Iter.(In.lines () |> to_list)
 
 let explore f map txt =
   let len = String.length txt in

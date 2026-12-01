@@ -176,21 +176,20 @@ let simulate n blueprint start =
 
 let load_blueprints () =
   let open Resource in
-  Input.fold_scan
-    "Blueprint %d: Each ore robot costs %d ore. Each clay robot costs %d \
-     ore. Each obsidian robot costs %d ore and %d clay. Each geode robot \
-     costs %d ore and %d obsidian."
-    (fun acc i oo co obo obcl go gob ->
-       ( i,
-         {
-           ore_robot_cost = oo *: ore;
-           clay_robot_cost = co *: ore;
-           obsidian_robot_cost = (obo *: ore) +: (obcl *: clay);
-           geode_robot_cost = (go *: ore) +: (gob *: obsidian);
-         } )
-       :: acc)
-    []
-  |> List.rev
+  Iter.(In.scan
+          "Blueprint %d: Each ore robot costs %d ore. Each clay robot costs %d \
+           ore. Each obsidian robot costs %d ore and %d clay. Each geode robot \
+           costs %d ore and %d obsidian."
+          (fun i oo co obo obcl go gob ->
+             ( i,
+               {
+                 ore_robot_cost = oo *: ore;
+                 clay_robot_cost = co *: ore;
+                 obsidian_robot_cost = (obo *: ore) +: (obcl *: clay);
+                 geode_robot_cost = (go *: ore) +: (gob *: obsidian);
+               } )
+          )
+        |> to_list)
 
 let run_blueprints f init bps n =
   let res =
@@ -202,15 +201,15 @@ let run_blueprints f init bps n =
   in
   Solution.result "%d" res
 
-  let solve_part1 () =
-    let blueprints = load_blueprints () in
-    run_blueprints (fun acc i geode -> acc + (i * geode)) 0 blueprints 24
+let solve_part1 () =
+  let blueprints = load_blueprints () in
+  run_blueprints (fun acc i geode -> acc + (i * geode)) 0 blueprints 24
 
-  let solve_part2 () =
-    let blueprints =
-      match load_blueprints () with
-      | ([] | [ _ ] | [ _; _ ]) as b -> b
-      | x :: y :: z :: _ -> [ x; y; z ]
-    in
-    run_blueprints (fun acc _ geode -> acc * geode) 1 blueprints 32
+let solve_part2 () =
+  let blueprints =
+    match load_blueprints () with
+    | ([] | [ _ ] | [ _; _ ]) as b -> b
+    | x :: y :: z :: _ -> [ x; y; z ]
+  in
+  run_blueprints (fun acc _ geode -> acc * geode) 1 blueprints 32
 

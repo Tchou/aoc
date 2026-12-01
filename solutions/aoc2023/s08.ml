@@ -9,11 +9,10 @@ let load_input () =
       (Iter.In.line ())
   in
   let _ = Iter.In.line () (* empty*) in
-  let map = ~%[] in
-  Input.fold_scan
-    "%[^ ] = (%[^,], %[^)])"
-    (fun () s d0 d1 -> map.%{s} <- [|d0;d1|]) ();
-  (dirs, map)
+  let tbl = ~%[] in
+  Iter.(In.lscan  "%[^ ] = (%[^,], %[^)])"
+        |> iter (fun A.[s; d0; d1] -> tbl.%{s} <- [|d0;d1|])) ;
+  (dirs, tbl)
 
 let walk dirs map start =
   let dirs_len = String.length dirs in

@@ -10,14 +10,14 @@ let parse_interval s =
 
 let solve test_interval =
   let res =
-    Input.fold_fields ','
-      (fun total -> function
-         | [ s1; s2 ] ->
-           let p1 = parse_interval s1 in
-           let p2 = parse_interval s2 in
-           total + if test_interval p1 p2 then 1 else 0
-         | _ -> total)
-      0
+    Iter.(In.fields  ','
+          |> fold (fun total -> function
+              | [ s1; s2 ] ->
+                let p1 = parse_interval s1 in
+                let p2 = parse_interval s2 in
+                total + if test_interval p1 p2 then 1 else 0
+              | _ -> total)
+            0)
   in
   Solution.result "%d" res
 

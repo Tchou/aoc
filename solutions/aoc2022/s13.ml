@@ -30,20 +30,20 @@ let parse_packets () =
     end
   in
 
-  Input.fold_chars
-    (fun ((acc_l, current) as acc) -> function
-       | '0' .. '9' as c -> Buffer.add_char buff c; acc
-       | ',' -> acc_l, get_number () @ current
-       | '[' -> List current :: acc_l, []
-       | ']' ->
-         let current = List (List.rev (get_number () @ current)) in
-         begin
-           match acc_l with
-           | List l :: acc_l -> acc_l, current :: l
-           | _ -> failwith "unbalanced ]"
-         end
-       | _ -> acc)
-    ([], [])
+  Iter.(In.chars ()
+        |> fold (fun ((acc_l, current) as acc) -> function
+            | '0' .. '9' as c -> Buffer.add_char buff c; acc
+            | ',' -> acc_l, get_number () @ current
+            | '[' -> List current :: acc_l, []
+            | ']' ->
+              let current = List (List.rev (get_number () @ current)) in
+              begin
+                match acc_l with
+                | List l :: acc_l -> acc_l, current :: l
+                | _ -> failwith "unbalanced ]"
+              end
+            | _ -> acc)
+          ([], []))
   |> snd |> List.rev
 
 let count_ordered packets =

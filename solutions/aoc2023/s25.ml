@@ -70,8 +70,9 @@ struct
 end
 
 let load_input () =
-  Input.fold_scan "%[a-z]: %[a-z ]" (fun acc u s ->
-      (u, String.split_on_char ' ' s)::acc) []
+  Iter.(In.scan "%[a-z]: %[a-z ]" (fun u s ->
+      (u, String.split_on_char ' ' s))
+     |> to_list)
   |> Graph.build
 
 let karger ?(limit=2) g =

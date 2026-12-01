@@ -2,7 +2,7 @@ open Utils
 include Solution.Default
 
 let read_input () =
-  Iter.In.lines () |> Iter.to_array
+  Iter.(In.lines () |> to_array)
 
 
 (* simple slope equality, rewritten to avoid division by 0

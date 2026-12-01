@@ -15,19 +15,20 @@ let remove_sym s =
 let load_input () =
   let config = ~%[] in
   let rev = ~%[] in
-  Input.fold_scan "%[%%&a-z] -> %[ a-z,]" (fun () name dests ->
-      let dests = String.split_on_char ',' dests in
-      let dests = List.map String.trim dests in
-      let kind, name =
-        match name.[0] with
-        | '%' -> (FlipFlop {state = false }, remove_sym name)
-        | '&' -> (Conj { mem = ~%[]}, remove_sym name)
-        | 'b' -> (Broadcast, "broadcaster")
-        | _ -> assert false
-      in
-      config.%{name} <- kind, dests;
-      List.iter (fun d -> rev.%{d}<- name::(rev.%?{d} or [])) dests
-    ) ();
+  Iter.(In.lscan "%[%%&a-z] -> %[ a-z,]" 
+        |> iter (fun A.[name; dests] ->
+            let dests = String.split_on_char ',' dests in
+            let dests = List.map String.trim dests in
+            let kind, name =
+              match name.[0] with
+              | '%' -> (FlipFlop {state = false }, remove_sym name)
+              | '&' -> (Conj { mem = ~%[]}, remove_sym name)
+              | 'b' -> (Broadcast, "broadcaster")
+              | _ -> assert false
+            in
+            config.%{name} <- kind, dests;
+            List.iter (fun d -> rev.%{d}<- name::(rev.%?{d} or [])) dests
+          ));
   Hashtbl.iter (fun name -> function
         (Conj { mem },_) ->
         assert (Hashtbl.length mem = 0);

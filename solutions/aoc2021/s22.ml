@@ -190,13 +190,13 @@ let bounded_cube cube ibound =
 
 let solve bound =
   let ibound = Interval.{inf = -bound; sup=bound+1 } in
-  Input.fold_scan "%[onf] x=%d..%d,y=%d..%d,z=%d..%d"
-    (fun acc s x1 x2 y1 y2 z1 z2 ->
-       let cube = Cube.make x1 x2 y1 y2 z1 z2 in
-       if bounded_cube cube ibound then
-         if s = "on" then Cube.add acc cube
-         else Cube.remove acc cube
-       else acc) []
+  Iter.(In.lscan "%[onf] x=%d..%d,y=%d..%d,z=%d..%d"
+        |> fold (fun acc A.[s; x1; x2; y1; y2; z1; z2] ->
+            let cube = Cube.make x1 x2 y1 y2 z1 z2 in
+            if bounded_cube cube ibound then
+              if s = "on" then Cube.add acc cube
+              else Cube.remove acc cube
+            else acc) [])
   |> count
   |> Solution.result "%d"
 

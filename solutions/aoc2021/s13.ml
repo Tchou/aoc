@@ -22,17 +22,16 @@ let apply_fold_x grid n =
 
 let read_points () =
   let grid = ~%[] in
-  InputUntil.fold_fields ',' (fun () -> function
-        [sx; sy] ->
-        grid.%{int_of_string sx, int_of_string sy} <- ();
-        true, ()
-      | _ -> false,()) ();
+  Iter.(In.fields ~stop:String.is_empty ',' 
+        |> iter (function
+              [sx; sy] ->
+              grid.%{int_of_string sx, int_of_string sy} <- ()
+            | _ -> assert false));
   grid
 let read_instructions () =
-  Input.fold_scan "fold along %[^=]=%d" (fun acc s n ->
-      (if s = "x" then `X n else `Y n)::acc)
-    []
-  |> List.rev
+  Iter.(In.scan "fold along %[^=]=%d" (fun s n ->
+      (if s = "x" then `X n else `Y n))
+     |> to_list)
 
 let dump_grid grid =
   let max_x, max_y =

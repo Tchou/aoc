@@ -64,17 +64,16 @@ let eval_op a op b =
 let inv_op = function Add -> Sub | Sub -> Add | Mul -> Div | Div -> Mul
 
 let read_prog () =
-  Input.fold_fields ' '
-    (fun g -> function
-       | [ res; n ] ->
-         g.%{Filename.chop_suffix res ":"} <- Frac (Frac.int (int_of_string n));
-         g
-       | [ res; e1; op; e2 ] ->
-         g.%{Filename.chop_suffix res ":"} <-
-           Binop (Var e1, op_of_string op, Var e2);
-         g
-       | _ -> g)
-    ~%[]
+  let g = ~%[] in
+  Iter.(In.fields ' '
+        |> iter (function
+            | [ res; n ] ->
+              g.%{Filename.chop_suffix res ":"} <- Frac (Frac.int (int_of_string n))
+            | [ res; e1; op; e2 ] ->
+              g.%{Filename.chop_suffix res ":"} <-
+                Binop (Var e1, op_of_string op, Var e2)
+            | _ -> ()));
+  g
 
 let rec solve f e =
   let open Frac in

@@ -48,13 +48,13 @@ let solve compute () =
   let root_dir = ~%[] in
   let root_path = [ "/", root_dir ] in
   let _path =
-    Input.fold_fields ' '
-      (fun path cmd ->
+    Iter.(In.fields ' ' 
+      |> fold (fun path cmd ->
          match path, cmd with
          | _, [ "$"; "cd"; "/" ] -> root_path
          | _ :: parent_path, [ "$"; "cd"; ".." ] -> parent_path
          | (_, cwd) :: _, [ "$"; "cd"; name ] -> begin
-             if not (Hashtbl.mem cwd name) then cwd.%{name} <- Dir ~%[];
+             if not (cwd %? name) then cwd.%{name} <- Dir ~%[];
              match cwd.%{name} with
              | File _ -> failwith "Cannot cd into a file"
              | Dir d -> (name, d) :: path
@@ -65,7 +65,7 @@ let solve compute () =
            cwd.%{name} <- File (int_of_string ssize);
            path
          | _ -> assert false)
-      root_path
+      root_path)
   in
   let t = Dir ~%[ "/", Dir root_dir ] in
   Solution.result "%d" (compute t)

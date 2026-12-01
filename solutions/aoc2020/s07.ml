@@ -5,18 +5,18 @@ include Solution.Default
 
 let load_input () =
   let tree = ~%[] in
-  Iter.In.scan "%s %s bags contain%[ a-z0-9,]." 
-    (fun key1 key2 s ->
-       let key = key1 ^ " " ^ key2 in
-       let l =
-         match String.split_on_char ',' s with
-           [" no other bags" ] -> []
-         | l -> List.map (fun s -> match String.split_on_char ' ' s with
-               [ ""; n; a; b; ("bag"|"bags")] -> (int_of_string n, a ^ " " ^ b)
-             | _ -> assert false
-           ) l
-       in tree.%{key} <- l
-    )  |> Iter.force;
+  Iter.(In.lscan "%s %s bags contain%[ a-z0-9,]." 
+        |> iter (fun A.[key1; key2; s] ->
+            let key = key1 ^ " " ^ key2 in
+            let l =
+              match String.split_on_char ',' s with
+                [" no other bags" ] -> []
+              | l -> List.map (fun s -> match String.split_on_char ' ' s with
+                    [ ""; n; a; b; ("bag"|"bags")] -> (int_of_string n, a ^ " " ^ b)
+                  | _ -> assert false
+                ) l
+            in tree.%{key} <- l
+          ));
   tree
 
 let rec has_shiny_gold cache tree k =

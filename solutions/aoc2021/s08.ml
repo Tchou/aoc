@@ -3,16 +3,16 @@ open Utils
 include Solution.Default
 
 let solve_part1 () =
-  Input.fold_lines (fun acc l ->
-      match String.split_on_char '|' l with
-        _::l::_ -> String.split_on_char ' ' l
-        |>List.fold_left (fun acc s ->
-            let l = String.length s in
-            if l = 3 || l = 4 || l = 2 || l = 7 then
-              acc+1
-            else acc) acc
-      | _ -> acc) 0
-  |> Solution.result "%d"
+  Iter.(In.fields '|'
+        |> fold (fun acc -> function 
+              _::l::_ -> String.split_on_char ' ' l
+              |> List.fold_left (fun acc s ->
+                  let l = String.length s in
+                  if l = 3 || l = 4 || l = 2 || l = 7 then
+                    acc+1
+                  else acc) acc
+            | _ -> acc) 0
+        |> Solution.result "%d")
 
 module CharSet = Set.Make(Char)
 
@@ -60,19 +60,20 @@ let decode l =
 
 
 let solve_part2 () =
-  Input.fold_fields '|' (fun acc ->
-      function [s1; s2] ->
-        let decoded = String.split_on_char ' ' s1 |> decode in
-        let l2 = String.split_on_char ' ' s2 in
-        let l2 = l2 |> List.filter_map
-            (function "" -> None
-                    | s -> Some (CharSet.of_list (String.explode s)))
-        in
-        let s = ref 0 in
-        l2 |> List.iter (fun cs ->
-            Array.iteri (fun i cs2 ->
-                if CharSet.equal cs cs2 then s := !s * 10 + i) decoded
-          );
-        acc + !s
-             | _ -> acc) 0
-  |> Solution.result "%d"
+  Iter.(In.fields '|' 
+        |> fold (fun acc ->
+            function [s1; s2] ->
+              let decoded = String.split_on_char ' ' s1 |> decode in
+              let l2 = String.split_on_char ' ' s2 in
+              let l2 = l2 |> List.filter_map
+                  (function "" -> None
+                          | s -> Some (CharSet.of_list (String.explode s)))
+              in
+              let s = ref 0 in
+              l2 |> List.iter (fun cs ->
+                  Array.iteri (fun i cs2 ->
+                      if CharSet.equal cs cs2 then s := !s * 10 + i) decoded
+                );
+              acc + !s
+                   | _ -> acc) 0
+        |> Solution.result "%d")

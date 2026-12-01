@@ -6,7 +6,7 @@ let parse_binary =
       let b = match c with 'R'|'B' -> 1 | _ -> 0 in
       (acc lsl 1) lor b) 0
 let load_input f =
-  Iter.In.lines () |> Iter.map f
+  Iter.(In.lines () |> map f)
 let solve_part1 () =
   Iter.(load_input parse_binary
         |> max_)
