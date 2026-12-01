@@ -1,4 +1,5 @@
 open Utils
+open Syntax
 include Solution.Default
 
 type bot = { x : int; y : int; z : int; r : int }
@@ -63,14 +64,11 @@ let search_space bots =
     if box.r = 0 then dist box origin else begin
       let r = (box.r + 1) / 3 in
       Iter.(
-        range int ~start:~-1 2 |> Iter.iter
-          (fun i -> 
-             range int ~start:~-1 2 |> Iter.iter
-               (fun j ->
-                  range int ~start:~-1 2 |> Iter.iter
-                    (fun k -> 
-                       PQ.add queue
-                         { x = box.x + i * r; y = box.y + j * r; z = box.z + k * r; r}))));
+        let@ i = range int ~start:~-1 2
+        and@ j = range int ~start:~-1 2
+        and@ k = range int ~start:~-1 2 in
+        PQ.add queue
+          { x = box.x + i * r; y = box.y + j * r; z = box.z + k * r; r});
       loop ()
     end
   in

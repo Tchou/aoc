@@ -68,9 +68,26 @@ sig
   (** [ a or b ] is [v] if [a] is [Some v] and [b] if [a] is [None]. *)
 
   val ( let*|) : 'a option -> (unit -> 'a option) -> 'a option
-  val ( let*&) : 'a option -> ('a -> 'b option) -> 'b option
-  val ( let*%) : 'a option -> (unit -> 'a) -> 'a
+  (** [let*| () = o in e] is [o] if [o <> None] and [e] otherwise *)
 
+  val ( let*&) : 'a option -> ('a -> 'b option) -> 'b option
+  (** [let*& x = e1 in e2] is [Option.bind e1 (fun x -> e2)], that  
+      is [None] if [e1] is [None] and [e2] if [e1] is [Some x]. *)
+
+  val ( let*%) : 'a option -> (unit -> 'a) -> 'a
+  (** [let*% () = o1 in e2] is [x] if [e1] is [Some x]
+      or [e2] if [e1] is [None]*)
+
+  val ( let@ ) : 'a Iter.t -> ('a -> unit) -> unit
+  (** [let@ x = e1 in e2] is [e1 |> Iter.iter (fun x -> e2)]. *)
+
+  val ( and@ ) : 'a Iter.t -> 'b Iter.t -> ('a * 'b) Iter.t
+  (** [and@] is [Iter.product]. Therefore:
+      {[ 
+        let@ x = e1
+        and@ y = e2 in
+        e3 
+      ]} is [Iter.product e1 e2 |> Iter.iter (fun (x, y) -> e3)]*)
 end
 
 (** Ainsi escape sequences, mainly for pretty-printing. *)

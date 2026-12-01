@@ -45,6 +45,11 @@ let update_f it f =
 
 let iter f it = breakable f (fun g -> run it g)
 
+let unsafe_fold f init it =
+  let acc = ref init in
+  unsafe_run it (fun x -> acc := f !acc x);
+  !acc
+
 let fold f (init : 'b) (it : 'a t) =
   let acc = ref init in
   iter (fun x -> acc := f !acc x) it;
@@ -135,10 +140,10 @@ let float : (module NUM with type t = float) = (module Float)
 let zarith : (module NUM with type t = Z.t) = (module Z)
 
 let sum (type a) (module M : NUM with type t = a) it =
-  fold M.add M.zero it
+  unsafe_fold M.add M.zero it
 
 let prod (type a) (module M : NUM with type t = a) it =
-  fold M.mul M.one it
+  unsafe_fold M.mul M.one it
 
 let cmp_opt cmp compare acc x =
   match acc with
@@ -146,7 +151,7 @@ let cmp_opt cmp compare acc x =
   | Some w -> if cmp (compare x w) 0 then Some x else acc
 
 let comp_opt comp ?(compare=compare) it =
-  fold (cmp_opt comp compare) None it
+  unsafe_fold (cmp_opt comp compare) None it
 let max_opt ?compare = comp_opt (>) ?compare
 let min_opt ?compare = comp_opt (<) ?compare
 let last_max_opt ?compare = comp_opt (>=) ?compare
@@ -204,10 +209,6 @@ let take n it =
         with_break_ (fun stop ->
             let i = ref 0 in
             unsafe_run it (fun x -> g x; incr i; if !i >= n then stop ())))
-
-let force : unit t -> unit =
-  fun it -> fold (fun () () -> ()) () it
-
 
 let to_list_rev_len it =
   let acc = ref [] in
@@ -330,7 +331,7 @@ let product it1 it2 =
     done
   in
   p_iter loop ()
-
+  
 let pairs ?(sym=true) ?(refl=true) it =
   let a = to_array it in
   let last = Array.length a - 1 in
@@ -431,7 +432,7 @@ module In = struct
   let line () = 
     Solution.input () |> input_line
   let char () = Solution.input () |> input_char
-  
+
   let lines ?stop () = fun_ (iter_input ?stop input_line)
   let chars () = fun_ (iter_input input_char) 
   let uchars () = fun_ iter_uchar

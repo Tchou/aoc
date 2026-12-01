@@ -70,12 +70,6 @@ end
 module Syntax =
 struct
 
-  let (<<) x (a, b) = x > a && x < b
-  let (<=<) x (a, b) = x >= a && x < b
-  let (<<=) x (a, b) = x > a && x <= b
-  let (<=<=) x (a, b) = x >= a && x <= b
-
-
   let ( .$[] ) b i = Bytes.get b i
   let ( .$[]<- ) b i c = Bytes.set b i c
 
@@ -103,6 +97,9 @@ struct
     match x with
       Some v -> v
     | None -> y ()
+
+  let (let@) it f = Iter.iter f it
+  let (and@) = Iter.product 
 end
 
 module type Num = sig

@@ -1,6 +1,7 @@
 open Utils
 open Syntax
 include Solution.Default
+
 let solve rev =
   Iter.(
     In.lines ()
