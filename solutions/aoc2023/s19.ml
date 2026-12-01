@@ -26,14 +26,11 @@ let parse_rule s =
 
 let load_rules () =
   let table = ~%[] in
-  InputUntil.fold_lines
-    (fun () -> function
-         "" -> false, ()
-       | s -> true,Scanf.sscanf s "%[^{]{%[^}]}"
-                (fun name r ->
+  Iter.(In.lscan ~stop:String.is_empty "%[^{]{%[^}]}"
+        |> iter  (fun A.[name; r] ->
                    let l = String.split_on_char ',' r in
                    let rules = List.map parse_rule l in
-                   table.%{name} <- rules)) ();
+                   table.%{name} <- rules));
   table
 
 let load_parts () =
