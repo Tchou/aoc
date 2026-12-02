@@ -2,6 +2,11 @@ val int_of_bool : bool -> int
 (** [int_of_bool b] is [1] if [b] is [true] and [0] if [b] is [false]*)
 
 val fail : ('a, Format.formatter, unit, 'b) format4 -> 'a
+module List : 
+sig
+  include module type of List
+  val insert_sorted : ?topk:int -> ('a -> 'a -> int) -> 'a -> 'a list -> 'a list
+end
 
 module String :
 sig

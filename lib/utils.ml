@@ -1,7 +1,20 @@
 let int_of_bool = function false -> 0 | true -> 1
 
 let fail msg = Format.kasprintf failwith msg
-
+module List =
+struct 
+  include Stdlib.List
+  let[@tail_mod_cons] rec insert_sorted cmp a l =
+    match l with
+      [] -> [a]
+    | b::ll ->
+      if cmp a b < 0 then a :: l else b :: insert_sorted cmp a ll
+  let insert_sorted ?topk cmp a l =
+    let l = insert_sorted cmp a l in
+    match topk with
+      None -> l
+    | Some n -> List.take n l
+end
 module String =
 struct
   include Stdlib.String

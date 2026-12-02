@@ -7,9 +7,9 @@ let solve rev =
     In.lines ()
     |> map int_of_string
     |> fold (fun tbl i -> tbl.%{i} <- 1 + (tbl.%?{i} or 0);tbl) ~%[]
-    |> items 
-    |> sort ~compare:(Cmp.snd ~rev)
-    |> take 3
+    |> items
+    |> sort ~compare:(Cmp.snd ~rev) (* fold (fun l a -> List.insert_sorted ~topk:3 (Cmp.snd ~rev) a l)*)
+    |> take 3                       (* list *)
     |> map fst
     |> prod int
     |> Solution.result "%d")
