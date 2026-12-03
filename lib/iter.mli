@@ -247,9 +247,9 @@ val product : 'a t -> 'b t -> ('a * 'b) t
 val pairs : ?sym:bool -> ?refl:bool -> 'a t -> ('a * 'a) t
 (** [pairs ~sym ~refl it] return the persistent iterator 
     of pairs of elements of [it].
-    If [refl] is true, all pairs [(x,y)] and [(y,x)] are returned,
+    If [refl] is [true] (the default), all pairs [(x,y)] and [(y,x)] are returned,
     otherwise only one such pair is returned.
-    If [sym] is true, then the pair [(x,x)] is returned.
+    If [sym] is [true] (the default), then the pair [(x,x)] is returned.
 *)
 
 val exists : ('a -> bool) -> 'a t -> bool
