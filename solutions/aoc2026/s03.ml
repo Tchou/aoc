@@ -67,8 +67,7 @@ let count_all_squares points =
   let add p1 p2 p3 p4 =
     if mdist p2 p3 = mdist p1 p4 then
       let corners = List.sort_uniq compare [p1;p2;p3;p4] in
-      if List.(compare_length_with corners 4 = 0 
-               && for_all (Hashtbl.mem points) corners) then
+      if List.for_all (Hashtbl.mem points) corners then
         squares.%{corners} <- ()
   in
   Iter.(points
