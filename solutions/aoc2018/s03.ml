@@ -68,7 +68,7 @@ let read_input () =
 let count_inter l =
   Iter.(
     l
-    |> pairs ~sym:false ~refl:false
+    |> pairs ~sym:false ~self:false
     |> fold (fun acc ((id1, r1), (id2,r2)) ->
         match Rect.cap r1 r2 with
           None -> acc

@@ -37,7 +37,7 @@ let differ_by_one (s1, s2) =
 
 let find_ids ids =
   Iter.(ids
-        |> pairs ~sym:false ~refl:false
+        |> pairs ~sym:false ~self:false
         |> find_map differ_by_one
         |> Option.get)
 

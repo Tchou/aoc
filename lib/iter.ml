@@ -168,8 +168,8 @@ let unopt name (f : ?compare:('a -> 'a -> int) -> 'a t -> 'a option) ?compare it
 
 let max_ ?compare = unopt "max" max_opt ?compare
 let min_ ?compare = unopt "min" min_opt ?compare 
-let last_max ?compare = unopt "last_max" max_opt ?compare
-let last_min ?compare = unopt "last_min" min_opt ?compare 
+let last_max ?compare = unopt "last_max" last_max_opt ?compare
+let last_min ?compare = unopt "last_min" last_min_opt ?compare 
 
 let range (type a) (module M : NUM with type t = a)
     ?(start=M.zero) ?(step=M.one) stop =
@@ -275,8 +275,7 @@ let swap a i j =
   a.(j) <- tmp
 
 let rec perm_aux k f a =
-  if k <= 0 then ()
-  else if k = 1 then
+  if k <= 1 then
     f (Array.to_list a)
   else begin
     perm_aux (k-1) f a ;
@@ -331,15 +330,15 @@ let product it1 it2 =
     done
   in
   p_iter loop ()
-  
-let pairs ?(sym=true) ?(refl=true) it =
+
+let pairs ?(sym=true) ?(self=true) it =
   let a = to_array it in
   let last = Array.length a - 1 in
   let loop f () = 
     for i = 0 to last do
       let ai = a.(i) in
       for j = if sym then 0 else i to last do 
-        if i <> j || refl then f (ai, a.(j))
+        if i <> j || self then f (ai, a.(j))
       done
     done
   in 

@@ -18,7 +18,7 @@ let has_point tbl x y =
 let count_for_line tbl (y, cols) =
   Iter.(cols
         |> list
-        |> pairs ~sym:false ~refl:false
+        |> pairs ~sym:false ~self:false
         |> count_if (fun (x1, x2) ->
             let d = x2 - x1 in
             has_point tbl x1 (y + d) &&
@@ -28,8 +28,7 @@ let count_squares tbl =
   Iter.(tbl
         |> items
         |> map (count_for_line tbl)
-        |> sum int
-       )
+        |> sum int)
 
 let solve_part1 () =
   let tbl = read_input () in
@@ -74,18 +73,15 @@ let count_all_squares points =
         |> keys
         |> sort ~compare:(fun (x1, y1) (x2, y2) ->
             let c = compare y1 y2 in if c = 0 then compare x1 x2 else c)
-        |> pairs ~refl:false ~sym:false
+        |> pairs ~self:false ~sym:false
         |> iter (fun (((x1, y1) as p1), ((x2, y2) as p2)) ->
-            (* *)
-            assert (y1 <= y2);
             let dx = abs (x1 - x2) in
             let dy = abs (y1 - y2) in
             let y3 = y1 + dx in
             let y4 = y2 + dx in
             let p3 = x1 - dy, y3 in
             let p4 = x2 - dy, y4 in
-            add p1 p2 p3 p4
-          ));
+            add p1 p2 p3 p4));
   Hashtbl.length squares
 
 let solve_part2 () =

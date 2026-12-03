@@ -18,7 +18,7 @@ let pr_id i = Format.printf "%d\n%!" i; i
 let sum_divide l =
   Iter.(l
         |> map (fun s ->
-            s |> list |> pairs ~refl:false ~sym:false 
+            s |> list |> pairs ~self:false ~sym:false 
             |> find_map (fun (a, b) -> 
                 let a = max a b 
                 and b = min a b in

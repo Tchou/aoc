@@ -16,7 +16,7 @@ let count_antinodes resonnance grid =
   |> Hashtbl.iter (fun _ coords ->
       Iter.( coords
              |> list
-             |> pairs ~sym:false ~refl:false
+             |> pairs ~sym:false ~self:false
              |> iter (fun ((x1, y1),(x2, y2)) ->
                  for r = rmin to rmax do
                    let dx = x2 - x1 in

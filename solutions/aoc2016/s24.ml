@@ -49,7 +49,7 @@ let compute_location_graph grid locs =
   Iter.(
     locs
     |> list
-    |> pairs ~sym:false ~refl:false 
+    |> pairs ~sym:false ~self:false 
     |> iter (fun ((c1, p1), (c2, p2)) ->
         let path = GA.astar (module HPos) grid ~h:(man_dist p2) p1 (fun p -> p = p2) in
         let dist = List.length path - 1 in
