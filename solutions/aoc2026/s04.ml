@@ -28,14 +28,15 @@ let rec propagate s i n c =
 let try_matching s n =
   let slen = String.length s in
   let s = Bytes.of_string s in
-  let range = slen / n + (if slen mod n = 0 then 0 else 1) in
+  let range = slen / n + (int_of_bool (slen mod n <> 0)) in
   try
     for i = 1 to range - 1 do
       for k = 0 to n - 1 do
-        if i * n + k >= slen then raise_notrace Stop; (* raised on the last round if incomplete *)
-        let cs = Bytes.get s (i*n + k) in
+        let idx = i * n + k in
+        if idx >= slen then raise_notrace Stop; (* raised on the last round if incomplete *)
+        let cs = Bytes.get s idx in
         let cp = Bytes.get s k in
-        if cs <> cp then
+        if cs <> cp then (* pattern and string disagree *)
           (* if one of the char is '?' (and the other isn't), propagate *)
           if cs = '?' then propagate s k n cp
           else if cp = '?' then propagate s k n cs
