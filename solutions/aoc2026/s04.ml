@@ -9,15 +9,10 @@ include Solution.Default
    - replace '?' in the initial prefix and in all the multiple position.
    - continue matching or fail
 
-   For simplicity we pad the original string to be a multiple of the prefix.
 *)
-let pad_to_multiple s n =
-  let len = String.length s in
-  if len < n then invalid_arg "pad_to_multiple";
-  let p = (n - len mod n) mod n in
-  if p = 0 then s
-  (* intialise the remaining chars with the corresponding one in the prefix *)
-  else String.init (len + p) (fun i -> if i < len then s.[i] else s.[i mod n])
+(* seriously no break no return… *)
+exception Fail
+exception Stop
 
 (* set a byte at all multiple positions or fail if incompatible *)
 let rec set_byte  s i n c =
@@ -25,32 +20,32 @@ let rec set_byte  s i n c =
     let u = Bytes.get s i in
     if u = c then () 
     else if u = '?' then Bytes.set s i c
-    else raise Exit;
+    else raise_notrace Fail;
     set_byte s (i+n) n c
   end
 
 (* Can s be a repetition of its prefix of size n ? *)
 let try_matching s n =
-  let s = pad_to_multiple s n in
+  let slen = String.length s in
   let s = Bytes.of_string s in
-  let range = Bytes.length s / n in
+  let range = slen / n + (if slen mod n = 0 then 0 else 1) in
   try
     for i = 1 to range - 1 do
       for k = 0 to n - 1 do
+        if i * n + k >= slen then raise_notrace Stop; (* raised on the last round if incomplete *)
         let cs = Bytes.get s (i*n + k) in
         let cp = Bytes.get s k in
         match cs, cp with
           '?', '?' -> () (* can be whatever *)
-        | _, '?' -> (* pattern must match cs in the future but can continue *)
+        | (c, '?') | ('?', c) -> (* pattern must match cs in the future but can continue *)
           (* Pattern is also a prefix of the string *)
-          set_byte s k n cs;
-        | '?', _ -> (* String must match cp here and in all future positions *)
-          set_byte s k n cp
-        | _ -> if cs <> cp then raise Exit
+          set_byte s k n c;
+        | _ -> if cs <> cp then raise_notrace Fail
       done
     done;
     true
-  with Exit -> false
+  with Fail -> false
+     | Stop -> true
 
 let printing_cost s =
   let slen = String.length s in
