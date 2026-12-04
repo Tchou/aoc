@@ -41,6 +41,21 @@ let avoid_ansi oc =
     end
   in f
 let flusher oc = (fun () -> flush oc)
+let private_stdin = Scanf.Scanning.from_channel (Unix.(in_channel_of_descr stdin))
+let private_stdout = Format.formatter_of_out_channel (Unix.(out_channel_of_descr stdout))
+let private_stderr = Format.formatter_of_out_channel (Unix.(out_channel_of_descr stderr))
+
+let cursor_position () =
+  let open Unix in
+  if isatty stdin && isatty stdout then begin
+    let old = tcgetattr stdin in
+    tcsetattr stdin TCSANOW
+      { old with c_echo = false; c_icanon = false; c_vmin = 0; c_vtime = 5 };
+    Fun.protect ~finally:(fun () -> tcsetattr stdin TCSANOW old) (fun () ->
+        Format.fprintf private_stderr "\x1b[6n%!";
+        Scanf.bscanf private_stdin "\x1b[%d;%dR" (fun r c -> r, c))
+  end 
+  else (0, 0)
 
 let reset () =
   flush stdout;
@@ -67,3 +82,11 @@ let bg fmt d = pr fmt (d + 10)
 let bfg fmt d = pr fmt (d + 60)
 let bbg fmt d = pr fmt (d + 70)
 
+type rgb = int * int * int
+
+let rgb (r, g, b) = (r land 255, g land 255, b land 255)
+let prgb fmt (r, g, b) = Format.fprintf fmt "%d;%d;%d" r g b
+let per fmt s rgb = Format.fprintf fmt "\x1b[%s;%am" s prgb rgb
+
+let efg fmt c = per fmt "38;2" c
+let ebg fmt c = per fmt "48;2" c

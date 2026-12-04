@@ -11,48 +11,47 @@ include Solution.Default
    - continue matching or fail
 *)
 
-(* seriously no break no return… *)
-exception Fail
-exception Stop
 
-(* set a byte at all multiple positions or fail if incompatible *)
-let rec propagate s i n c =
-  if i < Bytes.length s then begin
-    let u = Bytes.get s i in
-    if u = '?' then Bytes.set s i c
-    else if u <> c then raise_notrace Fail;
-    propagate s (i+n) n c
-  end
+let animate = add_mode "animate"
+
+let rgb c = match c with
+  'r' -> (255,0,0)
+  | 'o' -> (255, 0xa5, 0)
+  | 'y' -> (255, 0xea, 0)
+  | 'g' -> (145, 197, 114)
+  | 'b' -> (00, 0x80, 0xfe)
+  | 'v' -> (127, 0, 255)
+  | _ -> (0x89, 0x89, 0x89)
+
+let render c =
+  Ansi.(printf "%a%a%c%a%!" ebg (rgb c) efg (0xff,0xff,0xff) c clear color);
+  Unix.sleepf 0.0001
+
+let check_position i n s len =
+  let rec loop i c =
+    i >= len ||
+    let c' = s.[i] in
+    if c = c' || c' = '?' then loop (i+n) c
+    else if c = '?' then loop (i+n) c'
+    else false
+  in loop (i+n) s.[i]
 
 (* Can s be a repetition of its prefix of size n ? *)
 let try_matching s n =
-  let slen = String.length s in
-  let s = Bytes.of_string s in
-  let range = slen / n + (int_of_bool (slen mod n <> 0)) in
-  try
-    for i = 1 to range - 1 do
-      for k = 0 to n - 1 do
-        let idx = i * n + k in
-        if idx >= slen then raise_notrace Stop; (* raised on the last round if incomplete *)
-        let cs = Bytes.get s idx in
-        let cp = Bytes.get s k in
-        if cs <> cp then (* pattern and string disagree *)
-          (* if one of the char is '?' (and the other isn't), propagate *)
-          if cs = '?' then propagate s k n cp
-          else if cp = '?' then propagate s k n cs
-          else raise_notrace Fail
-      done
-    done;
-    true
-  with Fail -> false
-     | Stop -> true
+  let len = String.length s in
+  let rec loop i =
+    i >= n 
+    || (check_position i n s len
+        && loop (i+1))
+  in loop 0
 
 let printing_cost s =
-  let rec loop n =
-    if try_matching s n then n
-    else loop (n+1) (* verify prefix slen - 1 always works *)
-  in
-  loop 1
+  let animate = animate () in
+  let n = ref 1 in
+  while not (try_matching s !n) do incr n done;
+  if animate then String.iter render s; Ansi.printf "\n%!";
+  !n
+
 let solve_part1 () =
   Iter.(In.lines ()
         |> map printing_cost
