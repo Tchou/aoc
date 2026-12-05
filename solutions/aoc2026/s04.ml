@@ -49,7 +49,7 @@ let printing_cost s =
   let animate = animate () in
   let n = ref 1 in
   while not (try_matching s !n) do incr n done;
-  if animate then String.iter render s; Ansi.printf "\n%!";
+  if animate then (String.iter render s; Ansi.printf "\n%!");
   !n
 
 let solve_part1 () =
