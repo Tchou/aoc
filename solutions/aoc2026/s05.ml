@@ -1,5 +1,4 @@
 open Utils
-open Syntax
 include Solution.Default
 
 type op =
@@ -10,6 +9,7 @@ type op =
   | Oct
   | Bksp
 
+let (let*%) o f = match o with None -> f () | Some v -> v
 let parse_op s =
   let so x = Scanf.sscanf_opt s x in
   let*% () = so "[%d]" (fun x -> App x) in
@@ -18,7 +18,7 @@ let parse_op s =
   let*% () = so "[%[0-9]->%[0-9]]" (fun s1 s2 -> Subst (s1, s2)) in 
   let*% () = so "[oct]" Oct in
   let*% () = so "[bksp]" Bksp in
-  failwith (Printf.sprintf "Invalid operator %s" s)
+  failwith ("Invalid operator "^ s)
 
 let read_input () =
   Iter.In.line () 
@@ -37,26 +37,21 @@ let apply_op op s =
   | Bksp -> if s < 10 then 0 else s / 10
 
 let saturate depth ops =
-  let tbl = ~%[0, false] in
-  let iops = Iter.list ops in
+  let tbl = Array.make 10000 false in
+  let todo = Queue.create () in
+  Queue.add (0, 1) todo;
+  tbl.(0) <- true;
   let acc = ref 0 in
-  let rec loop d =
-    let n = !acc in
-    let args = Iter.(items tbl |> to_list) in
-    (* extract all keys to update while we iterate *)
-    let () =
-      let@ (s, seen) = Iter.list args in
-      if not seen then begin
-        let@ op = iops in
+  while not (Queue.is_empty todo) do
+    let s, d = Queue.take todo in
+    ops |> List.iter (fun op ->
         let v = apply_op op s in
-        if v <= 9999 && not (tbl %? v) then
-          (acc := !acc + v; Hashtbl.add tbl v false);
-        tbl.%{s} <- true
-      end
-    in
-    if n <> !acc && d < depth then loop (d+1)
-  in
-  loop 1;
+        if v < 10000 && not tbl.(v) then begin
+          acc := !acc + v;
+          tbl.(v) <- true;
+          if d < depth then Queue.add (v, d+1) todo;
+        end);
+  done;
   !acc
 
 let solve f =
