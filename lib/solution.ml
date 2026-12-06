@@ -55,8 +55,6 @@ let color_time t =
   if t < 10. then green else if t < 100. then cyan else
   if t < 1000. then yellow else red
 
-
-
 let mode, set_mode = 
   let m = ref "default" in
   (fun () -> !m), (fun s -> m := s) 
@@ -67,13 +65,15 @@ let exec l =
       [ _; _; _; v] -> v
     | _ -> "default"
   in
+  let name = String.concat " " l in
   match get l with
-    Some f ->
-    let s = String.(concat " " l) in
-    let prompt = Format.sprintf "%s, answer: " s in
+    None -> raise (Error ("Invalid solution name: " ^ name))
+  | Some f ->
+    let prompt = Format.sprintf "%s, answer: " name in
     let blank = String.make (String.length prompt) ' ' in
     let () = Format.pp_print_flush bfmt () in
     let () = Buffer.clear buffer in
+    let () = Gc.compact (); for _i = 0 to 12_000_000 do () done in
     let t0 = Unix.gettimeofday () in
     let () = global_mode := variant in
     let () = Fun.protect ~finally:(fun () -> global_mode := "default") f in
@@ -89,31 +89,38 @@ let exec l =
         rest |> List.iter (fun s -> Ansi.(printf "%s%a%s%a\n%!" blank fg green s clear color))
     in
     Buffer.clear buffer;
-    Ansi.(printf "%a%s, time:   %a%fms%a\n%!" bfg yellow s bfg col t clear color)
+    Ansi.(printf "%a%s, time:   %a%fms%a\n%!" bfg yellow name bfg col t clear color);
+    t
 
-  | None -> raise (Error String.(concat " " ("Invalid solution name:" :: l)))
+let get_year s =
+  if String.starts_with ~prefix:"aoc" s then
+    String.sub s 3 (String.length s - 3)
+  else
+    raise (Error ("Invalid prefix: " ^ s)) 
 
 let is_digit s = Option.is_some (int_of_string_opt s)
 let exec_dir prefix dir =
-  let entries = Sys.readdir dir 
+  let year = get_year prefix in
+  let path = Filename.(concat dir (concat year "day")) in
+  let entries = Sys.readdir path 
     |> Array.to_list
     |> List.filter_map int_of_string_opt
     |> List.sort Int.compare
   in
-  let t0 = Unix.gettimeofday () in
+  let t = ref 0.0 in
   entries
   |> List.iter (fun e ->
       let s = string_of_int e in
-      let path = Filename.concat dir s in
-      let input = Filename.concat path "input" in
-      if Sys.is_directory path && Sys.file_exists input then begin
+      let day = Filename.concat path s in
+      let input = Filename.concat day "input" in
+      if Sys.is_directory day && Sys.file_exists input then begin
         let sol = prefix :: Format.sprintf "s%02d" e :: [] in
         try
           for i = 1 to 2 do
             let ic = open_in input in
             try 
               global_input := ic;
-              exec (sol @ [string_of_int i]);
+              t := !t +. exec (sol @ [string_of_int i]);
               close_in ic;
               global_input := stdin;
             with 
@@ -125,14 +132,14 @@ let exec_dir prefix dir =
         with Sys_error msg -> raise (Error msg)
       end
     );
-  let t1 = Unix.gettimeofday () in
-  let t = 1000. *. (t1 -. t0) in
+  let t = !t in
   let col = if t < 1000. then Ansi.green else if t < 5000. then Ansi.cyan else Ansi.red in
-  Ansi.(printf "\n%a%s, total time:   %a%fms%a\n%!" fg yellow  prefix bfg col t clear color)
+  Ansi.(printf "\n%a%s, total time:   %a%fms%a\n%!" fg yellow  prefix bfg col t clear color);
+  t
 
 let run argv =
   match List.tl (Array.to_list argv) with
-    [ "list" ] -> list () |> List.iter (fun l -> String.concat " " l |> print_endline)
+    [ "list" ] -> list () |> List.iter (fun l -> String.concat " " l |> print_endline);0.0
   |  "all" :: prefix :: dir::[] -> exec_dir prefix dir
   | [ sol ] -> exec [default_prefix; sol; "1"]
   | [ sol; ("1"|"2" as v) ] -> exec [default_prefix; sol; v]
@@ -142,4 +149,4 @@ let run argv =
   | [ prefix; sol; ("1"|"2" as v); var ] -> exec [prefix; sol; v; var]
   | l -> raise (Error String.(concat " " ("Invalid argument:" :: l)))
 
-
+let run argv = run argv |> ignore

@@ -35,55 +35,32 @@ let solve_part1 () =
   let n = count_squares tbl in
   Solution.result "%d" n
 
+(* row first *)
 let all_points tbl =
   let points = ~%[] in
   Iter.(tbl 
         |> items
         |> iter (fun (y, cols) ->
-            cols |> List.iter (fun x ->  points.%{x, y} <- ())));
+            cols |> List.iter (fun x -> points.%{y, x} <- ())));
   points
 
-(*
-  ..1...  x1, y1
-  .....2  x2, y2
-  .3....
-  ....4.
-
-  dx = |x2 - x1|
-  dy = |y2 - y1|
-  x3 = x1 - dy, y1 + dx
-  x4 = x2 - dy, y2 + dx
-
-  Other conditions :
-   - all points are distinct
-   - diagonals have the same manathan distances (to discard losanges)
-*)
-
-let mdist (x1, y1) (x2, y2) =
-  abs (x1 - x2) + abs (y1 - y2)
 let count_all_squares points =
-  let squares = ~%[] in
-  let add p1 p2 p3 p4 =
-    if mdist p2 p3 = mdist p1 p4 then
-      let corners = List.sort_uniq compare [p1;p2;p3;p4] in
-      if List.for_all (Hashtbl.mem points) corners then
-        squares.%{corners} <- ()
-  in
+  let cnt = ref 0 in 
   Iter.(points
         |> keys
-        |> sort ~compare:(fun (x1, y1) (x2, y2) ->
-            let c = compare y1 y2 in if c = 0 then compare x1 x2 else c)
+        |> sort
         |> pairs ~self:false ~sym:false
-        |> iter (fun (((x1, y1) as p1), ((x2, y2) as p2)) ->
-            let dx = abs (x1 - x2) in
-            let dy = abs (y1 - y2) in
-            let y3 = y1 + dx in
-            let y4 = y2 + dx in
-            let p3 = x1 - dy, y3 in
-            let p4 = x2 - dy, y4 in
-            add p1 p2 p3 p4));
-  Hashtbl.length squares
-
+        |> iter (fun (((y1, x1) as p1), ((y2, x2) as p2)) ->
+            if x1 < x2 then (* this works because of the lex sort above *)
+              let dx = x2 - x1 in
+              let dy = y2 - y1 in
+              let y3 = y1 + dx in
+              let y4 = y2 + dx in
+              let p3 = y3, x1 - dy in
+              if points %? p3 then
+                let p4 = y4, x2 - dy in
+                if points %? p4 then incr cnt));
+  !cnt
 let solve_part2 () =
   let tbl = read_input () in
   let points = all_points tbl in

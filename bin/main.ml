@@ -25,7 +25,7 @@ let main () =
     Fun.protect ~finally:(fun () ->
         Ansi.(printf "%a%a%!"
                 clear color show_cursor()))
-      (fun () -> Solution.run Sys.argv)
+      (fun () -> Solution.run Sys.argv )
   with
   | Solution.Error msg ->
     Format.eprintf "%s\n" msg;
