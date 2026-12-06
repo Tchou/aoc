@@ -58,20 +58,25 @@ int the correct position and translate the coordinates for 2026.
 
 type t = {
   grid : IG.t;
-  marked : (int, (int*int)) Hashtbl.t;
+  marked : (int, (int * int)) Hashtbl.t;
   tbl : (int, ISet.t) Hashtbl.t;
+  todo : (int * int) Stack.t;
 }
-let inter_opt o1 o2 =
-  match o1, o2 with
-    None, None -> None
-  | Some _, None -> o1
-  | None, Some _ -> o2
-  | Some s1, Some s2 -> Some (ISet.inter s1 s2)
+
+let grid_size tbl =
+  Hashtbl.length tbl |> float |> sqrt |> int_of_float
+let mk tbl =
+  let len = grid_size tbl in
+  let grid = IG.make len len 0 in
+  { tbl; grid; marked = ~%[]; todo = Stack.create () }
+
+let inter_opt = Option.blend ISet.inter
 
 let mark t pos n =
   assert (not (t.marked %? n));
   t.grid.IG.!(pos) <- n;
-  t.marked.%{n} <- pos
+  t.marked.%{n} <- pos;
+  IG.iter4 (fun pos p _ -> if p = 0 then Stack.push pos t.todo) t.grid pos
 
 let get t p =
   if p = 0 then None
@@ -80,47 +85,32 @@ let get t p =
     Some (ISet.filter (fun i -> not (Hashtbl.mem t.marked i)) set)
 
 let propagate ?(stop=(fun _ -> false)) t =
-  let rec loop n_marked =
-    IG.iter (fun pos p ->
-        if p = 0 then begin
-          let res = ref None in
-          IG.iter4 (fun _ n _ ->
-              res := inter_opt !res (get t n)
-            ) t.grid pos;
-          match !res with
-          | Some s when ISet.is_singleton s ->
-            let v = ISet.choose s in
-            mark t pos v
-          | _ -> ()
-        end ) t.grid;
-    let n_marked' = Hashtbl.length t.marked in 
-    if n_marked' <> n_marked && not (stop t) then loop n_marked'
-  in
-  loop (Hashtbl.length t.marked)
+  while not (Stack.is_empty t.todo || stop t) do
+    let pos = Stack.pop t.todo in
+    let res = ref None in
+    IG.iter4 (fun _ n _ ->
+        res := inter_opt !res (get t n)
+      ) t.grid pos;
+    match !res with
+    | Some s when ISet.is_singleton s ->
+      let v = ISet.choose s in
+      mark t pos v
+    | _ -> ();
+  done
 
-let grid_size tbl =
-  Hashtbl.length tbl |> float |> sqrt |> int_of_float
-let mk tbl =
-  let len = grid_size tbl in
-  let grid = IG.make len len 0 in
-  { tbl; grid; marked = ~%[] }
-
-let find_center tbl =
-  let mid = grid_size tbl / 2 in
+let filter_map_corners tbl f =
   Iter.(tbl |> items |> find_map (fun (c, s) ->
       match ISet.to_list s with
-        [r; b] ->
-        let t = mk tbl in
-        mark t (0,0) c; mark t (1,0) r; mark t (0,1) b;
-        propagate ~stop:(fun t -> t.grid.IG.!(mid, mid) <> 0) t;
-        Some (t.grid.IG.!(mid, mid))
+        [r; b] -> f tbl c r b 
       | _ -> None
-    ) |> Option.get)
+    )) |> Option.get
 
-let solve_part1 () =
-  let tbl = read_input () in
-  let n = find_center tbl in
-  Solution.result "%d" n
+let find_center tbl c r b =
+  let t = mk tbl in
+  let mid = IG.width t.grid / 2 in
+  mark t (0,0) c; mark t (1,0) r; mark t (0,1) b;
+  propagate ~stop:(fun t -> t.grid.IG.!(mid, mid) <> 0) t;
+  Some (t.grid.IG.!(mid, mid))
 
 let orig_p1 = 47,30 and orig_p2 = 29,59 and orig_p3 = 56,35
 let target = 2026
@@ -134,28 +124,28 @@ let check_valid t =
   let p2 = t.marked.%{2} in
   let p3 = t.marked.%{3} in
   if p1 +! d_1_2 = p2 && 
-     p1 +! d_1_3 = p3 && 
-     p2 +! d_2_3 = p3  then
+     p1 +! d_1_3 = p3 &&
+     p2 +! d_2_3 = p3 then
     let offset = orig_p1 -! p1 in
     Some (t.marked.%{target} +! offset)
   else None
 
-let find_target tbl =
+let find_target tbl c r b =
   let stop t = t.marked %? 1 && t.marked %? 2 && t.marked %? 3 && t.marked %? target in
-  Iter.(tbl |> items |> find_map (fun (c, s) ->
-      match ISet.to_list s with
-        [r; b] -> 
-        [(r,b);(b,r)] |> List.find_map (fun (r, b) ->
-            let t = mk tbl in
-            mark t (0,0) c; mark t (1,0) r; mark t (0,1) b;
-            propagate ~stop t;
-            check_valid t)
-      | _ -> None
-    ) |> Option.get)
+  [(r,b);(b,r)] |> List.find_map (fun (r, b) ->
+      let t = mk tbl in
+      mark t (0,0) c; mark t (1,0) r; mark t (0,1) b;
+      propagate ~stop t;
+      check_valid t)
 
-let solve_part2 () =
+let solve find pp =
   let tbl = read_input () in
-  let x, y = find_target tbl in
-  Solution.result "%d,%d" x y
+  let r = filter_map_corners tbl find in
+  Solution.result "%a" pp r
+
+let solve_part1 () =
+  solve find_center Format.pp_print_int
+let solve_part2 () = 
+  solve find_target (fun fmt (x, y) -> Format.fprintf fmt "%d,%d" x y)
 
 
