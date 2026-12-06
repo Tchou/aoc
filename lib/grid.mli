@@ -65,6 +65,9 @@ val dir4 : (int * int) list
 val ( +! ) : position -> dir -> position
 (** Moves a position according to a given direction *)
 
+val (-!) : position -> position -> int * int 
+(** Difference between two positions *)
+
 val north_east : int * int
 val north_west : int * int
 val south_east : int * int
@@ -95,6 +98,9 @@ sig
   type t
   (** Grid *)
 
+  val make : int -> int -> elt -> t
+  (** Creates a grid of the given width and height, initialized with the same element *)
+
   val init : int -> (int -> line) -> t
   (** Initializes a grid *)
 
@@ -117,6 +123,12 @@ sig
 
   val iter8 : (position -> elt -> dir -> unit) -> t -> position -> unit
   (** Iterates through all the valid neighbours in the 8 directions *)
+
+  val valid_dir4 : t -> position -> dir list
+  (** Returns the list of valid 4 directions for the give position *)
+
+  val valid_dir8 : t -> position -> dir list
+  (** Returns the list of valid 8 directions for the give position *)
 
   val iter_lines : (line -> unit) -> t -> unit
   (** Iterates through all the lines *)
@@ -161,7 +173,7 @@ sig
 
   val compare : t -> t -> int
   (** Compares two grid using the lexicographic ordering of the comparison of
-    their lines. *)
+      their lines. *)
 
   val equal : t -> t -> bool
   (** Alias for [compare g1 g2 = 0] *)
@@ -195,3 +207,5 @@ module BytesGrid : RWGRID with type elt = char and type line = bytes
 (** Read-write grids of characters *)
 
 module IntGrid : RWGRID with type elt = int and type line = int array
+
+module Line (E : sig type t val of_string : string -> t end): RWLINE with type elt = E.t and type t = E.t array

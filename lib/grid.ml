@@ -34,6 +34,7 @@ let west = (-1, 0)
 let dir4 = [ north; east; south; west ]
 
 let (+!) (a, b) (c, d) = (a+c, b+d)
+let (-!) (a, b) (c, d) = (a-c, b-d)
 
 let north_east = north +! east
 let north_west = north +! west
@@ -52,6 +53,7 @@ module type GRID = sig
   type elt
   type line
   type t
+  val make : int -> int -> elt -> t
   val init : int -> (int -> line) -> t
   val width : t -> int
   val height : t -> int
@@ -60,6 +62,9 @@ module type GRID = sig
   val iter_from : (position -> elt -> unit) -> t -> position -> int -> int -> unit
   val iter4 : (position -> elt -> dir -> unit) -> t -> position -> unit
   val iter8 : (position -> elt -> dir -> unit) -> t -> position -> unit
+  val valid_dir4 : t -> position -> dir list
+  val valid_dir8 : t -> position -> dir list
+
   val iter_lines : (line -> unit) -> t -> unit
   val map_lines : (line -> line) -> t -> t
 
@@ -116,6 +121,9 @@ module Make(L : LINE) = struct
   type line = L.t
   type t = L.t array
 
+  let make w h e = 
+    Array.init h (fun _ -> L.init w ( fun _ -> e))
+
   let of_array la = Array.copy la
 
   let of_matrix ea =
@@ -140,6 +148,7 @@ module Make(L : LINE) = struct
         f (x, y) (L.unsafe_get l x)
       done
     done
+
   let iter f t = iter_from f t (0, 0) (width t) (height t)
 
   let iter_lines = Array.iter
@@ -159,6 +168,14 @@ module Make(L : LINE) = struct
     let h = height t in
     let w = width t in
     List.iter (apply t w h p f) dir8
+
+  let of_iter f t p =
+    let l = ref [] in
+    f (fun _ _ x -> l := x :: !l) t p;
+    !l
+
+  let valid_dir4 t p = of_iter iter4 t p
+  let valid_dir8 t p = of_iter iter8 t p
 
   let read_until f =
     read_until f L.of_string
@@ -223,7 +240,7 @@ module Make(L : LINE) = struct
     Array.init rows (fun i -> L.init cols (fun j -> 
         L.get g.(i) (cols - 1 - j)))
 
-   let of_string s =
+  let of_string s =
     let l = String.split_on_char '\n' s in
     let a = Array.of_list l in
     Array.map L.of_string a
@@ -245,22 +262,22 @@ module StringGrid : GRID with type elt = char and type line = string =
   end)
 
 module BytesGrid : RWGRID with type elt = char and type line = bytes = MakeRW(struct
- include Bytes 
- type elt = char
- let of_array ca = Bytes.init (Array.length ca) (Array.get ca) 
-end)
+    include Bytes 
+    type elt = char
+    let of_array ca = Bytes.init (Array.length ca) (Array.get ca) 
+  end)
 
-module IntLine : RWLINE with type elt = int and type t = int array =
+module Line (E : sig type t val of_string : string -> t end): RWLINE with type elt = E.t and type t = E.t array =
 struct
-  type elt = int
-  type t = int array
+  type elt = E.t
+  type t = E.t array
   let init = Array.init
   let get = Array.get
   let set = Array.set
   let length = Array.length
   let of_string s =
     s |> String.split_on_char ','
-    |> List.map int_of_string
+    |> List.map E.of_string
     |> Array.of_list
 
   let map = Array.map
@@ -273,6 +290,5 @@ struct
   let compare = compare
 end
 
-
 module IntGrid : RWGRID with type elt = int and type line = int array =
-  MakeRW(IntLine)
+  MakeRW(Line(struct type t = int let of_string = int_of_string end))
