@@ -173,6 +173,29 @@ end
 module MathGen (N : Num) : MATH with type t = N.t
 module Math : MATH with type t = int
 
+module type Field = sig
+  type t
+  val zero : t
+  val one : t
+  val add : t -> t -> t
+  val sub : t -> t -> t
+  val mul : t -> t -> t
+  val div : t -> t -> t
+  val neg : t -> t
+  val compare : t -> t -> int
+end 
+module GaussJordanGen(E : sig
+    include Field
+    val is_zero : t -> bool
+    val inv : t -> t end
+                     ) : sig 
+  val gauss_jordan : ncoef:int -> E.t array array -> unit
+end
+module GaussJordan(E : Field) : sig 
+  val gauss_jordan : ncoef:int -> E.t array array -> unit
+end
+
+
 (** Implementation of a graph structure, aka poorman's OCamlGraph. *)
 module type GRAPH = sig
   type v

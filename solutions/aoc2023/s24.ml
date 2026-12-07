@@ -97,56 +97,18 @@ let solve_part1 () =
 
 *)
 (**** *)
-(* Gauss-Jordan elimination, textbook. *)
+(* Gauss-Jordan elimination, moved to Utils ! *)
 
-let swap matrix i j =
-  let temp = matrix.(i) in
-  matrix.(i) <- matrix.(j);
-  matrix.(j) <- temp
-
-let mult matrix i factor =
-  for j = 0 to Array.length matrix.(i) - 1 do
-    matrix.(i).(j) <- matrix.(i).(j) *. factor
-  done
-
-let add_rows matrix i j factor =
-  for k = 0 to Array.length matrix.(i) - 1 do
-    matrix.(j).(k) <- matrix.(j).(k) +. factor *. matrix.(i).(k)
-  done
-
-let print_matrix matrix =
-  Array.iter (fun row ->
-      Array.iter (fun x -> Printf.printf "%8.3f " x) row;
-      print_endline ""
-    ) matrix
-
-let gauss_jordan matrix =
-  let rows = Array.length matrix in
-  let _cols = Array.length matrix.(0) in
-
-  for k = 0 to rows - 1 do
-    (* Find pivot for column k *)
-    let pivot_row = ref k in
-    for i = k + 1 to rows - 1 do
-      if abs_float matrix.(i).(k) > abs_float matrix.(!pivot_row).(k) then
-        pivot_row := i
-    done;
-
-    swap matrix k !pivot_row;
-
-    let pivot = matrix.(k).(k) in
-    mult matrix k (1.0 /. pivot);
-
-    for i = 0 to rows - 1 do
-      if i <> k then
-        add_rows matrix k i (-.matrix.(i).(k))
-    done;
-  done
 
 (* we only need to solve for three points. If we find 3 points such that the
    rock intersects their trajectories, all others must be alligned since we
    assume the problem to have a single solution.
 *)
+module GJ = GaussJordanGen (struct 
+    include Float
+    let inv x = 1. /. x
+    let is_zero x = abs_float x < 1e-4
+  end)
 let solve tab =
   let p1, v1 = tab.(0) in
   let p2, v2 = tab.(1) in
@@ -171,7 +133,7 @@ let solve tab =
       |]
     |]
   in
-  let () = gauss_jordan matrix in
+  let () = GJ.gauss_jordan ~ncoef:6 matrix in
   (* solution are the last column of first 3 rows: *)
   let last row = row.(Array.length row - 1) in
   let s1 = last matrix.(0) in

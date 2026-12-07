@@ -140,7 +140,7 @@ module type MATH = sig
 end
 module MathGen (N : Num) : MATH with type t = N.t = struct
   type t = N.t
-  let one = N.succ N.zero
+  let one = N.(succ zero)
 
   let egcd a b =
     let rec loop old_r r old_s s old_t t =
@@ -186,6 +186,78 @@ module MathGen (N : Num) : MATH with type t = N.t = struct
     in
     loop one a b
 end
+
+module type Field = sig
+  type t
+  val zero : t
+  val one : t
+  val add : t -> t -> t
+  val sub : t -> t -> t
+  val mul : t -> t -> t
+  val div : t -> t -> t
+  val neg : t -> t
+  val compare : t -> t -> int
+end
+
+module GaussJordanGen (E : sig
+    include Field
+    val is_zero : t -> bool
+    val inv : t -> t
+  end)=
+struct
+(*
+    https://fr.wikipedia.org/wiki/%C3%89limination_de_Gauss-Jordan
+    Much nicer than the english page:
+    - uses for loops
+    - indices start at 0 and not 1 (urgh…)
+
+    The general functor allows one to pass an is_zero function that is
+    not strict equality with zero (e.g. for floats).
+*)
+
+  let swap matrix i j =
+    let temp = matrix.(i) in
+    matrix.(i) <- matrix.(j);
+    matrix.(j) <- temp
+
+  let mult matrix i factor =
+    for j = 0 to Array.length matrix.(i) - 1 do
+      matrix.(i).(j) <- E.mul matrix.(i).(j) factor
+    done
+
+  let add_rows matrix i j factor =
+    for k = 0 to Array.length matrix.(i) - 1 do
+      matrix.(j).(k) <- E.add matrix.(j).(k) (E.mul factor matrix.(i).(k))
+    done
+
+  let choose_pivot a b =
+    E.is_zero b && not (E.is_zero a)
+
+  let gauss_jordan ~ncoef matrix  =
+    let rows = Array.length matrix in
+    let r = ref 0 in
+    for c = 0 to ncoef - 1 do
+      if !r < rows then begin
+        let p = ref !r in
+        for i = !r + 1 to rows - 1 do
+          if choose_pivot matrix.(i).(c) matrix.(!p).(c) then p := i
+        done;
+        if not (E.is_zero matrix.(!p).(c)) then begin
+          swap matrix !r !p;
+          mult matrix !r (E.inv  matrix.(!r).(c));
+          for i = 0 to rows - 1 do
+            if i <> !r && not (E.is_zero matrix.(i).(c)) then add_rows matrix !r i (E.neg matrix.(i).(c))
+          done;
+          incr r
+        end
+      end
+    done
+end
+module GaussJordan(E: Field) = GaussJordanGen(struct 
+    include E
+    let is_zero n = E.compare n zero = 0
+    let inv n = div one n
+  end )
 
 module Math = MathGen(Int)
 module Time = struct
