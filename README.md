@@ -46,23 +46,30 @@ Copy the file `template/template.ml` as `sYY.ml` and inside change the name of
 the solution:
 ```ocaml
 open Utils
-module S =
-struct
-  let name = Name.mk "sYY" (* change to e.g. s04 *)
-  let solve_part1 () = ()  (* Code for part 1 *)
-  let solve_part2 () = ()  (* Code for part 2 *)
-end
+include Solution.Default
+(* Default implementation of
+ solve_part1 : unit -> unit
+ solve_part2 : unit -> unit
+That print "NOT IMPLEMENTED"
+*)
 
-let () = Solution.register_mod (module S)
+let solve_part1 () =
+   let x = 42 in
+   Solution.result "%d" x
 
-(* optional, if one wants to register alternative versions with a name *)
-module V = struct
-   let solve_part1 () =
-      S.solve ~display:true () (* call the main function with alternative parameters *)
-    
-   let solve_part2 () = ()
-  end
-let () = Solution.register_mod ~variant:"animate" (module V)
+(* add mode, from the included Solution.Default
+   creates a new boolean flag (a function from unit -> bool)
+   This automatically adds a variant "debug" that can be passed
+   on the command-line.
+*)
+let debug = add_mode "debug"
+
+let solve_part2 () =
+   if debug () then Printf.printf "DEBUG MODE!\n%!";
+   let x = 4242 in
+   Solution.result "%d" x
+
+
 ```
 
 ## License
