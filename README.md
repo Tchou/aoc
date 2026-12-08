@@ -6,6 +6,7 @@ Invoke the code with:
 $ dune exec -- bin/main.exe [prefix] <sol> [1|2] [variant] < input.txt
 ```
 where:
+
     - `prefix` is an optional prefix of the form `aocXXXX`. If absent, it defaults to the current year, e.g. `aoc2024`
     - `sol` is the mandatory name of the solution, usually of the form `s17` (for problem 17)
     - `1|2` is either `1` for part 1 and `2` for part 2. If absent, it defaults to `1`.
