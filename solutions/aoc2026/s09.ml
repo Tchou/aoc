@@ -8,17 +8,6 @@ let read_input () = G.read ()
 let pp_grid fmt =
   G.iter_lines Format.(fprintf fmt "%a\n" pp_print_bytes)
 
-let pp_grid2 fmt (grid, marked) =
-  for i = 0 to G.height grid - 1 do
-    for j = 0 to G.width grid - 1 do
-      let c = grid.G.!(j,i) in
-      let m = marked.G.!(j,i) in 
-      if m = 'X' then Ansi.(printf "%a%c%a" bg cyan c clear color)
-      else Ansi.printf "%c" c
-    done;
-    Ansi.printf "\n%!";
-  done
-
 (* encoding : up left down right *)
 let up = 0b1000
 let left = 0b0100
@@ -36,14 +25,6 @@ let dir = function
   | '.' -> 0b0000
   | _ -> assert false
 
-let undir = function 
-    0b0011 -> 'F'
-  | 0b1100 -> 'J'
-  | 0b0110 -> '7'
-  | 0b1001 -> 'L'
-  | 0b1010 -> '|'
-  | 0b0101 -> '-'
-  | _ -> '.'
 let ( &~) c d = c <> '.' && (dir c land d) = 0
 let ( &= ) c d = c <> '.' && (dir c land d) <> 0 
 
@@ -57,15 +38,6 @@ let incompatible u d l r = function
   | '|' -> u &~ down || d &~ up || l&= right || r &= left
   | '-' -> l &~ right || r &~ left || u &= down || d &= up
   | _ -> assert false
-let mandatory u d l r = function
-  | 'F' -> d &= up && r &= left 
-  | 'J' -> u &= down && l &= right
-  | '7' -> d &= up && l &= right
-  | 'L' -> u &= down && r &= left
-  | '|' -> u &= down && d &= up
-  | '-' -> l &= right && r &= left
-  | _ -> assert false
-let compatible u d l r c = not (incompatible u d l r c)
 
 let memo = ~%[]
 let valid_pos u d l r =
@@ -73,11 +45,10 @@ let valid_pos u d l r =
   match memo.%?{i} with
     Some l -> l
   | None -> 
-    let l = List.filter (compatible u d l r) all in
+    let l = List.filter (fun c -> not (incompatible u d l r c)) all in
     memo.%{i} <- l; l
 
 let (.%()) g p = if G.inside g p then g.G.!(p) else '#'
-
 
 let fill g added =
   let open Grid in
@@ -125,120 +96,107 @@ let score g =
 let solve_part1 () =
   let g = read_input () in
   let _ : _ list = staturate g in
-  Format.printf "%a\n%!" pp_grid g;
   let n = score g in 
   Solution.result "%d" n
 
-let fail (x, y) = failwith (Format.sprintf "UNEXPECTED DIR: %d,%d" x y)
-
-
-let debug marked grid n (row, col) (i,j) (k,l) c bt =
-  let open Ansi in
-  printf "%a%a%!%a%!" hide_cursor () clear screen move_cursor (0,0);
-  printf "STEP: %d, pos: %d, %d, dir:(%d,%d) to (%d, %d), %c\n%!"
-    n row col i j k l c;
-  printf "%a\n%!" pp_grid2 (grid,marked);
-  printf "%a%!" move_cursor (col+2,row+1);
-  printf "%a%a%c%a%!" fg (if bt then red else black) bg white c clear color
-let stop = (0,0)
+let animate = add_mode "animate"
+let pp_grid2 fmt (grid, marked, bt_table) =
+  for i = 0 to G.height grid - 1 do
+    for j = 0 to G.width grid - 1 do
+      let c = grid.G.!(j,i) in
+      let m = marked.G.!(j,i) in
+      let col = if bt_table %? (j,i) then Ansi.red else 
+        if m = 'X' then Ansi.cyan else Ansi.white
+      in
+      let c = match c with 
+          '#' -> "▒"
+        | '.' -> "·"
+        | 'L' -> "┗"
+        | '7' -> "┓"
+        | 'J' -> "┛"
+        | 'F' -> "┏"
+        | '-' -> "━"
+        | '|' -> "┃"
+        | _ -> assert false
+      in
+      Ansi.(printf "%a%s%a" bfg col c clear color)
+    done;
+    Ansi.printf "\n%!";
+  done
 
 exception Found of G.t
-let has_cycle_at g n l =
-  let marked = ~%[] in
-  let safe = ~%[] in
-  let open Grid in
-  let rec loop pos n dir =
-    if n = 0 then raise (Found g) else
-    if safe %? pos then false
-    else if marked %? pos then true
-    else begin
-      let c = g.G.!(pos) in
-      if c = '.' then false
-      else
-        let () = marked.%{pos} <- () in
-        let ndir = if c = '-' || c = '|' then dir
-          else if c = 'F' then (if dir = west then south
-                                else if dir = north then east else stop)
-          else if c = 'L' then (if dir = west then north
-                                else if dir = south then east else stop)
-          else if c = '7' then (if dir = east then south
-                                else if dir = north then west else stop)
-          else if c = 'J' then (if dir = east then north
-                                else if dir = south then west else stop)
-          else assert false
-        in
-        if ndir = stop then false else
-          let npos = pos +! ndir in
-          loop npos (n-1) ndir
-    end
-  in
-  let start pos dir = 
-    if loop pos n dir then raise Exit;
-    Hashtbl.iter (fun p () -> Hashtbl.replace safe p ()) marked;
-    Hashtbl.clear marked;
-  in
-  try 
-    l |> List.iter (fun pos  ->
-        if safe %? pos then () else
-          match g.G.!(pos) with
-            '-' -> start pos west
-          | '|' -> start pos north
-          | 'F' -> start pos north
-          | 'L' -> start pos south
-          | 'J' -> start pos south
-          | '7' -> start pos north
-          | _ -> ());
-    false
-  with Exit -> true
 
+let next_dir c dir =
+  let open Grid in
+  match c with
+    '-' | '|' -> dir
+  | 'F' -> if dir = west then south else east
+  | 'L' -> if dir = west then north else east
+  | '7' -> if dir = east then south else west
+  | 'J' -> if dir = east then north else west
+  | _ -> assert false
+
+let dirs = Grid.[(north, up, down); (south, down, up); (west, left, right); (east, right, left)]
+let compatible c d = c = '.' || (dir c land d <> 0)
+
+let reachable_from remaining grid marked pos =
+  let open Grid in
+  let visited = ~%[] in
+  let rec loop pos =
+    if not (marked.G.!(pos) = 'X' || visited %? pos) then begin
+      visited.%{pos} <- ();
+      let c = grid.G.!(pos) in
+      dirs |> List.iter (fun (dir, self, opp) ->
+          let pos' = pos +! dir in
+          let c' = grid.%(pos') in
+          if compatible c self && compatible c' opp then
+            loop pos'
+        ) end
+  in
+  loop pos;
+  Hashtbl.length visited = remaining
 
 let complete_loop g =
+  let anim = animate () in
+  let bt_table = ~%[] in
   let num_cells = ref 0 in
   let marked = G.copy g in
   G.iter (fun pos c ->
       if c != '#' then (incr num_cells;
                         marked.G.!(pos) <- ' ')) g;
+  let mark pos = marked.G.!(pos) <- 'X' in
+  let unmark pos = marked.G.!(pos) <- ' ' in
+  let is_marked pos = marked.G.!(pos) = 'X' in
   let open Grid in
-  let min_steps = ref max_int in
   let rec loop g n pos dir =
-    if n < !min_steps then (min_steps := n; Format.printf "%d\n%!" n);
     if n = 0 then raise (Found g);
-    if marked.G.!(pos) = 'X' then ()
-    else
-      let c = g.%(pos) in
-      let () = marked.G.!(pos) <- 'X' in 
-      let () =
-        if c <> '.' then traverse g n pos c dir false
-        else
-          let u = g.%(pos +! north) in
-          let d = g.%(pos +! south) in
-          let l = g.%(pos +! west) in
-          let r = g.%(pos +! east) in
-          match valid_pos u d l r with
-            [] -> () 
-          | lst ->
-            lst |> List.iter (fun c ->
-                g.G.!(pos) <- c;
-                let added = staturate g in
-                if not (has_cycle_at g !num_cells added) then traverse g n pos c dir true;
-                List.iter (fun pos -> g.G.!(pos) <- '.') added;
-              );
-            g.G.!(pos) <- '.'
+    if not (is_marked pos) then begin
+      let () = if anim then 
+          Ansi.(printf "%a%!%a\n%!" move_cursor (1,1) pp_grid2 (g,marked,bt_table));
       in
-      marked.G.!(pos) <- ' '
-  and traverse g n pos c dir wait =
-    let ndir = 
-      match c with
-        '-' | '|' -> dir
-      | 'F' -> if dir = west then south else east
-      | 'L' -> if dir = west then north else east
-      | '7' -> if dir = east then south else west
-      | 'J' -> if dir = east then north else west
-      | _ -> assert false
-    in
-    let () = if false then (debug marked g n pos dir ndir c wait; Unix.sleepf (if wait then 1.0 else 0.1)) in
+      let c = g.G.!(pos) in
+      if c <> '.' then begin
+        mark pos; traverse g n pos c dir; unmark pos;
+      end else
+        let u = g.%(pos +! north) in
+        let d = g.%(pos +! south) in
+        let l = g.%(pos +! west) in
+        let r = g.%(pos +! east) in
+        valid_pos u d l r |> List.iter (fun c ->
+            g.G.!(pos) <- c;
+            let added = staturate g in
+            if anim then bt_table.%{pos} <- ();
+            if reachable_from n g marked pos then begin 
+              mark pos; traverse g n pos c dir; unmark pos
+            end;
+            if anim then Hashtbl.remove bt_table pos;
+            List.iter (fun pos -> g.G.!(pos) <- '.') added;
+            g.G.!(pos) <- '.');
+    end
+  and traverse g n pos c dir =
+    let ndir = next_dir c dir in
     let npos = pos +! ndir in
-    loop g (n-1) npos ndir
+    loop g (n-1) npos ndir;
   in
   try
     ignore (staturate g);
@@ -250,5 +208,4 @@ let complete_loop g =
 let solve_part2 () =
   let g = read_input () in
   let n = complete_loop g in
-  let () = Format.printf "%a\n%!" pp_grid g in
   Solution.result "%d" n
