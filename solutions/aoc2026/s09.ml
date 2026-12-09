@@ -8,6 +8,17 @@ let read_input () = G.read ()
 let pp_grid fmt =
   G.iter_lines Format.(fprintf fmt "%a\n" pp_print_bytes)
 
+let pp_grid2 fmt (grid, marked) =
+  for i = 0 to G.height grid - 1 do
+    for j = 0 to G.width grid - 1 do
+      let c = grid.G.!(j,i) in
+      let m = marked.G.!(j,i) in 
+      if m = 'X' then Ansi.(printf "%a%c%a" bg cyan c clear color)
+      else Ansi.printf "%c" c
+    done;
+    Ansi.printf "\n%!";
+  done
+
 (* encoding : up left down right *)
 let up = 0b1000
 let left = 0b0100
@@ -71,28 +82,30 @@ let (.%()) g p = if G.inside g p then g.G.!(p) else '#'
 let fill g =
   let open Grid in
   let changed = ref 0 in
-  [compatible]
-  |> List.iter (fun pred ->
-      g |> G.iter (fun pos c ->
-          if c = '.' then begin
-            let p_up = pos +! north in
-            let c_up = g.%(p_up) in
-            let p_down = pos +! south in
-            let c_down = g.%(p_down) in
-            let p_left = pos +! west in
-            let c_left = g.%(p_left) in
-            let p_right = pos +! east in
-            let c_right = g.%(p_right) in
-            let rem = all |> List.filter (pred c_up c_down c_left c_right)
-            in
-            match rem with
-              [ c' ] -> g.G.!(pos) <- c'; incr changed
-            | _ -> ()
-          end));
-  !changed
+  let added = ref [] in
+  g |> G.iter (fun pos c ->
+      if c = '.' then begin
+        let p_up = pos +! north in
+        let c_up = g.%(p_up) in
+        let p_down = pos +! south in
+        let c_down = g.%(p_down) in
+        let p_left = pos +! west in
+        let c_left = g.%(p_left) in
+        let p_right = pos +! east in
+        let c_right = g.%(p_right) in
+        let rem = valid_pos c_up c_down c_left c_right in
+        match rem with
+          [ c' ] -> g.G.!(pos) <- c';added := pos :: !added; incr changed
+        | _ -> ()
+      end);
+  !changed, !added
 
 let staturate g =
-  while fill g <> 0 do () done
+  let added = ref [] in
+  while let c, a = fill g in 
+    added := a @ !added;
+    c <> 0 do () done;
+  !added
 
 let tile_score = function 
     '|' -> 2 
@@ -113,7 +126,7 @@ let score g =
 
 let solve_part1 () =
   let g = read_input () in
-  let () = staturate g in
+  let _ : _ list = staturate g in
   Format.printf "%a\n%!" pp_grid g;
   let n = score g in 
   Solution.result "%d" n
@@ -121,24 +134,78 @@ let solve_part1 () =
 let fail (x, y) = failwith (Format.sprintf "UNEXPECTED DIR: %d,%d" x y)
 
 
-let debug grid n (row, col) (i,j) (k,l) c =
+let debug marked grid n (row, col) (i,j) (k,l) c bt =
   let open Ansi in
-  printf "%a%!%a%!" clear screen move_cursor (0,0);
+  printf "%a%a%!%a%!" hide_cursor () clear screen move_cursor (0,0);
   printf "STEP: %d, pos: %d, %d, dir:(%d,%d) to (%d, %d), %c\n%!"
     n row col i j k l c;
-  printf "%a\n%!" pp_grid grid;
-  printf "%a%a%!%a%c%a" move_cursor (col+2,row+1) fg red bg white c clear color
+  printf "%a\n%!" pp_grid2 (grid,marked);
+  printf "%a%!" move_cursor (col+2,row+1);
+  printf "%a%a%c%a%!" fg (if bt then red else black) bg white c clear color
 let stop = (0,0)
+
+let has_cycle_at g n l =
+  let marked = ~%[] in
+  let safe = ~%[] in
+  let open Grid in
+  let rec loop pos n dir =
+    if n = 0 then false else
+    if safe %? pos then false
+    else if marked %? pos then true
+    else begin
+      let c = g.G.!(pos) in
+      if c = '.' then false
+      else
+        let () = marked.%{pos} <- () in
+        let ndir = if c = '-' || c = '|' then dir
+          else if c = 'F' then (if dir = west then south
+                                else if dir = north then east else stop)
+          else if c = 'L' then (if dir = west then north
+                                else if dir = south then east else stop)
+          else if c = '7' then (if dir = east then south
+                                else if dir = north then west else stop)
+          else if c = 'J' then (if dir = east then north
+                                else if dir = south then west else stop)
+          else assert false
+        in
+        if ndir = stop then false else
+          let npos = pos +! ndir in
+          loop npos (n-1) ndir
+    end
+  in
+  let start pos dir = 
+    if loop pos n dir then raise Exit;
+    Hashtbl.iter (fun p () -> Hashtbl.replace safe p ()) marked;
+    Hashtbl.clear marked;
+  in
+  try 
+    Ansi.(printf "%a\n%!" move_cursor (16, 1));
+    l |> List.iter (fun pos  ->
+        if safe %? pos then () else
+          match g.G.!(pos) with
+            '-' -> start pos west
+          | '|' -> start pos north
+          | 'F' -> start pos north
+          | 'L' -> start pos south
+          | 'J' -> start pos south
+          | '7' -> start pos north
+          | _ -> ());
+    false
+  with Exit -> true
+
+
 let complete_loop g =
+  let retries = ref 0 in
   let num_cells = ref 0 in
   let marked = G.copy g in
   G.iter (fun pos c ->
-      if c != '#' then incr num_cells;
-      marked.G.!(pos) <- ' ') g;
+      if c != '#' then (incr num_cells;
+                        marked.G.!(pos) <- ' ')) g;
   let open Grid in
-  let orig = G.copy g in
   let exception Found of G.t in
   let rec loop g n pos dir =
+    if n < 2500 then Format.printf "%d\n%!" n;
+    incr retries;
     if n = 0 then raise (Found g);
     let c = g.%(pos) in
     if c = '#' then ()
@@ -152,14 +219,16 @@ let complete_loop g =
           let d = g.%(pos +! south) in
           let l = g.%(pos +! west) in
           let r = g.%(pos +! east) in
-          let lst = (valid_pos u d l r) in 
-          lst |> List.iter (fun c ->
-              g.G.!(pos) <- c;
-              let g' = G.copy g in
-              staturate g';
-              traverse g' n pos c dir true;
-            );
-          g.G.!(pos) <- '.'
+          match valid_pos u d l r with
+            [] -> () 
+          | lst ->
+            lst |> List.iter (fun c ->
+                g.G.!(pos) <- c;
+                let added = staturate g in
+                if not (has_cycle_at g !num_cells added) then traverse  g n pos c dir true;
+                List.iter (fun pos -> g.G.!(pos) <- '.') added;
+              );
+            g.G.!(pos) <- '.'
       in
       marked.G.!(pos) <- ' '
   and traverse g n pos c dir wait =
@@ -175,15 +244,17 @@ let complete_loop g =
       else assert false
     in
     if ndir = stop then () else
-      let () = if false then (debug g n pos dir ndir c; Unix.sleepf (if wait then 3.0 else 1.0)) in
+      let () = if false then (debug marked g n pos dir ndir c wait; Unix.sleepf (if wait then 1.0 else 0.1)) in
       let npos = pos +! ndir in
       loop g (n-1) npos ndir
   in
   try
-    staturate g;
-    loop g !num_cells (0,0) north; (* upper left has to be F after saturate *)
+    ignore (staturate g);
+    loop g !num_cells (0,0) west; (* upper left has to be F after saturate *)
     failwith "No solution found"
-  with Found g -> score g
+  with Found g -> 
+    Format.printf "RETRIES:%d\n%!" !retries;
+    score g
 
 let solve_part2 () =
   let g = read_input () in
