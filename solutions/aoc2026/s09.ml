@@ -144,12 +144,13 @@ let debug marked grid n (row, col) (i,j) (k,l) c bt =
   printf "%a%a%c%a%!" fg (if bt then red else black) bg white c clear color
 let stop = (0,0)
 
+exception Found of G.t
 let has_cycle_at g n l =
   let marked = ~%[] in
   let safe = ~%[] in
   let open Grid in
   let rec loop pos n dir =
-    if n = 0 then false else
+    if n = 0 then raise (Found g) else
     if safe %? pos then false
     else if marked %? pos then true
     else begin
@@ -179,7 +180,6 @@ let has_cycle_at g n l =
     Hashtbl.clear marked;
   in
   try 
-    Ansi.(printf "%a\n%!" move_cursor (16, 1));
     l |> List.iter (fun pos  ->
         if safe %? pos then () else
           match g.G.!(pos) with
@@ -202,7 +202,6 @@ let complete_loop g =
       if c != '#' then (incr num_cells;
                         marked.G.!(pos) <- ' ')) g;
   let open Grid in
-  let exception Found of G.t in
   let rec loop g n pos dir =
     if n < 2500 then Format.printf "%d\n%!" n;
     incr retries;
