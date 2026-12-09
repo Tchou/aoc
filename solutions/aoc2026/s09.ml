@@ -79,10 +79,9 @@ let valid_pos u d l r =
 let (.%()) g p = if G.inside g p then g.G.!(p) else '#'
 
 
-let fill g =
+let fill g added =
   let open Grid in
   let changed = ref 0 in
-  let added = ref [] in
   g |> G.iter (fun pos c ->
       if c = '.' then begin
         let p_up = pos +! north in
@@ -102,8 +101,7 @@ let fill g =
 
 let staturate g =
   let added = ref [] in
-  while let c, a = fill g in 
-    added := a @ !added;
+  while let c, a = fill g added in 
     c <> 0 do () done;
   !added
 
@@ -195,16 +193,15 @@ let has_cycle_at g n l =
 
 
 let complete_loop g =
-  let retries = ref 0 in
   let num_cells = ref 0 in
   let marked = G.copy g in
   G.iter (fun pos c ->
       if c != '#' then (incr num_cells;
                         marked.G.!(pos) <- ' ')) g;
   let open Grid in
+  let min_steps = ref max_int in
   let rec loop g n pos dir =
-    if n < 2500 then Format.printf "%d\n%!" n;
-    incr retries;
+    if n < !min_steps then (min_steps := n; Format.printf "%d\n%!" n);
     if n = 0 then raise (Found g);
     let c = g.%(pos) in
     if c = '#' then ()
@@ -249,10 +246,9 @@ let complete_loop g =
   in
   try
     ignore (staturate g);
-    loop g !num_cells (0,0) west; (* upper left has to be F after saturate *)
+    loop g !num_cells (0,0) north; (* upper left has to be F after saturate *)
     failwith "No solution found"
   with Found g -> 
-    Format.printf "RETRIES:%d\n%!" !retries;
     score g
 
 let solve_part2 () =
