@@ -133,7 +133,7 @@ let solve tab =
       |]
     |]
   in
-  let () = GJ.gauss_jordan ~ncoef:6 matrix in
+  let () = GJ.solve matrix in
   (* solution are the last column of first 3 rows: *)
   let last row = row.(Array.length row - 1) in
   let s1 = last matrix.(0) in

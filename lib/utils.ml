@@ -233,10 +233,13 @@ struct
   let choose_pivot a b =
     E.is_zero b && not (E.is_zero a)
 
-  let gauss_jordan ~ncoef matrix  =
+  let solve ?(nrhs=1) matrix  =  
     let rows = Array.length matrix in
+    if nrhs <= 0 || rows = 0 then invalid_arg "solve";
+    let cols = Array.length matrix.(0) in 
+    if cols = 0 then invalid_arg "solve";
     let r = ref 0 in
-    for c = 0 to ncoef - 1 do
+    for c = 0 to  cols - nrhs - 1 do
       if !r < rows then begin
         let p = ref !r in
         for i = !r + 1 to rows - 1 do

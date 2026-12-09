@@ -40,7 +40,7 @@ let tri n = if n land 1 = 0
 
 (* largest n with tri n <= k, for k >= 0 *)
 let tri_root k =
-  let n = int_of_float ((sqrt (8. *. float k +. 1.) -. 1.) /. 2.) in
+  let n = int_of_float ((sqrt (2. *. float k +. 0.25) -. 0.5) ) in
   if tri n > k then n - 1
   else if tri (n + 1) <= k then n + 1
   else n

@@ -189,10 +189,10 @@ module GaussJordanGen(E : sig
     val is_zero : t -> bool
     val inv : t -> t end
                      ) : sig 
-  val gauss_jordan : ncoef:int -> E.t array array -> unit
+  val solve : ?nrhs:int -> E.t array array -> unit
 end
 module GaussJordan(E : Field) : sig 
-  val gauss_jordan : ncoef:int -> E.t array array -> unit
+  val solve : ?nrhs:int -> E.t array array -> unit
 end
 
 

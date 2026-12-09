@@ -88,7 +88,7 @@ let solve_for_var matrix by_name v =
   let v_idx = by_name.%{v} in
   let x_idx = ncoef  in
   let y_idx = ncoef + 1 in
-  GJ.gauss_jordan ~ncoef matrix |> ignore;
+  GJ.solve ~nrhs:2 matrix |> ignore;
   let row =
     Array.find_opt (fun row ->
         try
