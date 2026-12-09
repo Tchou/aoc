@@ -203,10 +203,9 @@ let complete_loop g =
   let rec loop g n pos dir =
     if n < !min_steps then (min_steps := n; Format.printf "%d\n%!" n);
     if n = 0 then raise (Found g);
-    let c = g.%(pos) in
-    if c = '#' then ()
-    else if marked.G.!(pos) = 'X' then ()
+    if marked.G.!(pos) = 'X' then ()
     else
+      let c = g.%(pos) in
       let () = marked.G.!(pos) <- 'X' in 
       let () =
         if c <> '.' then traverse g n pos c dir false
@@ -221,28 +220,25 @@ let complete_loop g =
             lst |> List.iter (fun c ->
                 g.G.!(pos) <- c;
                 let added = staturate g in
-                if not (has_cycle_at g !num_cells added) then traverse  g n pos c dir true;
+                if not (has_cycle_at g !num_cells added) then traverse g n pos c dir true;
                 List.iter (fun pos -> g.G.!(pos) <- '.') added;
               );
             g.G.!(pos) <- '.'
       in
       marked.G.!(pos) <- ' '
   and traverse g n pos c dir wait =
-    let ndir = if c = '-' || c = '|' then dir
-      else if c = 'F' then (if dir = west then south
-                            else if dir = north then east else stop)
-      else if c = 'L' then (if dir = west then north
-                            else if dir = south then east else stop)
-      else if c = '7' then (if dir = east then south
-                            else if dir = north then west else stop)
-      else if c = 'J' then (if dir = east then north
-                            else if dir = south then west else stop)
-      else assert false
+    let ndir = 
+      match c with
+        '-' | '|' -> dir
+      | 'F' -> if dir = west then south else east
+      | 'L' -> if dir = west then north else east
+      | '7' -> if dir = east then south else west
+      | 'J' -> if dir = east then north else west
+      | _ -> assert false
     in
-    if ndir = stop then () else
-      let () = if false then (debug marked g n pos dir ndir c wait; Unix.sleepf (if wait then 1.0 else 0.1)) in
-      let npos = pos +! ndir in
-      loop g (n-1) npos ndir
+    let () = if false then (debug marked g n pos dir ndir c wait; Unix.sleepf (if wait then 1.0 else 0.1)) in
+    let npos = pos +! ndir in
+    loop g (n-1) npos ndir
   in
   try
     ignore (staturate g);
