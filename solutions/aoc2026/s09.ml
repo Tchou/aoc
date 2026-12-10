@@ -67,7 +67,7 @@ let fill g added =
         | _ -> ());
   !count
 
-let staturate g =
+let saturate g =
   let added = ref [] in
   while  fill g added <> 0 do () done;
   !added
@@ -91,7 +91,7 @@ let score g =
 
 let solve_part1 () =
   let g = read_input () in
-  let _ : _ list = staturate g in
+  let _ : _ list = saturate g in
   let n = score g in 
   Solution.result "%d" n
 
@@ -101,10 +101,7 @@ let pp_grid2 fmt (grid, marked, bt_table) =
     for j = 0 to G.width grid - 1 do
       let c = grid.G.!(j,i) in
       let m = marked.G.!(j,i) in
-      let col = if bt_table %? (j,i) then Ansi.red else 
-        if m = 'X' then Ansi.cyan else Ansi.white
-      in
-      let c = match c with 
+      let s = match c with 
           '#' -> "▒▒▒"
         | '.' -> "···"
         | 'L' -> " ┗━"
@@ -115,7 +112,11 @@ let pp_grid2 fmt (grid, marked, bt_table) =
         | '|' -> " ┃ "
         | _ -> assert false
       in
-      Ansi.(printf "%a%s%a" bfg col c clear color)
+      let col = if bt_table %? (j,i) then Ansi.red else 
+        if m = 'X' then Ansi.cyan else 
+        if c = '#' then Ansi.magenta else Ansi.white
+      in
+      Ansi.(printf "%a%s%a" bfg col s clear color)
     done;
     Ansi.printf "\n%!";
   done
@@ -135,20 +136,26 @@ let next_dir c dir =
 let dirs = Grid.[(north, up, down); (south, down, up); (west, left, right); (east, right, left)]
 let compatible c d = c = '.' || (dir c land d <> 0)
 
-let reachable_from remaining grid marked pos =
+let reachable_from remaining grid marked pos dir =
   let open Grid in
   let visited = Hashtbl.create 64 in
-  let rec loop pos =
+  let rec loop pos dir =
     if not (marked.G.!(pos) = 'X' || visited %? pos) then begin
       visited.%{pos} <- ();
       let c = grid.G.!(pos) in
-      dirs |> List.iter (fun (dir, self, opp) ->
-          let pos' = pos +! dir in
-          let c' = grid.%(pos') in
-          if compatible c self && compatible c' opp then
-            loop pos') end
+      if c <> '.' then
+        let ndir = next_dir c dir in
+        let pos' = Grid.(pos +! ndir) in
+        loop pos' ndir 
+      else
+        dirs |> List.iter (fun (dir', self, opp) ->
+            let pos' = pos +! dir' in
+            let c' = grid.%(pos') in
+            if compatible c self && compatible c' opp then
+              loop pos' dir') 
+    end
   in
-  loop pos;
+  loop pos dir;
   Hashtbl.length visited = remaining
 let alt = ref 0
 let complete_loop g =
@@ -182,9 +189,9 @@ let complete_loop g =
         let () = 
           valid_pos u d l r |> List.iter (fun c ->
               g.G.!(pos) <- c;
-              let added = staturate g in
+              let added = saturate g in
               if anim then bt_table.%{pos} <- ();
-              if added == [] || reachable_from n g marked pos then begin
+              if added == [] || reachable_from n g marked pos dir then begin
                 mark pos; traverse g n pos c dir; unmark pos;
               end;
               if anim then Hashtbl.remove bt_table pos;
@@ -197,7 +204,7 @@ let complete_loop g =
     loop g (n-1) npos ndir;
   in
   try
-    g.G.!(0,0) <- 'F';
+    saturate g |> ignore;
     loop g !num_cells (0,0) north; (* upper left has to be F after saturate *)
     failwith "No solution found"
   with Found g -> 
