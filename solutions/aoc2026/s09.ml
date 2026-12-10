@@ -3,7 +3,13 @@ include Solution.Default
 module G = Grid.BytesGrid
 open Syntax
 
-let read_input () = G.read ()
+type g = { grid : G.t; mutable free : Grid.position list  }
+let read_input () = 
+  let grid = G.read () in
+  let g = { grid; free = [] } in
+  G.iter (fun pos c -> if c = '.' then g.free <- pos :: g.free) grid;
+  g
+
 
 let pp_grid fmt =
   G.iter_lines Format.(fprintf fmt "%a\n" pp_print_bytes)
@@ -55,16 +61,19 @@ let (.%()) g p = if G.inside g p then g.G.!(p) else '#'
 let fill g added =
   let open Grid in
   let count = ref 0 in
-  g |> G.iter (fun pos c ->
-      if c = '.' then
-        let u = g.%(pos +! north) in
-        let d = g.%(pos +! south) in
-        let l = g.%(pos +! west) in
-        let r = g.%(pos +! east) in
+  let nfree =
+    g.free |> List.fold_left (fun acc pos ->
+        let u = g.grid.%(pos +! north) in
+        let d = g.grid.%(pos +! south) in
+        let l = g.grid.%(pos +! west) in
+        let r = g.grid.%(pos +! east) in
         let rem = valid_pos u d l r in
         match rem with
-          [ c' ] -> g.G.!(pos) <- c';added := pos :: !added; incr count
-        | _ -> ());
+          [ c' ] -> 
+          g.grid.G.!(pos) <- c';added := pos :: !added;
+          incr count; acc
+        | _ -> pos::acc) []
+  in g.free <- nfree;
   !count
 
 let saturate g =
@@ -92,7 +101,7 @@ let score g =
 let solve_part1 () =
   let g = read_input () in
   let _ : _ list = saturate g in
-  let n = score g in 
+  let n = score g.grid in 
   Solution.result "%d" n
 
 let animate = add_mode "animate"
@@ -136,8 +145,9 @@ let next_dir c dir =
 let dirs = Grid.[(north, up, down); (south, down, up); (west, left, right); (east, right, left)]
 let compatible c d = c = '.' || (dir c land d <> 0)
 
-let reachable_from remaining grid marked pos dir =
+let reachable_from remaining g marked pos dir =
   let open Grid in
+  let grid = g.grid in
   let visited = Hashtbl.create 64 in
   let rec loop pos dir =
     if not (marked.G.!(pos) = 'X' || visited %? pos) then begin
@@ -162,41 +172,41 @@ let complete_loop g =
   let anim = animate () in
   let bt_table = ~%[] in
   let num_cells = ref 0 in
-  let marked = G.copy g in
+  let marked = G.copy g.grid in
   G.iter (fun pos c ->
       if c != '#' then (incr num_cells;
-                        marked.G.!(pos) <- ' ')) g;
+                        marked.G.!(pos) <- ' ')) g.grid;
   let mark pos = marked.G.!(pos) <- 'X' in
   let unmark pos = marked.G.!(pos) <- ' ' in
   let is_marked pos = marked.G.!(pos) = 'X' in
   let open Grid in
   let rec loop g n pos dir =
-    if n = 0 then raise (Found g);
+    if n = 0 then raise (Found g.grid);
     if not (is_marked pos) then begin
       let () = if anim then begin
-          if !alt = 0 then Ansi.(printf "%a%!%a\n%!" move_cursor (1,1) pp_grid2 (g,marked,bt_table));
+          if !alt = 0 then Ansi.(printf "%a%!%a\n%!" move_cursor (1,1) pp_grid2 (g.grid,marked,bt_table));
           alt := (!alt + 1) land 31
         end
       in
-      let c = g.G.!(pos) in
+      let c = g.grid.G.!(pos) in
       if c <> '.' then begin
         mark pos; traverse g n pos c dir; unmark pos;
       end else
-        let u = g.%(pos +! north) in
-        let d = g.%(pos +! south) in
-        let l = g.%(pos +! west) in
-        let r = g.%(pos +! east) in
+        let u = g.grid.%(pos +! north) in
+        let d = g.grid.%(pos +! south) in
+        let l = g.grid.%(pos +! west) in
+        let r = g.grid.%(pos +! east) in
         let () = 
           valid_pos u d l r |> List.iter (fun c ->
-              g.G.!(pos) <- c;
+              g.grid.G.!(pos) <- c;
               let added = saturate g in
               if anim then bt_table.%{pos} <- ();
-              if added == [] || reachable_from n g marked pos dir then begin
+              if reachable_from n g marked pos dir then begin
                 mark pos; traverse g n pos c dir; unmark pos;
               end;
               if anim then Hashtbl.remove bt_table pos;
-              List.iter (fun pos -> g.G.!(pos) <- '.') added);
-        in g.G.!(pos) <- '.'
+              List.iter (fun pos -> g.grid.G.!(pos) <- '.'; g.free <- pos :: g.free) added);
+        in g.grid.G.!(pos) <- '.'
     end
   and traverse g n pos c dir =
     let ndir = next_dir c dir in
