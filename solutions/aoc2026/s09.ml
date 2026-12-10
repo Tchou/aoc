@@ -22,19 +22,21 @@ let dir = function
   | '|' -> 0b1010
   | '-' -> 0b0101
   | '#' -> 0b0000
-  | '.' -> 0b0000
   | _ -> assert false
 
 let ( &~) c d = c <> '.' && (dir c land d) = 0
 let ( &= ) c d = c <> '.' && (dir c land d) <> 0 
 
 let all = [ 'F' ; 'J' ; '7' ; 'L' ; '|' ; '-' ]
-
+(*  .
+    . .
+    .
+*)
 let incompatible u d l r = function
-  | 'F' -> d &~ up || r &~ left || l &= right || u &= down 
-  | 'J' -> u &~ down || l &~ right || r &= left || d &= up
-  | '7' -> d &~ up || l &~ right || u &= down || r &= left
-  | 'L' -> u &~ down || r &~ left || d &= up || l &= right
+  | 'F' -> d &~ up || r &~ left || l &= right || u &= down || (r = '7' && d = 'L')
+  | 'J' -> u &~ down || l &~ right || r &= left || d &= up || (l = 'L' && u = '7')
+  | '7' -> d &~ up || l &~ right || u &= down || r &= left || (l = 'F' && d = 'J')
+  | 'L' -> u &~ down || r &~ left || d &= up || l &= right || (r = 'J' && u = 'F')
   | '|' -> u &~ down || d &~ up || l&= right || r &= left
   | '-' -> l &~ right || r &~ left || u &= down || d &= up
   | _ -> assert false
@@ -52,28 +54,22 @@ let (.%()) g p = if G.inside g p then g.G.!(p) else '#'
 
 let fill g added =
   let open Grid in
-  let changed = ref 0 in
+  let count = ref 0 in
   g |> G.iter (fun pos c ->
-      if c = '.' then begin
-        let p_up = pos +! north in
-        let c_up = g.%(p_up) in
-        let p_down = pos +! south in
-        let c_down = g.%(p_down) in
-        let p_left = pos +! west in
-        let c_left = g.%(p_left) in
-        let p_right = pos +! east in
-        let c_right = g.%(p_right) in
-        let rem = valid_pos c_up c_down c_left c_right in
+      if c = '.' then
+        let u = g.%(pos +! north) in
+        let d = g.%(pos +! south) in
+        let l = g.%(pos +! west) in
+        let r = g.%(pos +! east) in
+        let rem = valid_pos u d l r in
         match rem with
-          [ c' ] -> g.G.!(pos) <- c';added := pos :: !added; incr changed
-        | _ -> ()
-      end);
-  !changed, !added
+          [ c' ] -> g.G.!(pos) <- c';added := pos :: !added; incr count
+        | _ -> ());
+  !count
 
 let staturate g =
   let added = ref [] in
-  while let c, a = fill g added in 
-    c <> 0 do () done;
+  while  fill g added <> 0 do () done;
   !added
 
 let tile_score = function 
@@ -109,14 +105,14 @@ let pp_grid2 fmt (grid, marked, bt_table) =
         if m = 'X' then Ansi.cyan else Ansi.white
       in
       let c = match c with 
-          '#' -> "▒"
-        | '.' -> "·"
-        | 'L' -> "┗"
-        | '7' -> "┓"
-        | 'J' -> "┛"
-        | 'F' -> "┏"
-        | '-' -> "━"
-        | '|' -> "┃"
+          '#' -> "▒▒▒"
+        | '.' -> "···"
+        | 'L' -> " ┗━"
+        | '7' -> "━┓ "
+        | 'J' -> "━┛ "
+        | 'F' -> " ┏━"
+        | '-' -> "━━━"
+        | '|' -> " ┃ "
         | _ -> assert false
       in
       Ansi.(printf "%a%s%a" bfg col c clear color)
@@ -141,7 +137,7 @@ let compatible c d = c = '.' || (dir c land d <> 0)
 
 let reachable_from remaining grid marked pos =
   let open Grid in
-  let visited = ~%[] in
+  let visited = Hashtbl.create 64 in
   let rec loop pos =
     if not (marked.G.!(pos) = 'X' || visited %? pos) then begin
       visited.%{pos} <- ();
@@ -150,12 +146,11 @@ let reachable_from remaining grid marked pos =
           let pos' = pos +! dir in
           let c' = grid.%(pos') in
           if compatible c self && compatible c' opp then
-            loop pos'
-        ) end
+            loop pos') end
   in
   loop pos;
   Hashtbl.length visited = remaining
-
+let alt = ref 0
 let complete_loop g =
   let anim = animate () in
   let bt_table = ~%[] in
@@ -171,8 +166,10 @@ let complete_loop g =
   let rec loop g n pos dir =
     if n = 0 then raise (Found g);
     if not (is_marked pos) then begin
-      let () = if anim then 
-          Ansi.(printf "%a%!%a\n%!" move_cursor (1,1) pp_grid2 (g,marked,bt_table));
+      let () = if anim then begin
+          if !alt = 0 then Ansi.(printf "%a%!%a\n%!" move_cursor (1,1) pp_grid2 (g,marked,bt_table));
+          alt := (!alt + 1) land 31
+        end
       in
       let c = g.G.!(pos) in
       if c <> '.' then begin
@@ -182,16 +179,17 @@ let complete_loop g =
         let d = g.%(pos +! south) in
         let l = g.%(pos +! west) in
         let r = g.%(pos +! east) in
-        valid_pos u d l r |> List.iter (fun c ->
-            g.G.!(pos) <- c;
-            let added = staturate g in
-            if anim then bt_table.%{pos} <- ();
-            if reachable_from n g marked pos then begin 
-              mark pos; traverse g n pos c dir; unmark pos
-            end;
-            if anim then Hashtbl.remove bt_table pos;
-            List.iter (fun pos -> g.G.!(pos) <- '.') added;
-            g.G.!(pos) <- '.');
+        let () = 
+          valid_pos u d l r |> List.iter (fun c ->
+              g.G.!(pos) <- c;
+              let added = staturate g in
+              if anim then bt_table.%{pos} <- ();
+              if added == [] || reachable_from n g marked pos then begin
+                mark pos; traverse g n pos c dir; unmark pos;
+              end;
+              if anim then Hashtbl.remove bt_table pos;
+              List.iter (fun pos -> g.G.!(pos) <- '.') added);
+        in g.G.!(pos) <- '.'
     end
   and traverse g n pos c dir =
     let ndir = next_dir c dir in
@@ -199,10 +197,11 @@ let complete_loop g =
     loop g (n-1) npos ndir;
   in
   try
-    ignore (staturate g);
+    g.G.!(0,0) <- 'F';
     loop g !num_cells (0,0) north; (* upper left has to be F after saturate *)
     failwith "No solution found"
   with Found g -> 
+    if anim then Ansi.(printf "%a%!%a\n%!" move_cursor (1,1) pp_grid2 (g,marked,bt_table));
     score g
 
 let solve_part2 () =
