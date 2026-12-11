@@ -62,7 +62,7 @@ let irev_op op r =
 
 (*
 Operations without tests can easily be reversed. But doing it value at a time
-is too expensive. So we do it with intervals. We only ever get finit intervals as the result
+is too expensive. So we do it with intervals. We only ever get finite intervals as the result
 of an operation. The Interval library handles efficient unions that merge/remove duplicates.
 
 For guarded operations 
@@ -85,12 +85,11 @@ Consider:
 
      *)
 
-
 let rev_eval_instr acc (i, cond) =
   match i, cond with
   | op, None -> irev_op op acc |> Interval.Set.singleton
   | Add x as op, Some cmp ->
-    let (i1, i2) : (Interval.t option * Interval.t option)= match cmp with
+    let i1, i2 = match cmp with
       | Lt d ->
         (({inf = minf; sup = d+x} &% acc) |> Option.map (irev_op op),
          { inf = d; sup = pinf } &% acc)
@@ -124,9 +123,6 @@ let count_eval init instrs =
         loop ri lli + loop others li
   in
   loop Interval.(of_int init |> Set.singleton) instrs
-
-
-
 
 let pr_list fmt l = Format.fprintf fmt "%s" (String.concat ", " (List.map string_of_int l))
 

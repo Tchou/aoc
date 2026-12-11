@@ -183,14 +183,14 @@ let complete_loop g =
     if n = 0 then raise (Found g.grid);
     if not (is_marked pos) then begin
       let c = g.grid.G.!(pos) in
+      let () = if anim then begin
+          if !alt = 0 then Ansi.(printf "%a%!%a\n%!" move_cursor (1,1) pp_grid2 (g.grid,marked,bt_table));
+          alt := (!alt + 1) land 7
+        end
+      in
       if c <> '.' then begin
         mark pos; traverse g n pos c dir; unmark pos;
       end else
-        let () = if anim then begin
-            if !alt = 0 then Ansi.(printf "%a%!%a\n%!" move_cursor (1,1) pp_grid2 (g.grid,marked,bt_table));
-            alt := (!alt + 1) land 7
-          end
-        in
         let u = g.grid.%(pos +! north) in
         let d = g.grid.%(pos +! south) in
         let l = g.grid.%(pos +! west) in
@@ -199,12 +199,12 @@ let complete_loop g =
           valid_pos u d l r |> List.iter (fun c ->
               g.grid.G.!(pos) <- c;
               let added = saturate g in
-                if anim then bt_table.%{pos} <- ();
-                if reachable_from n g marked pos dir then begin
-                  mark pos; traverse g n pos c dir; unmark pos;
-                end;
-                if anim then Hashtbl.remove bt_table pos;
-                List.iter (fun pos -> g.grid.G.!(pos) <- '.'; g.free <- pos :: g.free) added);
+              if anim then bt_table.%{pos} <- ();
+              if reachable_from n g marked pos dir then begin
+                mark pos; traverse g n pos c dir; unmark pos;
+              end;
+              if anim then Hashtbl.remove bt_table pos;
+              List.iter (fun pos -> g.grid.G.!(pos) <- '.'; g.free <- pos :: g.free) added);
         in g.grid.G.!(pos) <- '.'
     end
   and traverse g n pos c dir =
