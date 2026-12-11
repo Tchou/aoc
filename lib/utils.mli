@@ -2,7 +2,7 @@ val int_of_bool : bool -> int
 (** [int_of_bool b] is [1] if [b] is [true] and [0] if [b] is [false]*)
 
 val fail : ('a, Format.formatter, unit, 'b) format4 -> 'a
-module List : 
+module List :
 sig
   include module type of List
   val insert_sorted : ?topk:int -> ('a -> 'a -> int) -> 'a -> 'a list -> 'a list
@@ -76,7 +76,7 @@ sig
   (** [let*| () = o in e] is [o] if [o <> None] and [e] otherwise *)
 
   val ( let*&) : 'a option -> ('a -> 'b option) -> 'b option
-  (** [let*& x = e1 in e2] is [Option.bind e1 (fun x -> e2)], that  
+  (** [let*& x = e1 in e2] is [Option.bind e1 (fun x -> e2)], that
       is [None] if [e1] is [None] and [e2] if [e1] is [Some x]. *)
 
   val ( let*%) : 'a option -> (unit -> 'a) -> 'a
@@ -88,10 +88,10 @@ sig
 
   val ( and@ ) : 'a Iter.t -> 'b Iter.t -> ('a * 'b) Iter.t
   (** [and@] is [Iter.product]. Therefore:
-      {[ 
+      {[
         let@ x = e1
         and@ y = e2 in
-        e3 
+        e3
       ]} is [Iter.product e1 e2 |> Iter.iter (fun (x, y) -> e3)]*)
 end
 
@@ -103,7 +103,7 @@ module Cmp :
 sig
   val fst : ?rev:bool -> 'a * 'b -> 'a * 'b -> int
   (* [fst x y] compares the first component of [x] and [y] and
-     ignores the second. 
+     ignores the second.
      If [rev] is [true] (default [false]), reverse the comparison.
   *)
   val snd : ?rev:bool -> 'a * 'b -> 'a * 'b -> int
@@ -183,15 +183,15 @@ module type Field = sig
   val div : t -> t -> t
   val neg : t -> t
   val compare : t -> t -> int
-end 
+end
 module GaussJordanGen(E : sig
     include Field
     val is_zero : t -> bool
     val inv : t -> t end
-                     ) : sig 
+                     ) : sig
   val solve : ?nrhs:int -> E.t array array -> unit
 end
-module GaussJordan(E : Field) : sig 
+module GaussJordan(E : Field) : sig
   val solve : ?nrhs:int -> E.t array array -> unit
 end
 
@@ -271,6 +271,7 @@ end
 
 module Interval : sig
   type t = { inf : int; sup : int }
+  (** The interval (inf, sup(  *)
 
   val pp : Format.formatter -> t -> unit
 
@@ -285,7 +286,7 @@ module Interval : sig
   val cap : t -> t -> t option
   val cup : t -> t -> t list
   val diff : t -> t -> t list
-  val mem : int -> t -> bool 
+  val mem : int -> t -> bool
   module Set : sig
     type elt = t
     type t = private elt list
