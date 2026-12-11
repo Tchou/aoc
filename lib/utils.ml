@@ -2,7 +2,7 @@ let int_of_bool = function false -> 0 | true -> 1
 
 let fail msg = Format.kasprintf failwith msg
 module List =
-struct 
+struct
   include Stdlib.List
   let[@tail_mod_cons] rec insert_sorted cmp a l =
     match l with
@@ -18,7 +18,7 @@ end
 module String =
 struct
   include Stdlib.String
-  let mem c s = 
+  let mem c s =
     String.index_opt s c |> Option.is_some
 
   let join s a = String.concat s (Array.to_list a)
@@ -112,7 +112,7 @@ struct
     | None -> y ()
 
   let (let@) it f = Iter.iter f it
-  let (and@) = Iter.product 
+  let (and@) = Iter.product
 end
 
 module type Num = sig
@@ -233,10 +233,10 @@ struct
   let choose_pivot a b =
     E.is_zero b && not (E.is_zero a)
 
-  let solve ?(nrhs=1) matrix  =  
+  let solve ?(nrhs=1) matrix  =
     let rows = Array.length matrix in
     if nrhs <= 0 || rows = 0 then invalid_arg "solve";
-    let cols = Array.length matrix.(0) in 
+    let cols = Array.length matrix.(0) in
     if cols = 0 then invalid_arg "solve";
     let r = ref 0 in
     for c = 0 to  cols - nrhs - 1 do
@@ -256,7 +256,7 @@ struct
       end
     done
 end
-module GaussJordan(E: Field) = GaussJordanGen(struct 
+module GaussJordan(E: Field) = GaussJordanGen(struct
     include E
     let is_zero n = E.compare n zero = 0
     let inv n = div one n
@@ -307,7 +307,7 @@ struct
       else lex ll x y
 
   let lex ?(rev=false) l x y =
-    if rev then lex l y x else lex l x y 
+    if rev then lex l y x else lex l x y
 end
 
 module type GRAPH = sig
@@ -608,6 +608,8 @@ struct
         [] -> false
       | i :: ll -> n >= i.inf && (n < i.sup || mem n ll)
     let of_list = List.fold_left (fun acc i -> add i acc) []
+    let extract
+     = function [] -> None | e :: l -> Some (e, l)
   end
 end
 

@@ -296,6 +296,7 @@ module Interval : sig
     val add : elt -> t -> t
     val cup : t -> t -> t
     val mem : int -> t -> bool
+    val extract : t -> (elt * t) option
   end
 
 end
