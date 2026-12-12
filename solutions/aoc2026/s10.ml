@@ -5,7 +5,7 @@ module G = Grid.BytesGrid
 module type AGRAPH = sig
   include GRAPH
   type color
-  val animate : t -> v list -> color -> unit
+  val animate : t -> v list -> color -> float -> unit
 end
 
 let pp_grid fmt g =
@@ -63,7 +63,7 @@ struct
 	if c <> '#' then f (p, 1))
       g v
 
-  let animate g p col =
+  let animate g p col delay =
     render_grid g;
     let rec loop p =
       match p with
@@ -127,7 +127,7 @@ struct
     done;
     List.rev !res
 
-  let animate g p col =
+  let animate g p col delay =
     render_grid g;
     let rec loop p =
       match p with
@@ -148,11 +148,11 @@ let animate = add_mode "animate"
 
 let path_to_shelters (type t) (type v) (type c) (module H : Hashtbl.S with type key = v)
     (module G : AGRAPH with type t = t and type v = v and type color = c)
-    h g robots stop color =
+    h g robots stop color delay =
   let module Alg = GraphAlgo(G) in
   let p_orig = Alg.astar (module H) ~h g robots stop in
   let p = List.tl p_orig |> List.rev in
-  if animate () then (G.animate g p_orig color; Ansi.printf "\n\n%!");
+  if animate () then (G.animate g p_orig color delay; Ansi.printf "\n\n%!");
   (List.hd p, List.length p)
 
 
@@ -197,10 +197,10 @@ let region_score1 (g, robots, shelters) =
   let h v = Iter.(it |> map (mdist v) |> min_) in
   List.fold_left (fun (n,_acc) r ->
       let s, d = path_to_shelters (module H) (module Region) h g r
-	  (fun v -> List.exists (V.equal v) _acc) (col r)
+	  (fun v -> List.exists (V.equal v) _acc) (col r) 1.0
       in
       n+d, List.filter ((<>) s) _acc
-    ) (0, shelters) robots
+    ) (0, shelters) (List.rev robots)
   |> fst
 
 let to_bytes vl =
@@ -248,7 +248,7 @@ let region_score2 (g, robots, shelters) =
     !mx
   in
   path_to_shelters (module MultiHash) (module MultiRegion) h g
-    brobots (MultiV.equal bshelters) colors |> snd
+    brobots (MultiV.equal bshelters) colors 1.0 |> snd
 
 let solve region_score l =
   Iter.(l |> list |> map region_score |> prod (int))

@@ -228,7 +228,6 @@ module GraphAlgo (Graph : GRAPH) : sig
   val dijkstra : ?h:(Graph.v -> int) ->
     ?post:(Graph.v -> unit) -> ?first:bool -> ?all_path:bool -> Graph.t ->
     Graph.v -> Graph.v list -> (Graph.v, int * Graph.v list list) Hashtbl.t
-
   (** [dijsktra g src is_target] computes the shortest path
       from [src] to all other vertices for which [is_target] returns true.
       The result is given
@@ -242,6 +241,8 @@ module GraphAlgo (Graph : GRAPH) : sig
       If [all_path] is true, (default to false) the algorithm tracks all the
       equivalently good path to each exit (otherwise, [path_list] is a singleton)
   *)
+
+  val astar_full : (module Hashtbl.S with type key = Graph.v) -> h:(Graph.v -> int) -> Graph.t -> Graph.v -> (Graph.v -> bool) -> int * Graph.v list
 
   val astar : (module Hashtbl.S with type key = Graph.v) -> h:(Graph.v -> int) -> Graph.t -> Graph.v -> (Graph.v -> bool) -> Graph.v list
   (**

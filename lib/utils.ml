@@ -502,16 +502,28 @@ module GraphAlgo (Graph : GRAPH) = struct
     loop (Hashtbl.length finish_map)
 
 
-  let astar (module H:Hashtbl.S with type key = Graph.v) ~h g start is_target =
+  let astar_full (module H:Hashtbl.S with type key = Graph.v) ~h g start is_target =
     let (%?) = H.mem in
     let (.%{}) = H.find in
     let (.%{}<-) = H.replace in
+    let real_dist = H.create 16 in
+    let store_dist u v new_d =
+      let m = try H.find real_dist u with Not_found -> H.create 16 in 
+      let d = try H.find m v with not_found -> max_int in 
+      H.replace m v (min d new_d);
+      H.replace real_dist u m
+    in
     let build_path prev u =
       let rec loop v acc =
         if not (prev %? v) then v::acc else
           loop (prev.%{v}) (v::acc)
       in
       loop u []
+    in
+    let rec mk_dist p acc = 
+      match p with [] | [_] -> acc
+                 | v1 :: ((v2 :: _ ) as pp ) ->
+                   mk_dist pp (acc + real_dist.%{v1}.%{v2})
     in
     let prev = H.create 16 in
     let dist = H.create 16 in
@@ -530,9 +542,10 @@ module GraphAlgo (Graph : GRAPH) = struct
       if Pq.is_empty queue then raise Not_found
       else
         let _, u = Pq.remove_min queue in
-        if is_target u then build_path prev u else begin
+        if is_target u then let p = build_path prev u in mk_dist p 0, p else begin
           let udist = get_dist u in
           Graph.iter_succ g u (fun (v, d) ->
+              let () = store_dist u v d in
               let v_dist = get_dist v in
               let alt = add_dist udist d in
               if alt < v_dist then begin
@@ -545,6 +558,7 @@ module GraphAlgo (Graph : GRAPH) = struct
     in
     loop ()
 
+  let astar m ~h g start is_target = astar_full m ~h g start is_target |> snd
 
 
 end
@@ -609,7 +623,7 @@ struct
       | i :: ll -> n >= i.inf && (n < i.sup || mem n ll)
     let of_list = List.fold_left (fun acc i -> add i acc) []
     let extract
-     = function [] -> None | e :: l -> Some (e, l)
+      = function [] -> None | e :: l -> Some (e, l)
   end
 end
 

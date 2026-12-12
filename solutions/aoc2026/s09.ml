@@ -104,27 +104,31 @@ let solve_part1 () =
   Solution.result "%d" n
 
 let animate = add_mode "animate"
-let pp_grid2 fmt (grid, marked, bt_table) =
-  for i = 0 to G.height grid - 1 do
-    for j = 0 to G.width grid - 1 do
-      let c = grid.G.!(j,i) in
-      let m = marked.G.!(j,i) in
-      let s = match c with 
-          '#' -> "▒▒▒"
-        | '.' -> "···"
-        | 'L' -> " ┗━"
-        | '7' -> "━┓ "
-        | 'J' -> "━┛ "
-        | 'F' -> " ┏━"
-        | '-' -> "━━━"
-        | '|' -> " ┃ "
-        | _ -> assert false
-      in
-      let col = if bt_table %? (j,i) then Ansi.red else 
-        if m = 'X' then Ansi.cyan else 
-        if c = '#' then Ansi.magenta else Ansi.white
-      in
-      Ansi.(printf "%a%s%a" bfg col s clear color)
+let pp_cell fmt (grid, marked, bt_table) (i,j) move =
+  if move then Ansi.(printf "%a%!" move_cursor (j+1, 1 + i*3));
+  let c = grid.G.!(i,j) in
+  let m = marked.G.!(i,j) in
+  let s = match c with 
+      '#' -> "▒▒▒"
+    | '.' -> "···"
+    | 'L' -> " ┗━"
+    | '7' -> "━┓ "
+    | 'J' -> "━┛ "
+    | 'F' -> " ┏━"
+    | '-' -> "━━━"
+    | '|' -> " ┃ "
+    | _ -> assert false
+  in
+  let col = if bt_table %? (i,j) then Ansi.red else 
+    if m = 'X' then Ansi.cyan else 
+    if c = '#' then Ansi.magenta else Ansi.white
+  in
+  Ansi.(printf "%a%s%a%!" bfg col s clear color)
+
+let pp_grid2 fmt ((grid,_,_) as g) =
+  for j = 0 to G.height grid - 1 do
+    for i = 0 to G.width grid - 1 do
+      pp_cell fmt g (i,j) false;
     done;
     Ansi.printf "\n%!";
   done
@@ -144,28 +148,39 @@ let next_dir c dir =
 let dirs = Grid.[(north, up, down); (south, down, up); (west, left, right); (east, right, left)]
 let compatible c d = c = '.' || (dir c land d <> 0)
 
-let reachable_from remaining g marked pos dir =
+let reachable_from remaining g marked pos dir lpos =
   let open Grid in
   let grid = g.grid in
   let visited = Hashtbl.create 64 in
+  let targets = ~%[] in
   let rec loop pos dir =
     if not (marked.G.!(pos) = 'X' || visited %? pos) then begin
-      visited.%{pos} <- ();
-      let c = grid.G.!(pos) in
-      if c <> '.' then
-        let ndir = next_dir c dir in
-        let pos' = Grid.(pos +! ndir) in
-        loop pos' ndir 
+      Hashtbl.remove targets pos;
+      if Hashtbl.length targets = 0 then () 
       else
-        dirs |> List.iter (fun (dir', self, opp) ->
-            let pos' = pos +! dir' in
-            let c' = grid.%(pos') in
-            if compatible c self && compatible c' opp then
-              loop pos' dir') 
+        let () = visited.%{pos} <- () in
+        let c = grid.G.!(pos) in
+        if c <> '.' then
+          let ndir = next_dir c dir in
+          let pos' = Grid.(pos +! ndir) in
+          loop pos' ndir 
+        else
+          dirs |> List.iter (fun (dir', self, opp) ->
+              let pos' = pos +! dir' in
+              let c' = grid.%(pos') in
+              if compatible c self && compatible c' opp then
+                loop pos' dir') 
     end
   in
+  (pos::lpos) |> List.iter (fun p ->
+      G.iter4 (fun p' c _ -> 
+          if c <> 'X' && grid.G.!(p') <> '#' then targets.%{p'} <- ();
+        ) marked p;
+      if marked.G.!(p) <> 'X' && grid.G.!(p) <> '#' then targets.%{p} <- ();
+    );
   loop pos dir;
-  Hashtbl.length visited = remaining
+  Hashtbl.length targets = 0
+
 let alt = ref 0
 let complete_loop g =
   let anim = animate () in
@@ -183,29 +198,41 @@ let complete_loop g =
     if n = 0 then raise (Found g.grid);
     if not (is_marked pos) then begin
       let c = g.grid.G.!(pos) in
-      let () = if anim then begin
-          if !alt = 0 then Ansi.(printf "%a%!%a\n%!" move_cursor (1,1) pp_grid2 (g.grid,marked,bt_table));
-          alt := (!alt + 1) land 7
-        end
-      in
+      if anim then 
+        pp_cell Format.std_formatter (g.grid, marked, bt_table) pos true;
       if c <> '.' then begin
-        mark pos; traverse g n pos c dir; unmark pos;
+        mark pos; 
+        if anim then 
+          pp_cell Format.std_formatter (g.grid, marked, bt_table) pos true;
+        traverse g n pos c dir; unmark pos;
+
       end else
         let u = g.grid.%(pos +! north) in
         let d = g.grid.%(pos +! south) in
         let l = g.grid.%(pos +! west) in
         let r = g.grid.%(pos +! east) in
-        let () = 
-          valid_pos u d l r |> List.iter (fun c ->
+        let dirs = valid_pos u d l r in
+        match dirs with
+          [] -> ()
+        | _ -> if anim then bt_table.%{pos} <- ();
+          dirs |> List.iter (fun c ->
               g.grid.G.!(pos) <- c;
               let added = saturate g in
-              if anim then bt_table.%{pos} <- ();
-              if reachable_from n g marked pos dir then begin
-                mark pos; traverse g n pos c dir; unmark pos;
+              if reachable_from n g marked pos dir added then begin
+                mark pos; 
+                if anim then 
+                  pp_cell Format.std_formatter (g.grid, marked, bt_table) pos true;
+                traverse g n pos c dir; unmark pos;
               end;
-              if anim then Hashtbl.remove bt_table pos;
               List.iter (fun pos -> g.grid.G.!(pos) <- '.'; g.free <- pos :: g.free) added);
-        in g.grid.G.!(pos) <- '.'
+          g.grid.G.!(pos) <- '.';
+          if anim then begin 
+            Hashtbl.remove bt_table pos;
+            if anim then begin
+              if !alt = 0 then Ansi.(printf "%a%!%a\n%!" move_cursor (1,1) pp_grid2 (g.grid,marked,bt_table));
+              alt := (!alt + 1) land 3;
+            end
+          end
     end
   and traverse g n pos c dir =
     let ndir = next_dir c dir in
@@ -213,7 +240,11 @@ let complete_loop g =
     loop g (n-1) npos ndir;
   in
   try
+    if anim then (Ansi.(printf "%a%!%a\n%!" move_cursor (1,1) pp_grid2 (g.grid,marked,bt_table));
+                  Unix.sleepf 5.0);
     saturate g |> ignore;
+    if anim then (Ansi.(printf "%a%!%a\n%!" move_cursor (1,1) pp_grid2 (g.grid,marked,bt_table));
+                  Unix.sleepf 5.0);
     loop g !num_cells (0,0) north; (* upper left has to be F after saturate *)
     failwith "No solution found"
   with Found g -> 
