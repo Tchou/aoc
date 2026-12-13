@@ -84,7 +84,7 @@ struct
   type t = int
   let equal = Int.equal
   let hash = Int.hash
-  let pack (x, y) c depth edge room_id =
+  let[@inline always] pack (x, y) c depth edge room_id =
     x +
     (y lsl 8) +
     (Char.code c lsl 16) + 
@@ -92,13 +92,13 @@ struct
     (edge_to_int edge lsl 28) + 
     (Char.code room_id lsl 32)
 
-  let x i = i land 0xff
-  let y i = (i lsr 8) land 0xff
-  let pos i = x i, y i
-  let c i = (Char.unsafe_chr ((i lsr 16)land 0xff))
-  let depth i = (i lsr 24) land 0xf
-  let edge i = int_to_edge ((i lsr 28) land 0xf)
-  let room_id i = (Char.unsafe_chr ((i lsr 32)land 0xff))
+  let[@inline always] x i = i land 0xff
+  let[@inline always] y i = (i lsr 8) land 0xff
+  let[@inline always] pos i = x i, y i
+  let[@inline always] c i = (Char.unsafe_chr ((i lsr 16) land 0xff))
+  let[@inline always] depth i = (i lsr 24) land 0xf
+  let[@inline always] edge i = int_to_edge ((i lsr 28) land 0xf)
+  let[@inline always] room_id i = (Char.unsafe_chr ((i lsr 32)land 0xff))
 
 end
 
@@ -113,7 +113,7 @@ let read_room () =
   let _  = In.line () in
   let recursive = G.read_until String.is_empty in
   let mundane = G.read_until String.is_empty in
-  {name; recursive;mundane}
+  {name; recursive; mundane}
 
 (* Debug code used to check the invariants *)
 let check_grid g =
@@ -284,7 +284,7 @@ struct
     let room = g.%{room_id} in
     let grid = if depth = 0 then room.mundane else room.recursive in
 
-    let (xs,ys) as stop_pos = pos_of_edge grid eto in
+    let xs, ys = pos_of_edge grid eto in
     let dfact = pow (G.width grid) depth in
     let h i = 
       let x = Coord.x i in
@@ -301,25 +301,25 @@ struct
     in
     (* to traverse cell c at depth d from efrom to eto *)
     try 
-      let d, p = A.astar_full (module Memo) ~h g start stop in
-      Some (d)
+      let d, _ = A.astar_full (module Memo) ~h g start stop in
+      Some d
     with Not_found -> None
 
-  let pack c d e t =
-    (Char.code c) lor
-    (d lsl 8) lor
-    (edge_to_int e lsl 12) lor
-    (edge_to_int t lsl 16)
+  let[@inline always] pack c d e t =
+    (Char.code c) +
+    (d lsl 8) +
+    (edge_to_int e lsl 12) +
+    (edge_to_int t lsl 15)
 
   let shortest_distance =
-    let memo = Memo.create 64 in
+    let memo = Array.make (1 lsl 18) None in
     fun g c d e t ->
       let key = pack c d e t in
-      match Memo.find_opt memo key with
-        Some d -> d
+      match Array.unsafe_get memo key with
+        Some o -> o
       | None -> 
         let o = shortest_distance g c d e t in
-        Memo.add memo key o; o
+        memo.(key) <- Some o; o
 
   let iter_succ g v f =
     let pos = Coord.pos v in
@@ -343,10 +343,10 @@ struct
               f (Coord.pack pos' grid.G.!(pos') depth (cross edge) room_id, 1)
           end else
             let c = Coord.c v in
-            shortest_distance g c (depth-1) edge dest_edge
-            |> Option.iter (fun d -> f (Coord.pack pos c depth dest_edge room_id, d))
+            match shortest_distance g c (depth-1) edge dest_edge with
+              None -> ()
+            | Some d -> f (Coord.pack pos c depth dest_edge room_id, d)
         )
-
 end
 
 (* Unfold explicitely *)
@@ -379,4 +379,7 @@ let solve_part1 () =
   Solution.result "%d" d
 
 
+let solve_part2 () =
+  let open Ansi in
+  Solution.result "%aFree Star ★%a" bfg green clear color
 

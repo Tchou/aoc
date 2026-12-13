@@ -98,8 +98,6 @@ module MultiV =  struct
     done;
     !changed
 
-
-
 end
 
 module MultiRegion : AGRAPH with type t = Region.t and type v = MultiV.t and type color = Ansi.rgb list =
@@ -261,6 +259,4 @@ let solve_part1 () =
 let solve_part2 () =
   let l = read_input () in
   let n = solve region_score2 l in
-  Gc.full_major ();
-  Format.printf "%f\n%!" (Gc.allocated_bytes ());
   Solution.result "%d" n
