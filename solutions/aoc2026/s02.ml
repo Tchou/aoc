@@ -1,7 +1,7 @@
 open Utils
 include Solution.Default
 
-(*           012345*)
+(*            012345 *)
 let colors = "roygbv"
 let color = String.index colors
 let read_input () =

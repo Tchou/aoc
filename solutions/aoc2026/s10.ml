@@ -19,14 +19,14 @@ let render_grid g =
   printf "%a%a%a%!" clear screen move_cursor (1,1) hide_cursor ();
   G.iter_lines (fun row ->
       Bytes.iter (fun c ->
-	  let s, col =
-	    if c = '#' then "█",wall
-	    else if c = 'S' then
-	      "🮶", shelter
-	    else " ", (0,0,0)
-	  in
-	  printf "%a%s%a" efg col s clear color
-	) row;
+          let s, col =
+            if c = '#' then "█",wall
+            else if c = 'S' then
+              "🮶", shelter
+            else " ", (0,0,0)
+          in
+          printf "%a%s%a" efg col s clear color
+        ) row;
       printf "\n%!"
     ) g
 
@@ -56,22 +56,22 @@ struct
   type color = Ansi.rgb
   let iter_vertices g f =
     g |> G.iter (fun pos c ->
-	if c <> '#' then f pos)
+        if c <> '#' then f pos)
 
   let iter_succ g v f =
     G.iter4 (fun p c d ->
-	if c <> '#' then f (p, 1))
+        if c <> '#' then f (p, 1))
       g v
 
   let animate g p col delay =
     render_grid g;
     let rec loop p =
       match p with
-	[] | [ _ ] -> ()
+        [] | [ _ ] -> ()
       | prev::((cur::_) as pp) ->
-	render_cell prev cur col;
-	Unix.sleepf (delay *. 1. /. (sqrt (float (G.width g * G.height g))));
-	loop pp
+        render_cell prev cur col;
+        Unix.sleepf (delay *. 1. /. (sqrt (float (G.width g * G.height g))));
+        loop pp
     in
     loop ((List.hd p)::p)
 
@@ -92,9 +92,9 @@ module MultiV =  struct
       let x' = x+i in
       let y' = y+j in
       if x' >= 0 && y' >= 0 && x' < w && y' < h
-	 && Bytes.unsafe_get (G.get_line g y') x' <> '#'
+         && Bytes.unsafe_get (G.get_line g y') x' <> '#'
       then (if not !changed then changed := true;
-	    Bytes.set_uint16_be dst (2*k) (pack x' y'));
+            Bytes.set_uint16_be dst (2*k) (pack x' y'));
     done;
     !changed
 
@@ -131,14 +131,14 @@ struct
     render_grid g;
     let rec loop p =
       match p with
-	[] | [ _ ] -> ()
+        [] | [ _ ] -> ()
       | prev::((cur::_) as pp) ->
-	let p = to_list prev in
-	let c = to_list cur in
-	let l = List.map2 (fun p c -> p, c) p c in
-	List.iter2 (fun (p, c) col -> render_cell p c col) l col;
-	Unix.sleepf (delay *. 1. /. (sqrt (float (G.width g * G.height g))));
-	loop pp
+        let p = to_list prev in
+        let c = to_list cur in
+        let l = List.map2 (fun p c -> p, c) p c in
+        List.iter2 (fun (p, c) col -> render_cell p c col) l col;
+        Unix.sleepf (delay *. 1. /. (sqrt (float (G.width g * G.height g))));
+        loop pp
     in
     loop ((List.hd p)::p)
 end
@@ -185,8 +185,8 @@ let palette ?(a = 0.65) n =
   List.init n (fun i ->
       let t = 2. *. Float.pi *. float i /. float n in
       let ch k =
-	let phase = 2. *. Float.pi *. float k /. 3. in
-	int_of_float (255. *. (a +. b *. cos (t -. phase)))
+        let phase = 2. *. Float.pi *. float k /. 3. in
+        int_of_float (255. *. (a +. b *. cos (t -. phase)))
       in
       (ch 0, ch 1, ch 2))
 
@@ -197,7 +197,7 @@ let region_score1 (g, robots, shelters) =
   let h v = Iter.(it |> map (mdist v) |> min_) in
   List.fold_left (fun (n,_acc) r ->
       let s, d = path_to_shelters (module H) (module Region) h g r
-	  (fun v -> List.exists (V.equal v) _acc) (col r) 1.0
+          (fun v -> List.exists (V.equal v) _acc) (col r) 1.0
       in
       n+d, List.filter ((<>) s) _acc
     ) (0, shelters) (List.rev robots)
@@ -261,4 +261,6 @@ let solve_part1 () =
 let solve_part2 () =
   let l = read_input () in
   let n = solve region_score2 l in
+  Gc.full_major ();
+  Format.printf "%f\n%!" (Gc.allocated_bytes ());
   Solution.result "%d" n

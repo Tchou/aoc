@@ -241,10 +241,10 @@ let complete_loop g =
   in
   try
     if anim then (Ansi.(printf "%a%!%a\n%!" move_cursor (1,1) pp_grid2 (g.grid,marked,bt_table));
-                  Unix.sleepf 5.0);
+                  Unix.sleepf 3.0);
     saturate g |> ignore;
     if anim then (Ansi.(printf "%a%!%a\n%!" move_cursor (1,1) pp_grid2 (g.grid,marked,bt_table));
-                  Unix.sleepf 5.0);
+                  Unix.sleepf 3.0);
     loop g !num_cells (0,0) north; (* upper left has to be F after saturate *)
     failwith "No solution found"
   with Found g -> 

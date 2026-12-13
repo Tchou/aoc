@@ -89,18 +89,18 @@ struct
     (y lsl 8) +
     (Char.code c lsl 16) + 
     (depth lsl 24) + 
-    (edge_to_int edge lsl 32) + 
-    (Char.code room_id lsl 40)
+    (edge_to_int edge lsl 28) + 
+    (Char.code room_id lsl 32)
 
-  let pos i = i land 0xff, (i lsr 8) land 0xff
+  let x i = i land 0xff
+  let y i = (i lsr 8) land 0xff
+  let pos i = x i, y i
   let c i = (Char.unsafe_chr ((i lsr 16)land 0xff))
-  let depth i = (i lsr 24) land 0xff
-  let edge i = int_to_edge ((i lsr 32) land 0xff)
-  let room_id i = (Char.unsafe_chr ((i lsr 40)land 0xff))
+  let depth i = (i lsr 24) land 0xf
+  let edge i = int_to_edge ((i lsr 28) land 0xf)
+  let room_id i = (Char.unsafe_chr ((i lsr 32)land 0xff))
 
 end
-
-type coord = { pos : Grid.position; c : char; depth : int; edge : edge; room_id : string; }
 
 let pp_edge fmt edge =
   Format.fprintf fmt "%s" 
@@ -203,10 +203,8 @@ let shortest_on_grid n g =
             |> iter (fun ((xi,yi) as start, ((xf,yf) as stop)) ->
                 bfs start stop |> Option.iter (fun d ->
                     Format.printf "    %d,%d <-> %d, %d : len=%d\n%!"
-                      xi yi xf yf d
-                  )
+                      xi yi xf yf d)
               )
-
           ));
   Format.printf "\n--\n%!" 
 
@@ -236,8 +234,6 @@ let cross = function
   | Left -> Right
   | Right -> Left
   | Middle -> assert false
-
-
 
 module rec Room : sig 
   include GRAPH with type t = rooms and type v = Coord.t
@@ -272,8 +268,8 @@ struct
       G.iter (fun (x, y) c ->
           (* the width of each cell is the width of the corresponding grid x that grid width *)
           iter_vertices_rec ~depth:(depth - 1)
-            ~first_col:(first_col + (x*pow (G.width room.recursive) (depth)))
-            ~first_row:(first_row + (y*pow (G.height room.recursive) (depth)))
+            ~first_col:(first_col + (x*pow (G.width room.recursive) depth))
+            ~first_row:(first_row + (y*pow (G.height room.recursive) depth))
             ~name:c ~rooms f
         ) room.recursive
 
@@ -284,23 +280,24 @@ struct
 
   module Memo = Hashtbl.Make (Coord)
 
-  let shortest_distance g cur_c depth efrom eto =
-    let room_id = cur_c in
+  let shortest_distance g room_id depth efrom eto =
     let room = g.%{room_id} in
     let grid = if depth = 0 then room.mundane else room.recursive in
 
     let (xs,ys) as stop_pos = pos_of_edge grid eto in
-
+    let dfact = pow (G.width grid) depth in
     let h i = 
-      let x, y = Coord.pos i in
-      pow (G.width grid) depth * abs (xs - x) + abs (ys - y) in
+      let x = Coord.x i in
+      let y = Coord.y i in
+      dfact * (abs (xs - x) + abs (ys - y)) in
     let start_pos = pos_of_edge grid efrom in
     let c = grid.G.!(start_pos) in 
     let start = Coord.pack start_pos c depth efrom room_id in
     let stop w = 
-      let pos = Coord.pos w in
+      let x = Coord.x w in
+      let y = Coord.y w in
       let edge = Coord.edge w in
-      pos = stop_pos && edge = eto
+      x = xs && y = ys &&  edge = eto
     in
     (* to traverse cell c at depth d from efrom to eto *)
     try 
@@ -311,10 +308,10 @@ struct
   let pack c d e t =
     (Char.code c) lor
     (d lsl 8) lor
-    (edge_to_int e lsl 16) lor
-    (edge_to_int t lsl 24)
+    (edge_to_int e lsl 12) lor
+    (edge_to_int t lsl 16)
 
-  let shortest_distance  =
+  let shortest_distance =
     let memo = Memo.create 64 in
     fun g c d e t ->
       let key = pack c d e t in
@@ -326,17 +323,16 @@ struct
 
   let iter_succ g v f =
     let pos = Coord.pos v in
-    let c = Coord.c v in
     let depth = Coord.depth v in
-    let edge = Coord.edge v in
     let room_id = Coord.room_id v in
     if depth = 0 then (* at ground level, just iterate the grid *)
       let grid = g.%{room_id}.mundane in
       G.iter4 (fun pos' c' _ ->
           if c' = '.' then
-            f (Coord.pack pos'  c' depth (edge_of_pos grid pos') room_id , 1)
+            f (Coord.pack pos' c' depth (edge_of_pos grid pos') room_id , 1)
         ) grid pos
-    else 
+    else
+      let edge = Coord.edge v in
       let grid = g.%{room_id}.recursive in
       (* We can't use G.iter4 *)
       Grid.dir4 |> List.iter (fun dir -> (* Always explore the 4 directions. *)
@@ -346,9 +342,9 @@ struct
             if G.inside grid pos' then
               f (Coord.pack pos' grid.G.!(pos') depth (cross edge) room_id, 1)
           end else
-            match shortest_distance g c (depth-1) edge dest_edge with
-              None -> ()
-            | Some d -> f (Coord.pack pos c depth dest_edge room_id, d)
+            let c = Coord.c v in
+            shortest_distance g c (depth-1) edge dest_edge
+            |> Option.iter (fun d -> f (Coord.pack pos c depth dest_edge room_id, d))
         )
 
 end
