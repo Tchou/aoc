@@ -130,7 +130,6 @@ module Graph = struct
       x1 == x2 && y1 == y2 && z1 == z2
     let hash (p : t) = Hashtbl.hash p
   end
-  type v = V.t
 
   let iter_vertices g f =
     Hashtbl.fold (fun v vl acc -> List.rev_append vl (v :: acc)) g []
@@ -138,7 +137,7 @@ module Graph = struct
 
   let iter_succ g v f =
     List.iter
-      (fun ((a, b), c) -> f (((a, b), c), 1))
+      (fun v -> f v 1)
       (try g.%{v} with Not_found -> [])
 
   let fold_succ g v f acc =

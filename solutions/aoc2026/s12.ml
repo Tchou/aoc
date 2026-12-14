@@ -237,13 +237,12 @@ let cross = function
 
 module rec Room : sig 
   include GRAPH with module V = Coord and type t = rooms
-  val iter_vertices_full : t -> int -> char -> (v -> unit) -> unit
+  val iter_vertices_full : t -> int -> char -> (V.t -> unit) -> unit
   val shortest_distance : t -> char -> int -> edge -> edge -> int option
 end =
 struct
   module V = Coord
   type t = rooms
-  type v = Coord.t
 
   let iter_vertices rooms _f = assert false (* too many ! *)
 
@@ -328,7 +327,7 @@ struct
       let grid = g.%{room_id}.mundane in
       G.iter4 (fun pos' c' _ ->
           if c' = '.' then
-            f (Coord.pack pos' c' depth (edge_of_pos grid pos') room_id , 1)
+            f (Coord.pack pos' c' depth (edge_of_pos grid pos') room_id)  1
         ) grid pos
     else
       let edge = Coord.edge v in
@@ -339,12 +338,12 @@ struct
           if edge = dest_edge then begin (* we can try to cross the edge *) 
             let pos' = Grid.(pos +! dir) in
             if G.inside grid pos' then
-              f (Coord.pack pos' grid.G.!(pos') depth (cross edge) room_id, 1)
+              f (Coord.pack pos' grid.G.!(pos') depth (cross edge) room_id) 1
           end else
             let c = Coord.c v in
             match shortest_distance g c (depth-1) edge dest_edge with
               None -> ()
-            | Some d -> f (Coord.pack pos c depth dest_edge room_id, d)
+            | Some d -> f (Coord.pack pos c depth dest_edge room_id) d
         )
 end
 

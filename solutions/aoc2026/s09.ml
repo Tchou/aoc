@@ -218,7 +218,7 @@ let complete_loop g =
           dirs |> List.iter (fun c ->
               g.grid.G.!(pos) <- c;
               let added = saturate g in
-              if reachable_from n g marked pos dir added then begin
+              if added = [] || reachable_from n g marked pos dir added then begin
                 mark pos; 
                 if anim then 
                   pp_cell Format.std_formatter (g.grid, marked, bt_table) pos true;

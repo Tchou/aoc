@@ -60,9 +60,9 @@ struct
     if is_valid g cell then
       let cst = cost g cell in
       if dir' = dir && steps < 3 then
-        f ({cell; dir; steps = steps + 1}, cst)
+        f {cell; dir; steps = steps + 1} cst
       else if dir <> dir' then
-        f ({cell; dir=dir'; steps = 1}, cst)
+        f {cell; dir=dir'; steps = 1} cst
 
   let iter_succ = iter_succ_gen apply
   let targets = targets_gen 1 3
@@ -79,9 +79,9 @@ struct
     if is_valid g cell then
       let cst = cost g cell in
       if dir' = dir && steps < 10 then
-        f ({cell; dir; steps = steps + 1 }, cst)
+        f {cell; dir; steps = steps + 1 } cst
       else if steps = 0 || (dir <> dir' && steps >= 4) then
-        f ({cell; dir=dir'; steps = 1}, cst)
+        f {cell; dir=dir'; steps = 1} cst
   let iter_succ = iter_succ_gen apply
 end
 
@@ -89,8 +89,8 @@ module Algo = GraphAlgo(Graph)
 module type G =
 sig
   include GRAPH with type t = String.t array and type V.t = Graph.v
-  val start : v
-  val targets : t -> v list
+  val start : V.t
+  val targets : t -> V.t list
 end
 
 let load_input () =

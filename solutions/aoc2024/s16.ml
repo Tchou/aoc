@@ -8,8 +8,7 @@ struct
   module V =
   struct 
     type t = Grid.position * Grid.dir
-    let equal = (=)
-    let hash = Hashtbl.hash
+    include PolyHash
   end
   type v = V.t
   type t = G.t
@@ -19,9 +18,9 @@ struct
   let iter_succ g (p, d) f =
     G.iter4 (fun p2 c d2 ->
         if c <> '#' then begin
-          if d = d2 then f ((p2, d2), 1)
-          else if d = Grid.opposite d2 then f ((p2, d2), 2001)
-          else f ((p2, d2), 1001)
+          if d = d2 then f (p2, d2) 1
+          else if d = Grid.opposite d2 then f (p2, d2) 2001
+          else f (p2, d2) 1001
         end
       ) g p
 end

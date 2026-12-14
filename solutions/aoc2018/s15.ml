@@ -16,7 +16,6 @@ let td_dirs = Grid.[north; west; east; south]
 module Gra : GRAPH with type t = G.t and type V.t = Grid.position =
 struct
   module V = Grid.Position
-  type v = Grid.position
   type t = G.t
 
   let iter_vertices g f = G.iter (fun p _ -> f p) g
@@ -26,7 +25,7 @@ struct
     List.iter (fun d ->
         let p = Grid.(v +! d) in
         if G.inside g p then
-          if g.G.!(p) = '.' then f (p, 1)
+          if g.G.!(p) = '.' then f p 1
       ) td_dirs
 end
 module GrAlgo = GraphAlgo(Gra)

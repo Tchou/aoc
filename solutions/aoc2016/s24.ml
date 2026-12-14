@@ -24,7 +24,6 @@ let locations grid =
 module G : GRAPH with type t = StringGrid.t and type V.t = position = struct
   type t = StringGrid.t
   module V = Position
-  type v = position
 
   let iter_vertices g f =
     StringGrid.iter (fun p c -> 
@@ -35,7 +34,7 @@ module G : GRAPH with type t = StringGrid.t and type V.t = position = struct
         let v' = (v +! d) in
         if StringGrid.inside g v' &&
            g.StringGrid.!(v') <> '#' then
-          f (v', 1)
+          f v' 1
       ) 
 end
 module GA=GraphAlgo(G)

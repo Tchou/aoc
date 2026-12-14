@@ -9,7 +9,6 @@ module GridGraph : GRAPH with type t = G.t and type V.t = Grid.position * char =
     let hash = Hashtbl.hash
   end
   type t = G.t
-  type v = V.t
   let iter_vertices grid f =
     G.iter (fun pos c ->
         if c <> '#' then f (pos, c))
@@ -19,7 +18,7 @@ module GridGraph : GRAPH with type t = G.t and type V.t = Grid.position * char =
         let w = Grid.(v +! d) in
         if G.inside grid w then
           let c = grid.G.!(w) in
-          if c <> '#' then f ((w, c), 1)
+          if c <> '#' then f (w, c) 1
       )
 end
 module GAlgo = GraphAlgo(GridGraph)
@@ -112,10 +111,9 @@ let init part1 grid =
 module Config (S : sig val n : int end) : sig
   include GRAPH with type V.t = int and type t = graph
   val pack : int -> int -> int
-  val targets : t -> v list
+  val targets : t -> V.t list
 end = struct
   module V = Int
-  type v = V.t
   type t = graph
   let dim = S.n
   let vertex_mask = 1 lsl (dim * 8) - 1
@@ -143,8 +141,7 @@ end = struct
           if d_doors != -1 && (keys land doors) = doors then begin
             let nchar = set_byte chars i (Char.code c) in
             let nkeys = (1 lsl (Char.code c - Char.code 'a')) lor keys in
-            let nv = (pack nchar nkeys, get_distance d_doors) in
-            f nv
+            f (pack nchar nkeys) (get_distance d_doors)
           end
       done
     done

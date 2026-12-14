@@ -3,7 +3,7 @@ include Solution.Default
 let is_valid4 (d : Digest.MD5.t) = 
   d.[0] = '\x00' && d.[1] = '\x00'
 let is_valid5 (d : Digest.MD5.t) =
-  is_valid4 d &&  d.[2] <= '\x0f'
+  is_valid4 d && d.[2] <= '\x0f'
 let is_valid6 (d : Digest.MD5.t) =
   is_valid4 d && d.[2] = '\x00'
 

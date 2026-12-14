@@ -4,10 +4,9 @@ include Solution.Default
 module Graph : sig
   include GRAPH
 
-  val load_level : unit -> v list * v * v * t
+  val load_level : unit -> V.t list * V.t * V.t * t
 end = struct
   module V = Grid.Position
-  type v = V.t
   type t = int array array
 
   let iter_vertices g f =
@@ -26,7 +25,7 @@ end = struct
     for k = 0 to 3 do
       let i, j = moves.(k) in
       let ((rs, cs) as s) = i + r, j + c in
-      if in_range g s && g.(r).(c) <= 1 + g.(rs).(cs) then f (s, 1)
+      if in_range g s && g.(r).(c) <= 1 + g.(rs).(cs) then f s 1
     done
 
   let load_level () =

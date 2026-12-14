@@ -4,7 +4,7 @@ include Solution.Default
 
 module Graph (M : sig val size : int end): sig
   include GRAPH with type t = string array and module V = Grid.Position
-  val (.@[]) : t -> v -> int
+  val (.@[]) : t -> V.t -> int
   val n_row : t -> int
   val n_col : t -> int
 end =
@@ -13,7 +13,6 @@ struct
   let size = M.size
 
   type t = string array
-  type v = (int * int)
 
   let n_row g = size * Array.length g
   let n_col g = size * String.length g.(0)
@@ -43,7 +42,7 @@ struct
         let cj = c + j in
         if ri >= 0 && cj >= 0 && ri < nr && cj < nc then
           let w = ri, cj in
-          f (w, g.@[w])) l
+          f w g.@[w]) l
 end
 
 let path_finder n graph =

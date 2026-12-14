@@ -5,7 +5,7 @@ module G = Grid.BytesGrid
 module type AGRAPH = sig
   include GRAPH
   type color
-  val animate : t -> v list -> color -> float -> unit
+  val animate : t -> V.t list -> color -> float -> unit
 end
 
 let pp_grid fmt g =
@@ -47,7 +47,6 @@ module Region : AGRAPH with type t = G.t and type V.t = Grid.position and type c
 struct
   module V = Grid.Position
   type t = G.t
-  type v = V.t
   type color = Ansi.rgb
   let iter_vertices g f =
     g |> G.iter (fun pos c ->
@@ -55,7 +54,7 @@ struct
 
   let iter_succ g v f =
     G.iter4 (fun p c d ->
-        if c <> '#' then f (p, 1))
+        if c <> '#' then f p 1)
       g v
 
   let animate g p col delay =
@@ -99,7 +98,6 @@ module MultiRegion : AGRAPH with type t = Region.t and module V = MultiV and typ
 struct
   module V = MultiV
   type t = Region.t
-  type v = MultiV.t
   type color = Ansi.rgb list
   let dirs4 = [|(0,1);(1,0);(-1,0);(0,-1)|]
   let iter_vertices _ f = assert false
@@ -109,7 +107,7 @@ struct
     let len = Bytes.length vl / 2 in
     for d = 0 to 3 do
       let dst = Bytes.copy vl in
-      if MultiV.move g w h dirs4.(d) dst len then f (dst, 1);
+      if MultiV.move g w h dirs4.(d) dst len then f dst 1;
     done
 
   let to_list v =
@@ -151,8 +149,8 @@ let path_to_shelters (type t) (type v) (type c)
 
 
 let robots_shelters g =
-  let robots : Region.v list ref = ref [] in
-  let shelters : Region.v list ref = ref [] in
+  let robots : Region.V.t list ref = ref [] in
+  let shelters : Region.V.t list ref = ref [] in
   Region.iter_vertices g (fun pos ->
       let c = g.G.!(pos) in
       if c = '@' then robots := pos :: !robots

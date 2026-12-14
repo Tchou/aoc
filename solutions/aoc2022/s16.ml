@@ -98,7 +98,7 @@ module Graph = struct
       e_list;
     { edges; name_to_id; id_to_name; valves; valve_mask }
 
-  let iter_succ g v f = List.iter f g.edges.(v)
+  let iter_succ g v f = List.iter (fun (a,b) -> f a b) g.edges.(v)
   let fold_succ g v f acc = List.fold_left f acc g.edges.(v)
 
   let pp fmt g =

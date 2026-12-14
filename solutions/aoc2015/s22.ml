@@ -17,8 +17,7 @@ struct
   }
   module V = struct 
     type t = v
-    let hash = Hashtbl.hash
-    let equal = (=)
+    include PolyHash
   end
   type t = bool (* hard mode *)
 
@@ -73,36 +72,36 @@ struct
                     player_hp = v.player_hp - (max 1 (v.boss_damage - v.player_armor))}
         in
         if v''.player_hp > 0 then 
-          f (v'', 0);
+          f v'' 0;
       else begin
-        if v.player_mana >= 53 then f ({v with 
+        if v.player_mana >= 53 then f {v with 
                                         player_mana = v.player_mana - 53; 
                                         used_mana = v.used_mana + 53;
-                                        boss_hp = v.boss_hp - 4}, 53);
-        if v.player_mana >= 73 then f ({v with 
+                                        boss_hp = v.boss_hp - 4} 53;
+        if v.player_mana >= 73 then f {v with 
                                         player_mana = v.player_mana - 73; 
                                         boss_hp = v.boss_hp - 2;
                                         used_mana = v.used_mana + 73;
-                                        player_hp = v.player_hp + 2}, 73);
+                                        player_hp = v.player_hp + 2} 73;
         if v.player_mana >= 113 &&
            not (List.mem_assoc Shield v.effects) then 
-          f ({v with 
+          f {v with 
               player_mana = v.player_mana  - 113;
               used_mana = v.used_mana + 113;
               player_armor = 7;
-              effects = (Shield,6)::v.effects}, 113);
+              effects = (Shield,6)::v.effects} 113;
         if v.player_mana >= 173 &&
            not (List.mem_assoc Poison v.effects) then 
-          f ({v with 
+          f {v with 
               player_mana = v.player_mana  - 173;
               used_mana = v.used_mana + 173;
-              effects = (Poison,6)::v.effects}, 173);
+              effects = (Poison,6)::v.effects} 173;
         if v.player_mana >= 229 &&
            not (List.mem_assoc Recharge v.effects) then 
-          f ({v with 
+          f {v with 
               player_mana = v.player_mana  - 229;
               used_mana = v.used_mana + 229;
-              effects = (Recharge,5)::v.effects}, 229) 
+              effects = (Recharge,5)::v.effects} 229 
       end
 end
 

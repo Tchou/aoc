@@ -2,6 +2,11 @@ val int_of_bool : bool -> int
 (** [int_of_bool b] is [1] if [b] is [true] and [0] if [b] is [false]*)
 
 val fail : ('a, Format.formatter, unit, 'b) format4 -> 'a
+
+module PolyHash : sig
+  val hash : 'a -> int
+  val equal : 'a -> 'a -> bool
+end
 module List :
 sig
   include module type of List
@@ -199,16 +204,15 @@ end
 (** Implementation of a graph structure, aka poorman's OCamlGraph. *)
 module type GRAPH = sig
   module V : Hashtbl.HashedType
-  type v = V.t
   (** type of vertices *)
 
   type t
   (** type of the graph *)
 
-  val iter_vertices : t -> (v -> unit) -> unit
+  val iter_vertices : t -> (V.t -> unit) -> unit
   (** [iter_vertices g f] calls [f] on all vertices of [g]. *)
 
-  val iter_succ : t -> v -> (v * int -> unit) -> unit
+  val iter_succ : t -> V.t -> (V.t -> int -> unit) -> unit
   (** [iter_succ g v f] calls [f] on all successors of [v] together with their
       distance from [v].*)
 
@@ -229,9 +233,9 @@ module GraphAlgo (Graph : GRAPH) : sig
   module HV : Hashtbl.S with type key = Graph.V.t
   module HV2 : Hashtbl.S with type key = Graph.V.(t * t)
 
-  val dijkstra : ?h:(Graph.v -> int) ->
-    ?post:(Graph.v -> unit) -> ?first:bool -> ?all_path:bool -> Graph.t ->
-    Graph.v -> Graph.v list -> (int * Graph.v list list) HV.t
+  val dijkstra : ?h:(Graph.V.t -> int) ->
+    ?post:(Graph.V.t -> unit) -> ?first:bool -> ?all_path:bool -> Graph.t ->
+    Graph.V.t -> Graph.V.t list -> (int * Graph.V.t list list) HV.t
   (** [dijsktra g src is_target] computes the shortest path
       from [src] to all other vertices for which [is_target] returns true.
       The result is given
@@ -246,9 +250,9 @@ module GraphAlgo (Graph : GRAPH) : sig
       equivalently good path to each exit (otherwise, [path_list] is a singleton)
   *)
 
-  val astar_full : h:(Graph.v -> int) -> Graph.t -> Graph.v -> (Graph.v -> bool) -> int * Graph.v list
+  val astar_full : h:(Graph.V.t -> int) -> Graph.t -> Graph.V.t -> (Graph.V.t -> bool) -> int * Graph.V.t list
 
-  val astar : h:(Graph.v -> int) -> Graph.t -> Graph.v -> (Graph.v -> bool) -> Graph.v list
+  val astar : h:(Graph.V.t -> int) -> Graph.t -> Graph.V.t -> (Graph.V.t -> bool) -> Graph.V.t list
   (**
       Simpler version of the above, for implicit graphs where one cannot enumerate
       the possible targets.
@@ -262,7 +266,7 @@ module GraphAlgo (Graph : GRAPH) : sig
 
   val reverse_floyd_warshall : Graph.t ->
     int HV2.t ->
-    (Graph.v option array) HV2.t
+    (Graph.V.t option array) HV2.t
     (** [reverse_floyd_warshall g dtable] returns a table
         such that each pair [v,w] in [dtable] is associated
         to an array [t] which is:

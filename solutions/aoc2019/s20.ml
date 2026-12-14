@@ -38,10 +38,10 @@ struct
   let iter_vertices _ _ = assert false
   let iter_succ (grid, portals) p f =
     G.iter4 (fun q c _ ->
-        if c = '.' then f (q, 1)
+        if c = '.' then f q 1
       ) grid p;
     match portals.%{p} with
-      q,_ -> f (q, 1)
+      q,_ -> f q 1
     | exception Not_found -> ()
 end
 module Alg = GraphAlgo(Graph)
@@ -65,10 +65,10 @@ struct
   let iter_vertices _ _ = assert false
   let iter_succ (grid, portals) (p, lvl) f =
     G.iter4 (fun q c _ ->
-        if c = '.' then f ((q, lvl), 1)
+        if c = '.' then f (q, lvl) 1
       ) grid p;
     match portals.%{p} with
-      q,n -> let lvl' = lvl + n in if lvl' >= 0 then f ((q,lvl'), 1)
+      q,n -> let lvl' = lvl + n in if lvl' >= 0 then f (q,lvl') 1
     | exception Not_found -> ()
 end
 module Alg2 = GraphAlgo(Graph2)

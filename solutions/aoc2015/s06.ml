@@ -1,22 +1,19 @@
 open Utils
+open Syntax
 include Solution.Default
 
 type instr = On | Off | Toggle
 (*  First implemented with Arrays, and tested that values never go above 255,
     so reverted to a byte implemention
 *)
-let read_coord c =
-  match String.split_on_char ',' c with
-    [ x; y ] -> int_of_string x, int_of_string y
-  | _ -> assert false
+let read_instr s =
+  let ss = Scanf.sscanf_opt s in
+  let*% () = ss "turn off %d,%d through %d,%d" (fun x1 y1 x2 y2 -> Off, (x1,y1), (x2, y2)) in
+  let*% () = ss "turn on %d,%d through %d,%d" (fun x1 y1 x2 y2 -> On, (x1,y1), (x2, y2)) in
+  let*% () = ss "toggle %d,%d through %d,%d" (fun x1 y1 x2 y2 -> Toggle, (x1,y1), (x2, y2)) in
+  fail "Invalid instruction %s" s
 let read_input () =
-  Iter.In.fields ' ' 
-  |> Iter.map (function 
-        ["turn"; "on"; c1; "through"; c2 ] -> On, read_coord c1, read_coord c2
-      | ["turn"; "off"; c1; "through"; c2 ] -> Off, read_coord c1, read_coord c2
-      | ["toggle"; c1; "through"; c2 ] -> Toggle, read_coord c1, read_coord c2
-      | _ -> assert false
-    )
+  Iter.(In.lines () |> map read_instr)
 
 let make_grid () = Grid.BytesGrid.init 1000 (fun _ -> Bytes.make 1000 '\x00')
 

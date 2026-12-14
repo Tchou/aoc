@@ -52,7 +52,6 @@ module Gra = struct
     let hash = Hashtbl.hash
     let equal = (=)
   end
-  type v = V.t
   type t = (int * Grid.position * (Grid.position, int) Hashtbl.t)
 
   let iter_vertices _ _ = assert false
@@ -71,14 +70,14 @@ module Gra = struct
     | Torch, 2 -> [ 8, Neither; 1, Torch ]
     | ClimbingGear, 2 -> [8, Torch; 8, Neither]
     | _, _ -> assert false
-  let iter_succ (depth, target, grid) ((pos, tool):v) (f: v*int -> unit) =
+  let iter_succ (depth, target, grid) ((pos, tool):V.t) (f: V.t -> int -> unit) =
     Grid.dir4
     |> List.iter (fun d ->
         let (px, py) = Grid.(pos +! d) in
         if px >= 0 && py >= 0 then begin
           let r = region_type depth target grid (px, py) in
           valid_move tool r
-          |> List.iter (fun (n, t') -> f (((px, py), t'), n))
+          |> List.iter (fun (n, t') -> f ((px, py), t')  n)
         end
       )
 end

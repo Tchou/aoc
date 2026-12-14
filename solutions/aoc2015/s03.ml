@@ -4,7 +4,7 @@ open Syntax
 include Solution.Default
 
 
-let count_houses  ?(pred=(fun _ -> true)) t dirs =
+let count_houses ?(pred=(fun _ -> true)) t dirs =
   Iter.(istring dirs
         |> fold (fun pos (i,c) ->
             let res = 

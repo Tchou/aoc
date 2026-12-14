@@ -29,7 +29,7 @@ struct
 
   let iter_succ g v f =
     G.iter4 (fun w c _ ->
-        if c <> '#' then f (w, 1)) g v
+        if c <> '#' then f w 1) g v
 end
 
 module Alg = GraphAlgo(Gra)
