@@ -20,7 +20,8 @@ let read_input size =
 
 module Gra =
 struct
-  type v = Grid.position
+  module V = Grid.Position 
+  type v = V.t
   type t = G.t
 
   let iter_vertices grid f =
@@ -37,7 +38,7 @@ let min_dist limit grid positions =
   let rem_pos = iter_n (fun p -> grid.G.!(p) <- '#' ) limit positions in
   let exit = G.width grid - 1, G.height grid -1 in
   let map = Alg.dijkstra ~first:true grid (0,0) [exit] in
-  let d, l = map.%{exit} in d, l, rem_pos
+  let d, l = Alg.HV.find map exit in d, l, rem_pos
 let solve_part1 () =
   let grid, positions = read_input 71 in
   let n,_, _ = min_dist 1024 grid positions in
@@ -56,7 +57,7 @@ let rec min_block limit grid positions =
       grid.G.!(block) <- '#';
       if on_path %? block then begin (* invalidate the current path *)
         let map = Alg.dijkstra ~first:true grid (0,0) [exit] in
-        let d, l = map.%{exit} in
+        let d, l = Alg.HV.find map exit in
         if d = max_int then block
         else begin
           Hashtbl.clear on_path;

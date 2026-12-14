@@ -32,6 +32,7 @@ let read_input () =
 
 module Graph  =
 struct
+  module V = Grid.Position
   type t = G.t * (int*int, (int*int) * int) Hashtbl.t
   type v = Grid.position
   let iter_vertices _ _ = assert false
@@ -48,13 +49,19 @@ module Alg = GraphAlgo(Graph)
 let solve_part1 () =
   let g, start, exit = read_input () in
   let map = Alg.dijkstra g start [exit] in
-  let n = fst map.%{exit} in
+  let n = fst (Alg.HV.find map exit) in
   Solution.result "%d" n
 
 module Graph2  =
 struct
   type t = G.t * (int*int, (int*int) * int) Hashtbl.t
   type v = Grid.position * int (* level *)
+  module V =
+  struct 
+    type t = v
+    let hash = Hashtbl.hash
+    let equal = (=)
+  end
   let iter_vertices _ _ = assert false
   let iter_succ (grid, portals) (p, lvl) f =
     G.iter4 (fun q c _ ->
@@ -69,5 +76,5 @@ module Alg2 = GraphAlgo(Graph2)
 let solve_part2 () =
   let g, start, exit = read_input () in
   let map = Alg2.dijkstra g (start,0) [(exit,0)] in
-  let n = fst map.%{exit,0} in
+  let n = fst (Alg2.HV.find map (exit,0)) in
   Solution.result "%d" n

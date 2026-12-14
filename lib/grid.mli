@@ -50,40 +50,46 @@ end
 type dir = int * int
 (** Directions on a grid *)
 
-type position = int * int
+module Position : sig 
+  type t = int * int
+  include Set.OrderedType with type t := t
+  include Hashtbl.HashedType with type t := t
+  val pp : Format.formatter -> t -> unit
+end
+type position = Position.t
 (** A position on a grid *)
 
-val north : int * int
-val south : int * int
-val east : int * int
-val west : int * int
+val north : dir
+val south : dir
+val east : dir
+val west : dir
 (** Four axis aligned directions *)
 
-val dir4 : (int * int) list
+val dir4 : dir list
 (** A list of the four directions from north clockwise to west *)
 
-val ( +! ) : position -> dir -> position
+val ( +! ) : Position.t -> dir -> Position.t
 (** Moves a position according to a given direction *)
 
-val (-!) : position -> position -> int * int 
+val (-!) : Position.t  -> Position.t  -> int * int 
 (** Difference between two positions *)
 
-val north_east : int * int
-val north_west : int * int
-val south_east : int * int
-val south_west : int * int
+val north_east : dir
+val north_west : dir
+val south_east : dir
+val south_west : dir
 (** Four diagonal directions *)
 
-val dir8 : (int * int) list
+val dir8 : dir list
 (** All directions from north clockwise to north west *)
 
 val left90 : dir -> dir
 (** Rotates a direction left by 90 degrees *)
 
-val right90 : 'a * int -> int * 'a
+val right90 : dir -> dir
 (** Rotates a direction right by 90 degrees *)
 
-val opposite : int * int -> int * int
+val opposite : dir -> dir
 (** Rotates a direction by 180 degrees *)
 
 (** The type of grids *)
@@ -108,26 +114,26 @@ sig
   val height : t -> int
   (** Returns the width / height of a grid *)
 
-  val inside : t -> position -> bool
+  val inside : t -> Position.t  -> bool
   (** Tests whether a position is inside the grid *)
 
-  val iter : (position -> elt -> unit) -> t -> unit
+  val iter : (Position.t  -> elt -> unit) -> t -> unit
   (** Iterates through all the positions in the grid from 0,0 to (width - 1, height - 1) *)
 
-  val iter_from : (position -> elt -> unit) -> t -> position -> int -> int -> unit
+  val iter_from : (Position.t  -> elt -> unit) -> t -> Position.t  -> int -> int -> unit
   (** Iterates through all the positions of the rectangular area specigied by
         its upper-left corner, width and height. *)
 
-  val iter4 : (position -> elt -> dir -> unit) -> t -> position -> unit
+  val iter4 : (Position.t -> elt -> dir -> unit) -> t -> Position.t -> unit
   (** Iterates through all the valid neighbours in the 4 axis aligned directions *)
 
-  val iter8 : (position -> elt -> dir -> unit) -> t -> position -> unit
+  val iter8 : (Position.t -> elt -> dir -> unit) -> t -> Position.t -> unit
   (** Iterates through all the valid neighbours in the 8 directions *)
 
-  val valid_dir4 : t -> position -> dir list
+  val valid_dir4 : t -> Position.t -> dir list
   (** Returns the list of valid 4 directions for the give position *)
 
-  val valid_dir8 : t -> position -> dir list
+  val valid_dir8 : t -> Position.t -> dir list
   (** Returns the list of valid 8 directions for the give position *)
 
   val iter_lines : (line -> unit) -> t -> unit
@@ -136,13 +142,13 @@ sig
   val map_lines : (line -> line) -> t -> t
   (** Returns a new grid by transforming each line. *)
 
-  val ( .!() ) : t -> position -> elt
+  val ( .!() ) : t -> Position.t -> elt
   (** Indexig operator get *)
 
   val get_line : t -> int -> line
   (** Returns the ith line *)
 
-  val (.!!()) : t -> position -> elt
+  val (.!!()) : t -> Position.t -> elt
   (** Indexig operator unsafe get *)
 
   val read_until : (string -> bool) -> t
@@ -151,12 +157,12 @@ sig
   val read : unit -> t
   (** Reads an input until the end. *)
 
-  val find_from : (elt -> bool) -> t -> position -> position
+  val find_from : (elt -> bool) -> t -> Position.t -> Position.t
   (** Find the position for which the predicate function returns true,
       traversing the grid north to south, west to east.
       Raises Not_found if no such position is found *)
 
-  val find : (elt -> bool) -> t -> position
+  val find : (elt -> bool) -> t -> Position.t
   (** [find f grid] is equivalent to [find_from f grid (0, 0)]*)
 
   val rotate_left : t -> t
@@ -187,7 +193,7 @@ end
 module type RWGRID =
 sig
   include GRID
-  val ( .!()<- ) : t -> position -> elt -> unit
+  val ( .!()<- ) : t -> Position.t -> elt -> unit
   (** Indexing operator set *)
 
   val copy : t ->t

@@ -35,8 +35,8 @@ module Graph = struct
     valves : (int, int) Hashtbl.t;
     valve_mask : int;
   }
-
-  type v = int
+  module V = Int
+  type v = V.t
 
   let iter_vertices g f =
     for i = 0 to Array.length g.id_to_name - 1 do
@@ -208,7 +208,7 @@ let prepare () =
     let len = Array.length g.id_to_name in
     Array.make_matrix len len max_int
   in
-  let () = Hashtbl.iter (fun (i, j) d -> dist_array.(i).(j) <- d) dist in
+  let () = Algo.HV2.iter (fun (i, j) d -> dist_array.(i).(j) <- d) dist in
   g, dist_array
 
 let solve_part1 () =

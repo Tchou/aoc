@@ -1,10 +1,10 @@
 open Utils
 include Solution.Default
-open Syntax
 
 module G = Grid.StringGrid
 
 module Gra = struct
+  module V = Grid.Position
   type v = Grid.position
   type t = G.t
   let iter_vertices g f =
@@ -26,7 +26,7 @@ let read_input () =
 
 let find_shortcuts cheat_len limit g start exit =
   let map = GraAlg.dijkstra g start [exit] in
-  let min_dist, paths = map.%{exit} in
+  let min_dist, paths = GraAlg.HV.find map exit in
   let path = List.hd paths in
   (* Find for each point on the path, the other points further on the path that
      are at a Manhattan distance cheat_len or less

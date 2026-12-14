@@ -15,6 +15,11 @@ struct
     effects : (effect_ * int) list;
     used_mana : int
   }
+  module V = struct 
+    type t = v
+    let hash = Hashtbl.hash
+    let equal = (=)
+  end
   type t = bool (* hard mode *)
 
   let iter_vertices _b _f = ()
@@ -113,7 +118,7 @@ let find_best_strategy part2 boss_hp boss_damage =
                        used_mana = 0;
                        effects = []}
   in
-  let res = GA.astar (module HV) ~h:(Fun.const 0) part2 start (fun v -> v.boss_hp <= 0) in
+  let res = GA.astar ~h:(Fun.const 0) part2 start (fun v -> v.boss_hp <= 0) in
   match List.rev res with
     [] -> assert false
   | v :: _ -> v.used_mana

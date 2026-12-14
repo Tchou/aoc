@@ -1,15 +1,15 @@
 open Utils
-open Syntax
 
 include Solution.Default
 
 module Graph (M : sig val size : int end): sig
-  include GRAPH with type t = string array and type v = (int*int)
+  include GRAPH with type t = string array and module V = Grid.Position
   val (.@[]) : t -> v -> int
   val n_row : t -> int
   val n_col : t -> int
 end =
 struct
+  module V=Grid.Position
   let size = M.size
 
   type t = string array
@@ -52,7 +52,7 @@ let path_finder n graph =
   let src = 0, 0 in
   let dst = (G.n_row graph - 1, G.n_col graph - 1) in
   let finish_map = P.dijkstra graph src [dst] in
-  finish_map.%{dst}
+  P.HV.find finish_map dst
 
 let read_input () = Iter.(In.lines() |> to_array)
 

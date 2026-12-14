@@ -13,8 +13,9 @@ type creature = {
 }
 
 let td_dirs = Grid.[north; west; east; south]
-module Gra : GRAPH with type t = G.t and type v = Grid.position =
+module Gra : GRAPH with type t = G.t and type V.t = Grid.position =
 struct
+  module V = Grid.Position
   type v = Grid.position
   type t = G.t
 
@@ -119,7 +120,7 @@ let game part2 power grid creatures =
     let () = List.iter (fun t -> grid.G.!(t) <- '.') targets in
     let pmap = GrAlgo.dijkstra ~all_path:false grid pos targets in
     let () = List.iter (fun t -> grid.G.!(t) <- by_pos.%{t}.kind) targets in
-    let ltargets = Hashtbl.fold (fun t (cost, paths) acc ->
+    let ltargets = GrAlgo.HV.fold (fun t (cost, paths) acc ->
         if cost != max_int then (cost, t, List.hd paths)::acc else acc ) pmap []
     in
     let stargets = List.sort (fun (c1, t1, _) (c2, t2, _) ->

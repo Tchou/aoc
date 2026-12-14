@@ -47,7 +47,12 @@ let solve_part1 () =
 type tool = Neither | Torch | ClimbingGear
 
 module Gra = struct
-  type v = Grid.position * tool
+  module V = struct
+    type t = Grid.position * tool
+    let hash = Hashtbl.hash
+    let equal = (=)
+  end
+  type v = V.t
   type t = (int * Grid.position * (Grid.position, int) Hashtbl.t)
 
   let iter_vertices _ _ = assert false
@@ -85,9 +90,9 @@ let fastest_path depth target =
   let paths =
     GrAlgo.dijkstra (depth, target, grid) ((0,0),Torch) [(target, Torch)]
   in
+  let it = Iter.fun_ ~persistent:true (fun f -> GrAlgo.HV.iter (fun _ v -> f v) paths) in
   Iter.(
-    paths
-    |> values
+    it
     |> map fst
     |> min_)
 let solve_part2 () =

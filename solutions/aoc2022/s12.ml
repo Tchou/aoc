@@ -6,7 +6,8 @@ module Graph : sig
 
   val load_level : unit -> v list * v * v * t
 end = struct
-  type v = int * int
+  module V = Grid.Position
+  type v = V.t
   type t = int array array
 
   let iter_vertices g f =
@@ -53,7 +54,7 @@ module Algo = GraphAlgo (Graph)
 
 let find_all g finish targets =
   let finish_map = Algo.dijkstra g finish targets in
-  let n = Hashtbl.fold (fun _ (s,_) acc -> min acc s) finish_map max_int in
+  let n = Algo.HV.fold (fun _ (s,_) acc -> min acc s) finish_map max_int in
   Solution.result "%d" n
 
 

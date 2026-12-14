@@ -21,8 +21,9 @@ let locations grid =
   in
   loop (0,0) []
 
-module G : GRAPH with type t = StringGrid.t and type v = position = struct
+module G : GRAPH with type t = StringGrid.t and type V.t = position = struct
   type t = StringGrid.t
+  module V = Position
   type v = position
 
   let iter_vertices g f =
@@ -51,7 +52,7 @@ let compute_location_graph grid locs =
     |> list
     |> pairs ~sym:false ~self:false 
     |> iter (fun ((c1, p1), (c2, p2)) ->
-        let path = GA.astar (module HPos) grid ~h:(man_dist p2) p1 (fun p -> p = p2) in
+        let path = GA.astar grid ~h:(man_dist p2) p1 (fun p -> p = p2) in
         let dist = List.length path - 1 in
         graph.%{c1} <- (c2, dist) :: (graph.%?{c1} or []);
         graph.%{c2} <- (c1, dist) :: (graph.%?{c2} or []);

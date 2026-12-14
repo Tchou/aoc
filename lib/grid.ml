@@ -23,9 +23,16 @@ module type RWLINE = sig
 end
 
 type dir = int * int
-type position = int * int
+module Position = struct 
+  type t = int * int
+  let hash (x, y) = Int.hash (x + (y lsl 16))
+  let compare (x1, y1) (x2, y2) =
+    let c = Int.compare x1 x2 in if c <> 0 then c else Int.compare y1 y2
+  let equal (x1, y1) (x2, y2) = x1 == x2 && y1 == y2
+  let pp fmt (x, y) = Format.fprintf fmt "(%d, %d)" x y
+end
+type position = Position.t
 let pp_dir fmt (i, j) = Format.fprintf fmt "<%d, %d>" i j
-let pp_position fmt (x, y) = Format.fprintf fmt "(%d, %d)"
 
 let north = (0, -1)
 let south = (0, 1)

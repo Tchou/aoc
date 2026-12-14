@@ -2,9 +2,14 @@ open Utils
 open Syntax
 include Solution.Default
 module G = Grid.BytesGrid
-module GridGraph : GRAPH with type t = G.t and type v = Grid.position * char = struct
+module GridGraph : GRAPH with type t = G.t and type V.t = Grid.position * char = struct
+  module V = struct 
+    type t = Grid.position * char
+    let equal = (=)
+    let hash = Hashtbl.hash
+  end
   type t = G.t
-  type v = Grid.position * char
+  type v = V.t
   let iter_vertices grid f =
     G.iter (fun pos c ->
         if c <> '#' then f (pos, c))
@@ -79,7 +84,7 @@ let init part1 grid =
       [] -> ()
     | (_, c1) as v :: ll ->
       let t = GAlgo.dijkstra grid v ll in
-      Hashtbl.iter (fun (_, c2) (d, path) ->
+      GAlgo.HV.iter (fun (_, c2) (d, path) ->
           let p = List.filter (fun (_, c) -> c >= 'A' && c <= 'Z') (List.flatten path) in
           let info = d, bit_fields 'A' (List.map snd p) in
           graph.%{pack_2chars c1 c2} <- info;
@@ -105,11 +110,12 @@ let init part1 grid =
   }
 
 module Config (S : sig val n : int end) : sig
-  include GRAPH with type v = int and type t = graph
+  include GRAPH with type V.t = int and type t = graph
   val pack : int -> int -> int
   val targets : t -> v list
 end = struct
-  type v = int
+  module V = Int
+  type v = V.t
   type t = graph
   let dim = S.n
   let vertex_mask = 1 lsl (dim * 8) - 1
@@ -177,7 +183,7 @@ let min_dist n graph =
   let origin = C.pack graph.origin 0 in
   let paths = CAlgo.dijkstra ~first:true graph origin (C.targets graph)in
   let m = ref max_int in
-  Hashtbl.iter (fun _ (d, _) -> if d < !m then m := d) paths;
+  CAlgo.HV.iter (fun _ (d, _) -> if d < !m then m := d) paths;
   !m
 
 let solve part1 =

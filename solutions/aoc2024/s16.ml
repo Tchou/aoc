@@ -5,7 +5,13 @@ module G = Grid.StringGrid
 
 module Gra =
 struct
-  type v = Grid.position * Grid.dir
+  module V =
+  struct 
+    type t = Grid.position * Grid.dir
+    let equal = (=)
+    let hash = Hashtbl.hash
+  end
+  type v = V.t
   type t = G.t
 
   let iter_vertices _  _ = ()
@@ -39,7 +45,7 @@ let score part2 grid start exit =
     else None
   in
   let map = Alg.dijkstra grid ?post ~all_path (start, Grid.east) !el in
-  Hashtbl.fold (fun _ (dist, _) acc -> min dist acc) map max_int, !all_positions
+  Alg.HV.fold (fun _ (dist, _) acc -> min dist acc) map max_int, !all_positions
 
 let read_input () =
   let grid = G.read () in

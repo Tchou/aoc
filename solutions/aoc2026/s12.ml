@@ -79,7 +79,7 @@ let int_to_edge = function
   | 4 -> Middle
   | _ -> assert false 
 
-module Coord =
+module  Coord =
 struct
   type t = int
   let equal = Int.equal
@@ -236,11 +236,12 @@ let cross = function
   | Middle -> assert false
 
 module rec Room : sig 
-  include GRAPH with type t = rooms and type v = Coord.t
+  include GRAPH with module V = Coord and type t = rooms
   val iter_vertices_full : t -> int -> char -> (v -> unit) -> unit
   val shortest_distance : t -> char -> int -> edge -> edge -> int option
 end =
-struct 
+struct
+  module V = Coord
   type t = rooms
   type v = Coord.t
 
@@ -278,8 +279,6 @@ struct
       ~depth ~first_col:0 ~first_row:0
       ~name ~rooms f
 
-  module Memo = Hashtbl.Make (Coord)
-
   let shortest_distance g room_id depth efrom eto =
     let room = g.%{room_id} in
     let grid = if depth = 0 then room.mundane else room.recursive in
@@ -301,7 +300,7 @@ struct
     in
     (* to traverse cell c at depth d from efrom to eto *)
     try 
-      let d, _ = A.astar_full (module Memo) ~h g start stop in
+      let d, _ = A.astar_full ~h g start stop in
       Some d
     with Not_found -> None
 

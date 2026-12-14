@@ -311,7 +311,9 @@ struct
 end
 
 module type GRAPH = sig
-  type v
+  module V : Hashtbl.HashedType
+
+  type v = V.t
   type t
 
   val iter_vertices : t -> (v -> unit) -> unit
@@ -392,6 +394,25 @@ module GraphAlgo (Graph : GRAPH) = struct
     type t = (int * Graph.v)
     let compare (i, _) (j, _) = Int.compare i j
   end
+  module HV = Hashtbl.Make (Graph.V)
+  let (.${}) = HV.find 
+  let (.$?{}) = HV.find_opt
+  let (.${}<-) = HV.replace
+  let (~$) l =
+    let t = HV.create 16 in
+    List.iter (fun (k,v) -> t.${k} <- v) l; t
+
+  module HV2 = Hashtbl.Make (struct 
+      type t = Graph.V.(t * t)
+      let equal (v1, v2) (w1, w2) = Graph.V.(equal v1 w1 && equal v2 w2)
+      let hash (v1, v2) = Graph.V.(hash v1 + 251 * hash v2)
+    end)
+  let (.$${}) = HV2.find 
+  let (.$$?{}) = HV2.find_opt
+  let (.$${}<-) = HV2.replace 
+  let (~$$) l =
+    let t = HV2.create 16 in
+    List.iter (fun (k,v) -> t.$${k} <- v) l; t
 
 
   module Pq = Pqueue(X)
@@ -403,38 +424,38 @@ module GraphAlgo (Graph : GRAPH) = struct
     | Some d1, Some d2 -> Some (d1 + d2)
 
   let floyd_warshall g =
-    let dist = ~%[] in
+    let dist = HV2.create 16 in
     let () =
       Graph.iter_vertices g (fun v ->
-          dist.%{v, v} <- 0;
+          dist.$${v, v} <- 0;
           Graph.iter_succ g v (fun (w, n) ->
-              dist.%{v, w} <- n))
+              dist.$${v, w} <- n))
     in
     Graph.iter_vertices g (fun k ->
         Graph.iter_vertices g (fun i ->
             Graph.iter_vertices g (fun j ->
-                let sum_sub_path = add_dist dist.%?{i, k} dist.%?{k,j} in
-                match dist.%?{i, j}, sum_sub_path with
+                let sum_sub_path = add_dist dist.$$?{i, k} dist.$$?{k,j} in
+                match dist.$$?{i, j}, sum_sub_path with
                   None, None -> ()
                 | Some _, None -> ()
-                | None, Some d -> dist.%{i, j} <- d
-                | Some d1, Some d2 -> if d2 < d1 then dist.%{i, j} <- d2
+                | None, Some d -> dist.$${i, j} <- d
+                | Some d1, Some d2 -> if d2 < d1 then dist.$${i, j} <- d2
               )
           )
       );
     dist
   let reverse_floyd_warshall g dist =
-    let rdist = ~%[] in
+    let rdist = HV2.create 16 in
     dist |>
-    Hashtbl.iter
+    HV2.iter
       (fun (i, j) d ->
          let dist_array = if d <= 1 then [||] else Array.make d None in
-         rdist.%{i, j} <- dist_array;
+         rdist.$${i, j} <- dist_array;
          for d' = 1 to d - 1 do
            try
              Graph.iter_vertices g (fun k ->
-                 if dist.%{i, k} == d' &&
-                    dist.%{k, j} == d - d' &&
+                 if dist.$${i, k} == d' &&
+                    dist.$${k, j} == d - d' &&
                     d >= 0 then begin
                    dist_array.(d') <- Some k; raise_notrace Exit
                  end)
@@ -444,7 +465,7 @@ module GraphAlgo (Graph : GRAPH) = struct
 
   let rebuild_path2 post t last =
     let rec loop acc_p v =
-      match t.%{v} with
+      match t.${v} with
       | lv ->
         post v;
         let n_acc = List.fold_left
@@ -456,18 +477,18 @@ module GraphAlgo (Graph : GRAPH) = struct
     loop [ [last] ] last
 
   let dijkstra ?(h=(fun (_:Graph.v) -> 0)) ?(post=(fun (_:Graph.v) -> ())) ?(first=false) ?(all_path=false) g start targets =
-    let finish_map = ~%(List.map (fun v -> (v, (max_int, []))) targets) in
+    let finish_map = ~$(List.map (fun v -> (v, (max_int, []))) targets) in
     (*  let todo = ref (Hashtbl.length finish_map) in *)
-    let prev = ~%[] in
-    let dist = ~%[] in
-    let get_dist v = try dist.%{v} with Not_found -> max_int in
+    let prev = ~$[] in
+    let dist = ~$[] in
+    let get_dist v = try dist.${v} with Not_found -> max_int in
     let add_dist d1 d2 =
       let d = d1+d2 in
       if d < 0 then max_int else d
     in
     let queue = Pq.create 16 in
     let () =
-      dist.%{start} <- 0;
+      dist.${start} <- 0;
       Pq.add queue (0, start);
     in
 
@@ -475,9 +496,9 @@ module GraphAlgo (Graph : GRAPH) = struct
       if Pq.is_empty queue then finish_map
       else
         let _, u = Pq.remove_min queue in
-        if finish_map %? u && prev %? u then begin
+        if HV.mem finish_map u && HV.mem prev u then begin
           let l = rebuild_path2 post prev u in
-          finish_map.%{u} <- dist.%{u}, l;
+          finish_map.${u} <- dist.${u}, l;
           let todo = todo - 1 in
           if first || todo = 0 then finish_map
           else loop_aux todo u
@@ -488,46 +509,41 @@ module GraphAlgo (Graph : GRAPH) = struct
           let v_dist = get_dist v in
           let alt = add_dist (get_dist u) d in
           if all_path && alt = v_dist then begin
-            let l = (prev.%?{v} or []) in
-            prev.%{v} <- if List.mem u l then l else u::l ;
-            dist.%{v} <- alt;
+            let l = (prev.$?{v} or []) in
+            prev.${v} <- if List.mem u l then l else u::l ;
+            dist.${v} <- alt;
             Pq.add queue (alt + h v, v);
           end else if alt < v_dist then begin
-            prev.%{v} <- [u];
-            dist.%{v} <- alt;
+            prev.${v} <- [u];
+            dist.${v} <- alt;
             Pq.add queue (alt + h v, v);
           end);
       loop todo
     in
-    loop (Hashtbl.length finish_map)
+    loop (HV.length finish_map)
 
 
-  let astar_full (module H:Hashtbl.S with type key = Graph.v) ~h g start is_target =
-    let (%?) = H.mem in
-    let (.%{}) = H.find in
-    let (.%{}<-) = H.replace in
-    let real_dist = H.create 16 in
+  let astar_full ~h g start is_target =
+    let real_dist = HV2.create 16 in
     let store_dist u v new_d =
-      let m = try H.find real_dist u with Not_found -> H.create 16 in 
-      let d = try H.find m v with not_found -> max_int in 
-      H.replace m v (min d new_d);
-      H.replace real_dist u m
+      let d = real_dist.$$?{u,v} or max_int in
+      real_dist.$${u,v} <- min new_d d
     in
     let build_path prev u =
       let rec loop v acc =
-        if not (prev %? v) then v::acc else
-          loop (prev.%{v}) (v::acc)
+        if not (HV.mem prev v) then v::acc else
+          loop (prev.${v}) (v::acc)
       in
       loop u []
     in
     let rec mk_dist p acc = 
       match p with [] | [_] -> acc
                  | v1 :: ((v2 :: _ ) as pp ) ->
-                   mk_dist pp (acc + real_dist.%{v1}.%{v2})
+                   mk_dist pp (acc + real_dist.$${v1,v2})
     in
-    let prev = H.create 16 in
-    let dist = H.create 16 in
-    let get_dist v = try dist.%{v} with Not_found -> max_int in
+    let prev = HV.create 16 in
+    let dist = HV.create 16 in
+    let get_dist v = try dist.${v} with Not_found -> max_int in
     let add_dist d1 d2 =
       let d = d1+d2 in
       if d < 0 then max_int else d
@@ -535,7 +551,7 @@ module GraphAlgo (Graph : GRAPH) = struct
     let queue = Pq.create 16 in
     let () =
       let d = h start in
-      dist.%{start} <- 0;
+      dist.${start} <- 0;
       Pq.add queue (d, start);
     in
     let rec loop () =
@@ -549,8 +565,8 @@ module GraphAlgo (Graph : GRAPH) = struct
               let v_dist = get_dist v in
               let alt = add_dist udist d in
               if alt < v_dist then begin
-                prev.%{v} <- u;
-                dist.%{v} <- alt;
+                prev.${v} <- u;
+                dist.${v} <- alt;
                 Pq.add queue (alt + h v, v);
               end);
           loop ()
@@ -558,7 +574,7 @@ module GraphAlgo (Graph : GRAPH) = struct
     in
     loop ()
 
-  let astar m ~h g start is_target = astar_full m ~h g start is_target |> snd
+  let astar ~h g start is_target = astar_full ~h g start is_target |> snd
 
 
 end

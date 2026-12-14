@@ -42,15 +42,10 @@ let render_cell prev cur rgb =
     clear color
 let delay = 0.75
 
-module V = struct
-  type t = Grid.position
-  let hash (x, y) = Int.hash x + 17 * Int.hash y
-  let equal (x1, y1) (x2, y2) = x1 == x2 && y1 == y2
-end
-module H = Hashtbl.Make(V)
 
-module Region : AGRAPH with type t = G.t and type v = Grid.position and type color = Ansi.rgb =
+module Region : AGRAPH with type t = G.t and type V.t = Grid.position and type color = Ansi.rgb =
 struct
+  module V = Grid.Position
   type t = G.t
   type v = V.t
   type color = Ansi.rgb
@@ -100,8 +95,9 @@ module MultiV =  struct
 
 end
 
-module MultiRegion : AGRAPH with type t = Region.t and type v = MultiV.t and type color = Ansi.rgb list =
+module MultiRegion : AGRAPH with type t = Region.t and module V = MultiV and type color = Ansi.rgb list =
 struct
+  module V = MultiV
   type t = Region.t
   type v = MultiV.t
   type color = Ansi.rgb list
@@ -144,11 +140,11 @@ module MultiHash = Hashtbl.Make (MultiV)
 
 let animate = add_mode "animate"
 
-let path_to_shelters (type t) (type v) (type c) (module H : Hashtbl.S with type key = v)
-    (module G : AGRAPH with type t = t and type v = v and type color = c)
+let path_to_shelters (type t) (type v) (type c)
+    (module G : AGRAPH with type t = t and type V.t = v and type color = c)
     h g robots stop color delay =
   let module Alg = GraphAlgo(G) in
-  let p_orig = Alg.astar (module H) ~h g robots stop in
+  let p_orig = Alg.astar ~h g robots stop in
   let p = List.tl p_orig |> List.rev in
   if animate () then (G.animate g p_orig color delay; Ansi.printf "\n\n%!");
   (List.hd p, List.length p)
@@ -194,8 +190,8 @@ let region_score1 (g, robots, shelters) =
   let col r = List.find_index ((=) r) robots |> Option.get |> List.nth colors  in
   let h v = Iter.(it |> map (mdist v) |> min_) in
   List.fold_left (fun (n,_acc) r ->
-      let s, d = path_to_shelters (module H) (module Region) h g r
-          (fun v -> List.exists (V.equal v) _acc) (col r) 1.0
+      let s, d = path_to_shelters (module Region) h g r
+          (fun v -> List.exists (Region.V.equal v) _acc) (col r) 1.0
       in
       n+d, List.filter ((<>) s) _acc
     ) (0, shelters) (List.rev robots)
@@ -245,7 +241,7 @@ let region_score2 (g, robots, shelters) =
     done;
     !mx
   in
-  path_to_shelters (module MultiHash) (module MultiRegion) h g
+  path_to_shelters (module MultiRegion) h g
     brobots (MultiV.equal bshelters) colors 1.0 |> snd
 
 let solve region_score l =

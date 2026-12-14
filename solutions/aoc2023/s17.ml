@@ -11,6 +11,12 @@ struct
              steps : int
            }
 
+  module V = struct
+    type t = v
+    let equal t1 t2 = Grid.Position.equal t1.cell t2.cell &&
+                      Grid.Position.equal t1.dir t2.dir && t1.steps = t2.steps
+    let hash t = Hashtbl.hash t
+  end
   let start = { cell = (0, 0);
                 dir = (0,0);
                 steps = 0;
@@ -82,7 +88,7 @@ end
 module Algo = GraphAlgo(Graph)
 module type G =
 sig
-  include GRAPH with type t = String.t array and type v = Graph.v
+  include GRAPH with type t = String.t array and type V.t = Graph.v
   val start : v
   val targets : t -> v list
 end
@@ -104,7 +110,7 @@ let solve (module G : G) =
     Algo.dijkstra g ~first:true G.start (G.targets g)
   in
   let len,p =
-    Hashtbl.fold (fun _  (c, p) (acc,accp) ->
+    Algo.HV.fold (fun _  (c, p) (acc,accp) ->
         if c < acc then (c, (List.flatten p)) else (acc,accp)
       ) final_map (max_int,[])
   in

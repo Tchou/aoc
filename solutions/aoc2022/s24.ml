@@ -123,7 +123,14 @@ let load_level () =
 
 module Graph = struct
   type t = ((int * int) * int, ((int * int) * int) list) Hashtbl.t
-  type v = (int * int) * int
+
+  module V : Hashtbl.HashedType with type t = (int * int) * int = struct 
+    type t = (int * int) * int
+    let equal ((x1, y1), z1) ((x2, y2), z2) =
+      x1 == x2 && y1 == y2 && z1 == z2
+    let hash (p : t) = Hashtbl.hash p
+  end
+  type v = V.t
 
   let iter_vertices g f =
     Hashtbl.fold (fun v vl acc -> List.rev_append vl (v :: acc)) g []
@@ -150,7 +157,7 @@ let solve_part1 () =
   let period = find_period grid width height in
   let graph, goals = create_digrpah start exit width height period grid in
   let finish_map = Algo.dijkstra graph (start, 0) goals in
-  let res = Hashtbl.fold (fun _ (n, _) acc -> min n acc) finish_map max_int in
+  let res = Algo.HV.fold (fun _ (n, _) acc -> min n acc) finish_map max_int in
 
   Solution.result "%d" res
 
@@ -160,7 +167,7 @@ let solve_part2 () =
   let graph, goals = create_digrpah start exit width height period grid in
   let finish_map = Algo.dijkstra graph (start, 0) goals in
   let (start1, round1), len1 =
-    Hashtbl.fold
+    Algo.HV.fold
       (fun p (n, _) (pacc, nacc) -> if n < nacc then p, n else pacc, nacc)
       finish_map
       ((start, 0), max_int)
@@ -173,7 +180,7 @@ let solve_part2 () =
   in
   let finish_map1 = Algo.dijkstra graph (start1, round1) !targets1 in
   let (start2, round2), len2 =
-    Hashtbl.fold
+    Algo.HV.fold
       (fun p (n, _) (pacc, nacc) -> if n < nacc then p, n else pacc, nacc)
       finish_map1
       ((start, 0), max_int)
@@ -186,7 +193,7 @@ let solve_part2 () =
   in
   let finish_map2 = Algo.dijkstra graph (start2, round2) !targets2 in
   let _, len3 =
-    Hashtbl.fold
+    Algo.HV.fold
       (fun p (n, _) (pacc, nacc) -> if n < nacc then p, n else pacc, nacc)
       finish_map2
       ((start, 0), max_int)

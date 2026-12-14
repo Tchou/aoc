@@ -198,7 +198,8 @@ end
 
 (** Implementation of a graph structure, aka poorman's OCamlGraph. *)
 module type GRAPH = sig
-  type v
+  module V : Hashtbl.HashedType
+  type v = V.t
   (** type of vertices *)
 
   type t
@@ -225,9 +226,12 @@ end
 
 module GraphAlgo (Graph : GRAPH) : sig
 
+  module HV : Hashtbl.S with type key = Graph.V.t
+  module HV2 : Hashtbl.S with type key = Graph.V.(t * t)
+
   val dijkstra : ?h:(Graph.v -> int) ->
     ?post:(Graph.v -> unit) -> ?first:bool -> ?all_path:bool -> Graph.t ->
-    Graph.v -> Graph.v list -> (Graph.v, int * Graph.v list list) Hashtbl.t
+    Graph.v -> Graph.v list -> (int * Graph.v list list) HV.t
   (** [dijsktra g src is_target] computes the shortest path
       from [src] to all other vertices for which [is_target] returns true.
       The result is given
@@ -242,23 +246,23 @@ module GraphAlgo (Graph : GRAPH) : sig
       equivalently good path to each exit (otherwise, [path_list] is a singleton)
   *)
 
-  val astar_full : (module Hashtbl.S with type key = Graph.v) -> h:(Graph.v -> int) -> Graph.t -> Graph.v -> (Graph.v -> bool) -> int * Graph.v list
+  val astar_full : h:(Graph.v -> int) -> Graph.t -> Graph.v -> (Graph.v -> bool) -> int * Graph.v list
 
-  val astar : (module Hashtbl.S with type key = Graph.v) -> h:(Graph.v -> int) -> Graph.t -> Graph.v -> (Graph.v -> bool) -> Graph.v list
+  val astar : h:(Graph.v -> int) -> Graph.t -> Graph.v -> (Graph.v -> bool) -> Graph.v list
   (**
       Simpler version of the above, for implicit graphs where one cannot enumerate
       the possible targets.
 
   *)
 
-  val floyd_warshall : Graph.t -> (Graph.v * Graph.v, int) Hashtbl.t
+  val floyd_warshall : Graph.t -> int HV2.t
   (** [floyd_warshall g] returns the shortest distance between any
       two vertices of [g].
   *)
 
   val reverse_floyd_warshall : Graph.t ->
-    (Graph.v * Graph.v, int) Hashtbl.t ->
-    (Graph.v * Graph.v, Graph.v option array) Hashtbl.t
+    int HV2.t ->
+    (Graph.v option array) HV2.t
     (** [reverse_floyd_warshall g dtable] returns a table
         such that each pair [v,w] in [dtable] is associated
         to an array [t] which is:
